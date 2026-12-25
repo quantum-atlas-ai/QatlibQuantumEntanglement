@@ -450,6 +450,7 @@ public import QatlibQuantumEntanglement.Papers.SloccNine07.NineFamilies
 public import QatlibQuantumEntanglement.Papers.SloccSemi07.SemiInvariants
 public import QatlibQuantumEntanglement.Papers.SmallWitness25.ProjectedOperator
 public import QatlibQuantumEntanglement.Papers.SmellBell26.SmellEqualityPatterns
+public import QatlibQuantumEntanglement.Papers.SourceB22N42.TableOneErratum
 public import QatlibQuantumEntanglement.Papers.SpaDecomp13.CounterexampleMinor
 public import QatlibQuantumEntanglement.Papers.SpaOptimal13.Optimality
 public import QatlibQuantumEntanglement.Papers.SpectralCglmp25.ModularBellBound
