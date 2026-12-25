@@ -42630,6 +42630,21 @@
     "statement": "theorem probabilities_saturation : ∀ {X : Type u_1} {Y : Type u_2} {L : Type u_3} {H : Type u_5} [inst : Fintype H] [inst_1 : Fintype X]\n  [inst_2 : Fintype L],\n  Fintype.card X + 1 ≤ Fintype.card L →\n    ∀ (w : H → ℝ) (P : X → Y → ℝ),\n      (∃ a b, QatlibQuantumEntanglement.Papers.SmellBell26.probabilities w a b = P) ↔\n        ∃ a b, QatlibQuantumEntanglement.Papers.SmellBell26.probabilities w a b = P",
     "statement_sha256": "734173e8a591422fed28352f4e2bdded0008554ad798d65654306cc745bc2bf7"
   },
+  "QatlibQuantumEntanglement.Papers.SourceB22N42.table1_separability_bounds_refutation": {
+    "file": "QatlibQuantumEntanglement/Papers/SourceB22N42/TableOneErratum.lean",
+    "module": "QatlibQuantumEntanglement.Papers.SourceB22N42.TableOneErratum",
+    "note": "Confirmed counterexample erratum e001 (Appendix B, p. 21, Table I): refutes Table I's listed separability bound 1/4 for bipartition (s, 1 | f, 2, 3, 4) of Eq. (44)/(B2) by constructing an explicit separable state achieving fidelity 1/2 > 1/4.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SourceB22N42",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem table1_separability_bounds_refutation : ¬QatlibQuantumEntanglement.Papers.SourceB22N42.TableOneErratum.Candidate",
+    "statement_sha256": "f35f163654114208382bafa1df4a801c4312197d95911c6cb6613d825b7fb636"
+  },
   "QatlibQuantumEntanglement.Papers.SpaDecomp13.scaledBellOperator_posSemidef": {
     "file": "QatlibQuantumEntanglement/Papers/SpaDecomp13/CounterexampleMinor.lean",
     "module": "QatlibQuantumEntanglement.Papers.SpaDecomp13.CounterexampleMinor",

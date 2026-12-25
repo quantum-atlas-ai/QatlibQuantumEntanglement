@@ -6311,6 +6311,19 @@
           "lean_commit": "ac29648b871f49c60cce60003385549fd63ae0fe"
         }
       ]
+    },
+    {
+      "id": "arxiv:2010.02941",
+      "aliases": [],
+      "source_version": "2010.02941v1",
+      "source_sha256": "166db5d8589a249f79e93a5660481027df9c6657a45a6f8b551aa168de433d43",
+      "implementations": [
+        {
+          "library": "QatlibQuantumEntanglement",
+          "paper_path": "metadata/papers/SourceB22N42.json",
+          "lean_commit": "82d1bf304388584b4b1d37e49553dc3c09452de9"
+        }
+      ]
     }
   ]
 }

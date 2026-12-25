@@ -7162,6 +7162,25 @@
     "title": "Bell Inequalities for Smells",
     "year": "2026"
   },
+  "SourceB22N42": {
+    "arxiv_id": "2010.02941",
+    "authors": [
+      "Andrea Rodríguez-Blanco",
+      "Alejandro Bermudez",
+      "Markus Müller",
+      "Farid Shahandeh"
+    ],
+    "cited_by": [],
+    "claims": 1,
+    "file": "metadata/papers/SourceB22N42.json",
+    "modules": [
+      "QatlibQuantumEntanglement.Papers.SourceB22N42.TableOneErratum"
+    ],
+    "supplemental_results": 1,
+    "theorems": 1,
+    "title": "Efficient and robust certification of genuine multipartite entanglement in noisy quantum error correction circuits",
+    "year": "2020"
+  },
   "SpaDecomp13": {
     "arxiv_id": "1309.2883",
     "authors": [

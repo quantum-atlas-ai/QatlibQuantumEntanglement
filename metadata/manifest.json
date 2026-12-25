@@ -8,6 +8,7 @@
     "1676da12345b9504f75fd439fa892bfcf5525d5d",
     "1ca1abfab9c759363e086ba9af62cb7dc8395c8e",
     "211b84fafedc5651dba728ee8fa2ae4f79f58be4",
+    "21b4304281abdc39f9b495add1de47f97f3fcf58",
     "227381644bd447f330d67a6a87c26f41131c8b3f",
     "26c829402c8cad3b521f2969080366835d93ca46",
     "291e890a59a2dde8d9011c503e76684cb1adb695",
@@ -63,7 +64,7 @@
   ],
   "libraries": [
     {
-      "commit": "21b4304281abdc39f9b495add1de47f97f3fcf58",
+      "commit": "82d1bf304388584b4b1d37e49553dc3c09452de9",
       "lean_toolchain": "leanprover/lean4:v4.35.0",
       "namespace": "QatlibQuantumEntanglement",
       "repository": "quantum-atlas-ai/QatlibQuantumEntanglement"
@@ -76,5 +77,5 @@
     }
   ],
   "schema_version": 4,
-  "transition_sha256": "c96aaa2ed91edcf68ed2d378fec1dce9056e01285652086040e16557c621e091"
+  "transition_sha256": "13031f4772f2360afb334df4f7d044040fc4a7523c46a9969214be1d65ab0eee"
 }

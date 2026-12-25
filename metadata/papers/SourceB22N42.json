@@ -1,0 +1,108 @@
+{
+  "id": "SourceB22N42",
+  "cite_key": "SourceB22N42",
+  "title": "Efficient and robust certification of genuine multipartite entanglement in noisy quantum error correction circuits",
+  "authors": [
+    "Andrea Rodríguez-Blanco",
+    "Alejandro Bermudez",
+    "Markus Müller",
+    "Farid Shahandeh"
+  ],
+  "year": "2020",
+  "arxiv_id": "2010.02941",
+  "summary": "Develops a conditional witnessing technique to certify genuine multipartite entanglement in noisy quantum error correction circuits and applies it to distance-three color-code and flag-FT syndrome readout circuits. This record documents a formally proved counterexample erratum in Appendix B Table I (p. 21).",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2010.02941v1",
+    "version": "v1",
+    "sha256": "166db5d8589a249f79e93a5660481027df9c6657a45a6f8b551aa168de433d43"
+  },
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§VI.B & Appendix B, pp. 20–21, Eq. (B2) and Table I",
+      "statement": "For the 6-qubit flag-FT output state |ψ_out⟩ of Eq. (44)/(B2), Table I lists the exact separability bound l_B = sup_{σ ∈ Sep_B} Tr(L σ) for each of the 31 bipartitions, including l_{(s,1|f,2,3,4)} = 1/4.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.SourceB22N42.table1_separability_bounds_refutation",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed counterexample erratum e001 (Appendix B, p. 21, Table I): exhibits a separable state across (s, 1 | f, 2, 3, 4) with fidelity 1/2 > 1/4."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Counterexample refuting Appendix B Table I (p. 21) for the 6-qubit flag-FT output state of Eq. (44)/(B2): Table I lists l_B = 1/4 for bipartition (s, 1 | f, 2, 3, 4), whereas an explicit separable state achieves fidelity 1/2 > 1/4 (8 of the 31 rows in Table I have 1/2 and 1/4 swapped, though the overall maximum 1/2 is unaffected).",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "Appendix B, pp. 20–21, Eq. (B2) and Table I",
+        "note": "Lean proof backing confirmed erratum e001."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix B, p. 21, Table I misassigns 8 of the 31 bipartition separability bounds for the 6-qubit flag-FT output state Eq. (44)/(B2): in particular, Table I prints l_{(s,1|f,2,3,4)} = 1/4, whereas table1_separability_bounds_refutation constructs an explicit separable state across (s, 1 | f, 2, 3, 4) with Tr(L σ) = 1/2 > 1/4. (The overall maximum separability bound max_B l_B = 1/2 remains unchanged.)",
+      "source": {
+        "locator": "Appendix B, p. 21, Table I, row (s, 1 | f, 2, 3, 4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2010.02941v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:2010.02941v1 pp. 20–21. Proved in table1_separability_bounds_refutation."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.SourceB22N42.table1_separability_bounds_refutation",
+          "file": "QatlibQuantumEntanglement/Papers/SourceB22N42/TableOneErratum.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "D",
+      "target": "Conditional GME witnessing theorem and 31-bipartition separability bounds for flag-FT readout states.",
+      "boundary": "Errata-only delivery: confirmed counterexample e001 refutes Table I's bipartition assignment; positive witnessing theorems remain open."
+    },
+    "asymptotic": {
+      "rank": "D",
+      "target": "Linear scaling of bipartition and measurement counts for conditional GME certification.",
+      "boundary": "Errata-only delivery; scaling proofs remain open."
+    },
+    "circuit": {
+      "rank": "D",
+      "target": "Flag-FT color-code parity-check circuits and trapped-ion native gate translations.",
+      "boundary": "Errata-only delivery; circuit proofs remain open."
+    },
+    "resource": {
+      "rank": "D",
+      "target": "Number of bipartitions and local measurement settings required to certify GME.",
+      "boundary": "Errata-only delivery; resource bounds remain open."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "82d1bf304388584b4b1d37e49553dc3c09452de9",
+    "note": "Standalone confirmed erratum delivery (e001) audited directly on arXiv:2010.02941v1 pp. 20–21."
+  }
+}
