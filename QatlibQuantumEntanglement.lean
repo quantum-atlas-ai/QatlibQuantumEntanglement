@@ -301,6 +301,7 @@ public import QatlibQuantumEntanglement.Papers.MinorityBell08.MinorityParityPayo
 public import QatlibQuantumEntanglement.Papers.MirrorOptimal22.FlipMirror
 public import QatlibQuantumEntanglement.Papers.MirrorWit25.QutritPair
 public import QatlibQuantumEntanglement.Papers.MlGme23.LearningCertificates
+public import QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub
 public import QatlibQuantumEntanglement.Papers.MubBound13.MubOverlap
 public import QatlibQuantumEntanglement.Papers.MubDiagonal08.PairProjection
 public import QatlibQuantumEntanglement.Papers.MubMaps17.CenteredProjectors
