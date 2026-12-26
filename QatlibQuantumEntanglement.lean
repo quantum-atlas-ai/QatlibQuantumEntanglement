@@ -21,6 +21,7 @@ public import QatlibQuantumEntanglement.Papers.AffRealign23.AffinePositivity
 public import QatlibQuantumEntanglement.Papers.AffRealign23.RealignmentEquivalence
 public import QatlibQuantumEntanglement.Papers.AllBipDistill18.PositiveRank
 public import QatlibQuantumEntanglement.Papers.AllIncompat23.BilateralSharpness
+public import QatlibQuantumEntanglement.Papers.AllIncompat23.ProjectiveAndPovmIncompat
 public import QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocPureOptimum
 public import QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork
 public import QatlibQuantumEntanglement.Papers.AllStatesNet22.ConjugationFlag
