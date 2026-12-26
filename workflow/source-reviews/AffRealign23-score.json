@@ -1,0 +1,29 @@
+{
+  "paper_id": "AffRealign23",
+  "source_sha256": "2c9e4dcb0c64d62a4a6bd267b04daf13d02b19eefff1a2573712e7fe5647cac1",
+  "library_commit": "9aea17c591a18368a1aacda387ba8f46cc9e0509",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}

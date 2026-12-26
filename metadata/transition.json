@@ -1,12 +1,12 @@
 {
-  "base_metadata_commit": "15203faddec74118f255cc1cb7437e0d743f7266",
-  "candidate_library_commit": "381aae5458215f762acd15d7e8c11c82e27a2acb",
+  "base_metadata_commit": "3b78f3f8b955c03d3f2d22db6ee595bcd57343f5",
+  "candidate_library_commit": "9aea17c591a18368a1aacda387ba8f46cc9e0509",
   "retained_papers": {
     "AccessGme20": "313015a681f6d9b673475cbc8183f888515f229729428b2200e3d7659fcbce98",
     "AdaptiveDist26": "31853ca0e3e22e9e4b95797b0a16568dc0c507a5d4c545c8b477c8374a85a3bb",
-    "AffRealign23": "56d67220b6b22cbf129b36c01ab339ba4edabc4b43a235cb33b39d9fc710c353",
     "AllBipDistill18": "2e24199efa0dd45e2dafea3d653cf4485372cb014d683040e7c0daee1a03e8bf",
     "AllIncompat23": "37a588637c074764c85dde5a88242c50503ea5778632625438a272caba45e222",
+    "AllPureBiloc17": "d7c77fc84e6d47af8a404f38e8d43f3ca94c404aefe3a4cd4534d5b33bc5eed3",
     "AllStatesNet22": "75ebdb6779eab53aebd181811bc93796a31c60d2064345e1bb269b8d45f5c9ed",
     "AlmostFacet20": "f4b4f2d91ba1a38c7947b6f9200bc24f8e34f83f4b6088bb637c346b31dd4917",
     "AlmostQuant23": "9050712d434791ce95ceb0367060c0470b8f9ab6ad39c174018b1f0149349999",

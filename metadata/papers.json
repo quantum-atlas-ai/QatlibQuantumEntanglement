@@ -48,10 +48,11 @@
     "claims": 2,
     "file": "metadata/papers/AffRealign23.json",
     "modules": [
-      "QatlibQuantumEntanglement.Papers.AffRealign23.AffinePositivity"
+      "QatlibQuantumEntanglement.Papers.AffRealign23.AffinePositivity",
+      "QatlibQuantumEntanglement.Papers.AffRealign23.RealignmentEquivalence"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 42,
     "title": "A class of entanglement witnesses and a realignment-like criterion",
     "year": "2023"
   },

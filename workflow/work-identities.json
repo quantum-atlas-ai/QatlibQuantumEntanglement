@@ -4311,7 +4311,7 @@
         {
           "library": "QatlibQuantumEntanglement",
           "paper_path": "metadata/papers/AffRealign23.json",
-          "lean_commit": "79ffead0400febcc4d623bb993b4a24fc4f89be7"
+          "lean_commit": "9aea17c591a18368a1aacda387ba8f46cc9e0509"
         }
       ]
     },

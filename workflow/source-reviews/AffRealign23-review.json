@@ -1,0 +1,134 @@
+{
+  "paper_id": "AffRealign23",
+  "source_sha256": "2c9e4dcb0c64d62a4a6bd267b04daf13d02b19eefff1a2573712e7fe5647cac1",
+  "library_commit": "9aea17c591a18368a1aacda387ba8f46cc9e0509",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§2.2–2.5, Theorem 1, Corollary 1, Propositions 2–3, Example 3 (Appendix A), Eqs. (11)–(34), affine Bloch-coordinate positive maps, complete positivity, mirrored witnesses": [
+        "c001"
+      ],
+      "§3, Proposition 4, Theorems 2–3 and Eqs. (38)–(51), weighted realignment criterion and exact witness-class equivalence": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§2.2 Theorem 1 (Eqs. (11)–(18)) asserts that for any affine Bloch-coordinate linear map Phi : M_{d1}(C) -> M_{d2}(C) in orthonormal Hermitian operator bases, sqrt(d2-1) ||t|| + sqrt(d1-1) ||s|| + sqrt((d1-1)(d2-1)) ||Lambda||_infty <= R00 implies Phi is positive, specializing to Corollary 1 (Eqs. (19)–(20)). §2.4 Proposition 2 (Eq. (27)) asserts ||s||^2 + ||t||^2 + Tr(Lambda Lambda^T) <= R00^2/(d1 d2 - 1) implies complete positivity via the Choi matrix. §2.5 Proposition 3 (Eq. (34)) asserts that if W satisfies Eq. (11) and mu >= 2 R00 / sqrt(d1 d2), then W_mu = mu I - W is nonnegative on separable states. Example 3 / Appendix A (Eq. (24)) asserts positivity of the isometry-based map for O O^T = I."
+      },
+      "c002": {
+        "math": "§3 Theorem 2 (Eqs. (39)–(40)) asserts that every separable bipartite state rho on C^{d1} tensor C^{d2} satisfies ||D1(x1) C D2(x2)||_1 <= N1(x1) N2(x2) for all x1, x2 >= 0, reproducing CCNR (Proposition 4, Eq. (38)) at (1,1) and the de Vicente criterion ||Q||_1 <= sqrt((d1-1)(d2-1)/(d1 d2)) (Eq. (51)) at (0,0). Theorem 3 (Eqs. (41)–(51)) asserts that the (0,0) criterion is equivalent to nonnegativity on rho of every entanglement witness in the class characterized by Eq. (11)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified formally in Lean 4 across AffinePositivity and RealignmentEquivalence: constructive existence of orthonormal Hermitian bases for all d >= 1 via generalized Gell-Mann matrices (exists_orthonormalHermitianBasis), rank-1 and PSD Bloch radius bounds (Eq. (3)), trace-preserving and unital iff characterizations, Theorem 1 (theorem_1_positive), Corollary 1 (corollary_1_qubit, corollary_1_unital_tp), Choi-matrix Proposition 2 (proposition_2_completely_positive), mirrored-witness Proposition 3 (proposition_3_mirrored_witness), and Example 3 / Appendix A (example_3_isometry_positive). Note: p. 5 Example 3 omits the minus signs when writing s_k = O_{0k}, t_l = O_{l0} for Eq. (24) (exact coefficients are -O_{0k}, -O_{l0}), which does not affect positivity or any theorem statement.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified formally in Lean 4 via theorem_2_weighted_realignment (Eqs. (39)-(40)), proposition_4_ccnr (Eq. (38)), de_vicente_criterion (Eq. (51)), and theorem_3_witness_realignment_equivalence (Eqs. (41)-(51)) using full real SVD trace-norm duality and reduced-state Bloch bounds F1, F2 >= 0 for arbitrary unequal dimensions d1, d2 >= 2 (note: Eq. (37) vs Eq. (39) swaps index ordering between C_{beta alpha} and D1 C D2, handled cleanly via trace-norm transpose/adjoint invariance).",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Verify the affine positivity criterion (Theorem 1), Corollary 1, Propositions 2–3, Example 3, the weighted realignment criterion (Theorem 2 / Proposition 4), and the exact witness-realignment equivalence (Theorem 3) in arbitrary unequal local dimensions.",
+      "boundary": "Both source claims (c001, c002) are completely formalized in Lean 4 for arbitrary unequal finite dimensions d1, d2 and arbitrary orthonormal Hermitian operator bases (with constructive Gell-Mann existence for all d >= 1): Theorem 1 (Eqs. (11)-(18)), Corollary 1 (Eqs. (19)-(20)), Proposition 2 (Eq. (27)), Proposition 3 (Eq. (34)), Example 3 / Appendix A (Eq. (24)), Proposition 4 / CCNR (Eq. (38)), Theorem 2 weighted realignment (Eqs. (39)-(40)), de Vicente criterion (Eq. (51)), and Theorem 3 witness-realignment equivalence (Eqs. (41)-(51)).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumEntanglement.Papers.AffRealign23.affine_norm_le": {
+              "coverage": "partial_support",
+              "note": "Affine output norm and trace-coordinate inequality in real finite coordinate spaces."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.posSemidef_of_trace_purity": {
+              "coverage": "partial_support",
+              "note": "Spectral proof of Mehta's trace-and-purity positivity lemma (Eq. (10))."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.affine_output_posSemidef": {
+              "coverage": "partial_support",
+              "note": "Positivity of Hermitian outputs satisfying the trace and purity inequalities."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.exists_orthonormalHermitianBasis": {
+              "coverage": "partial_support",
+              "note": "Constructive existence of orthonormal Hermitian bases for every d >= 1 via generalized Gell-Mann matrices."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.affineMap_tracePreserving_iff": {
+              "coverage": "partial_support",
+              "note": "Exact characterization of trace-preserving affine maps."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.affineMap_unital_iff": {
+              "coverage": "partial_support",
+              "note": "Exact characterization of unital affine maps."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.theorem_1_positive": {
+              "coverage": "full",
+              "note": "Complete proof of Theorem 1 (Eqs. (11)-(18)) for affine maps in arbitrary unequal dimensions."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.corollary_1_qubit": {
+              "coverage": "full",
+              "note": "Corollary 1 (Eq. (19)) qubit specialization ||t|| + ||s|| + ||Lambda||_infty <= R00."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.corollary_1_unital_tp": {
+              "coverage": "full",
+              "note": "Corollary 1 (Eq. (20)) unital trace-preserving specialization ||Lambda||_infty <= 1/(d-1)."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.proposition_2_completely_positive": {
+              "coverage": "full",
+              "note": "Proposition 2 (Eq. (27)) Choi-matrix complete positivity sufficient condition."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.witness_nonneg_on_separable": {
+              "coverage": "partial_support",
+              "note": "Nonnegativity of every Eq. (11) Choi witness on all finite separable bipartite states."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.proposition_3_mirrored_witness": {
+              "coverage": "full",
+              "note": "Proposition 3 (Eq. (34)) mirrored-witness bound mu >= 2 R00 / sqrt(d1 d2)."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.example_3_isometry_positive": {
+              "coverage": "full",
+              "note": "Example 3 / Appendix A (Eq. (24)) positivity of the isometry-based map for O O^T = I."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumEntanglement.Papers.AffRealign23.proposition_4_ccnr": {
+              "coverage": "full",
+              "note": "Proposition 4 (Eq. (38)) CCNR realignment bound ||C||_1 <= 1 on separable states."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.theorem_2_weighted_realignment": {
+              "coverage": "full",
+              "note": "Theorem 2 (Eqs. (39)-(40)) weighted realignment bound ||D1(x1) C D2(x2)||_1 <= N1(x1) N2(x2) for all x1, x2 >= 0."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.de_vicente_criterion": {
+              "coverage": "full",
+              "note": "The (0,0) de Vicente separability criterion ||Q||_1 <= sqrt((d1-1)(d2-1)/(d1 d2)) (Eq. (51))."
+            },
+            "QatlibQuantumEntanglement.Papers.AffRealign23.theorem_3_witness_realignment_equivalence": {
+              "coverage": "full",
+              "note": "Theorem 3 (Eqs. (41)-(51)) exact equivalence between the Eq. (11) witness class and the (0,0) realignment-like criterion."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The source establishes finite-dimensional positivity, complete positivity, and realignment equivalence criteria without an asymptotic scaling theorem.",
+      "claims": {}
+    },
+    "circuit": {
+      "reason": "The source studies linear maps, Choi matrices, and bipartite correlation matrices without a gate-level circuit construction or complexity target.",
+      "claims": {}
+    },
+    "resource": {
+      "reason": "The source establishes operator positivity and separability criteria without an operational resource bound.",
+      "claims": {}
+    }
+  }
+}

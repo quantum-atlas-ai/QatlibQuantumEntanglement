@@ -6,7 +6,7 @@
   ],
   "year": "2023",
   "cite_key": "AffinePositiveMaps2023Realignment",
-  "summary": "Affine Bloch-coordinate maps between unequal dimensions and a realignment-like family of criteria.",
+  "summary": "Complete formalization of Jannesary, Karimipour, and Chruściński (2023): orthonormal Hermitian operator bases in arbitrary dimension d ≥ 1 via generalized Gell-Mann matrices, affine Bloch-coordinate positive maps between unequal dimensions (Theorem 1, Eq. (11), Corollary 1), complete positivity via Choi matrix and Mehta's lemma (Proposition 2, Eq. (27)), mirrored witnesses (Proposition 3, Eq. (34)), isometry-based positive maps (Example 3 / Appendix A, Eq. (24)), weighted realignment and CCNR / de Vicente criteria (Proposition 4, Theorem 2, Eqs. (38)–(40)), and exact equivalence of the witness class (11) with the (0,0) de Vicente / realignment-like criterion (Theorem 3, Eqs. (41)–(51)).",
   "id": "AffRealign23",
   "title": "A class of entanglement witnesses and a realignment-like criterion",
   "arxiv_id": "2308.07019",
@@ -19,22 +19,201 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "§2.2, Theorem 1 and Eqs. (11)–(16), pp. 3–4",
-      "statement": "The affine radius inequality is sufficient for positivity of the stated maps.",
+      "locator": "§2.2–2.5, Theorem 1, Corollary 1, Propositions 2–3, Example 3 (Appendix A), Eqs. (11)–(34), pp. 3–7",
+      "statement": "For affine Bloch-coordinate linear maps Φ : M_{d₁}(ℂ) → M_{d₂}(ℂ) in arbitrary orthonormal Hermitian operator bases, the affine radius inequality √(d₂-1)‖t‖ + √(d₁-1)‖s‖ + √((d₁-1)(d₂-1))‖Λ‖_∞ ≤ R₀₀ is sufficient for positivity (Theorem 1) and yields Corollary 1, the Choi-matrix complete positivity condition (Proposition 2), the mirrored-witness bound μ ≥ 2 R₀₀ / √(d₁ d₂) (Proposition 3), and positivity of the isometry map of Example 3.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c002",
-      "locator": "§3, Theorems 2–3 and Eq. (39), pp. 7–8",
-      "statement": "A weighted trace-norm bound holds for separable states, and the specified zero-weight case is equivalent to the witness class.",
+      "locator": "§3, Proposition 4, Theorems 2–3 and Eqs. (38)–(51), pp. 7–9",
+      "statement": "Every separable bipartite state in ℂ^{d₁} ⊗ ℂ^{d₂} satisfies the weighted realignment trace-norm bound ‖D₁(x₁) C D₂(x₂)‖₁ ≤ N₁(x₁) N₂(x₂) for all x₁, x₂ ≥ 0 (Theorem 2, specializing to CCNR Proposition 4 at (1,1) and de Vicente at (0,0)), and the (0,0) criterion ‖Q‖₁ ≤ √((d₁-1)(d₂-1)/(d₁ d₂)) is equivalent to nonnegativity on ρ of the entire entanglement witness class characterized by Eq. (11) (Theorem 3).",
       "aspects": [
         "math"
       ]
     }
   ],
   "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.blochVec_norm_le_of_posSemidef",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Bloch radius bound ‖x‖ ≤ √(d-1) x₀ for every positive semidefinite matrix X (Eq. (3))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.blochVec_norm_sq_rankOne",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Exact rank-one Bloch radius identity ‖x‖² = (d-1) x₀² for rank-one projectors |v⟩⟨v| (Eq. (3))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.card_eq",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Cardinality d² - 1 of the traceless basis index set in OrthonormalHermitianBasis."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.elem0_isHermitian",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Hermiticity of the normalized identity basis element Γ₀ = I_d / √d."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.elem0_mul_self_trace",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Hilbert–Schmidt normalization Tr(Γ₀²) = 1."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.elem0_trace",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Trace identity Tr(Γ₀) = √d."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.fullElem_expansion",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Completeness expansion X = ∑_α Tr(Γ_α X) Γ_α for every matrix X ∈ M_d(ℂ)."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.fullElem_isHermitian",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Hermiticity of every basis element Γ_α in the full d²-element basis."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.fullElem_orthonormal",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Hilbert–Schmidt orthonormality Tr(Γ_α Γ_β) = δ_{αβ} of the full operator basis."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.fullElem_transpose_orthonormal",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Hilbert–Schmidt orthonormality Tr(Γ_αᵀ Γ_βᵀ) = δ_{αβ} of the transposed operator basis."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.isHermitian",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Hermiticity field of traceless basis elements in OrthonormalHermitianBasis."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.orthonormal",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Hilbert–Schmidt orthonormality field of traceless basis elements in OrthonormalHermitianBasis."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.pos_dim",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Positive dimension constraint 0 < d of OrthonormalHermitianBasis."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.traceCoord_eq_div_sqrt",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Identity x₀ = Tr(X).re / √d for the identity coordinate."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.trace_mul_hermitian_real",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Reality of Tr(A B) for Hermitian matrices A, B."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.trace_re_eq_sqrt_mul_traceCoord",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Identity Tr(X).re = √d · x₀."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.trace_sq_re_eq_coords",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Parseval purity identity Tr(X²).re = x₀² + ‖x‖² for Hermitian matrices X."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.OrthonormalHermitianBasis.trace_zero",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Tracelessness field Tr(Γ_k) = 0 in OrthonormalHermitianBasis."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.affineMap_coords",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact Bloch-coordinate action (y₀, y) = (R₀₀ x₀ + s·x, x₀ t + Λ x) of affineMap (Eqs. (6)–(9))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.affineMap_isHermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Hermiticity preservation of affineMap."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.affineMap_on_hermitian",
+      "claims": [
+        "c001"
+      ],
+      "note": "Explicit basis expansion of Φ(X) on Hermitian inputs X."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.affineMap_tracePreserving_iff",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact characterization of trace-preserving affine maps: R₀₀ = √(d₁/d₂) and s = 0."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.affineMap_unital_iff",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact characterization of unital affine maps: R₀₀ = √(d₂/d₁) and t = 0."
+    },
     {
       "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.affine_norm_le",
       "claims": [
@@ -43,18 +222,135 @@
       "note": "Output norm and output trace-coordinate inequality for arbitrary real finite coordinate spaces."
     },
     {
-      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.posSemidef_of_trace_purity",
-      "claims": [
-        "c001"
-      ],
-      "note": "Spectral proof of the trace and purity sufficient condition used in the paper."
-    },
-    {
       "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.affine_output_posSemidef",
       "claims": [
         "c001"
       ],
       "note": "The sufficient condition yields positivity of a Hermitian output with the supplied source trace and purity identities."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.choiMatrix_affineMap_eq",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Exact Choi matrix representation C_Φ = ∑ R_{βα} Γ_αᵀ ⊗ Ω_β of affineMap (Eqs. (29)–(30), (41))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.choiMatrix_affineMap_isHermitian",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Hermiticity of the Choi matrix / entanglement witness C_Φ."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.choiMatrix_affineMap_trace_and_purity",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact Choi trace Tr(C_Φ) = R₀₀ √(d₁ d₂) and purity Tr(C_Φ²) = R₀₀² + ‖s‖² + ‖t‖² + Tr(Λᵀ Λ) (Eq. (31))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.choiMatrix_trace_kronecker",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Choi–Jamiołkowski pairing Tr(C_Φ (Aᵀ ⊗ B)) = Tr(Φ(A) B)."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.corollary_1_qubit",
+      "claims": [
+        "c001"
+      ],
+      "note": "Corollary 1 (Eq. (19)): for d₁ = d₂ = 2, ‖t‖ + ‖s‖ + ‖Λ‖_∞ ≤ R₀₀ implies positivity."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.corollary_1_unital_tp",
+      "claims": [
+        "c001"
+      ],
+      "note": "Corollary 1 (Eq. (20)): for unital trace-preserving maps in equal dimensions d ≥ 2, ‖Λ‖_∞ ≤ 1/(d-1) implies positivity."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.de_vicente_criterion",
+      "claims": [
+        "c002"
+      ],
+      "note": "The (0,0) de Vicente separability criterion ‖Q‖₁ ≤ √((d₁-1)(d₂-1)/(d₁ d₂)) (Eq. (51))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.example_3_isometry_positive",
+      "claims": [
+        "c001"
+      ],
+      "note": "Example 3 & Appendix A (Eq. (24)): positivity of the isometry map Φ(X) = I_{d₂} Tr(X) - ∑ O_{βα} Tr(Γ_α X) Ω_β for O Oᵀ = I."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.exists_orthonormalHermitianBasis",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Constructive existence of an OrthonormalHermitianBasis in every finite dimension d ≥ 1 via generalized Gell-Mann matrices."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.posSemidef_of_trace_purity",
+      "claims": [
+        "c001"
+      ],
+      "note": "Spectral proof of Mehta's trace-and-purity sufficient condition for positive semidefiniteness (Lemma / Eq. (10))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.proposition_2_completely_positive",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proposition 2 (Eq. (27)): sufficient condition ‖s‖² + ‖t‖² + Tr(Λ Λᵀ) ≤ R₀₀²/(d₁ d₂ - 1) for Choi positivity / complete positivity."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.proposition_3_mirrored_witness",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proposition 3 (Eq. (34)): if W satisfies Eq. (11) and μ ≥ 2 R₀₀ / √(d₁ d₂), then the mirrored witness W_μ = μ I - W is nonnegative on all separable states."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.proposition_4_ccnr",
+      "claims": [
+        "c002"
+      ],
+      "note": "Proposition 4 (Eq. (38)): CCNR realignment bound ‖C‖₁ ≤ 1 for all separable states."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.theorem_1_positive",
+      "claims": [
+        "c001"
+      ],
+      "note": "Theorem 1 (Eqs. (11)–(18)): full positivity proof for affineMap in arbitrary unequal dimensions d₁, d₂ ≥ 1 under the affine radius inequality."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.theorem_2_weighted_realignment",
+      "claims": [
+        "c002"
+      ],
+      "note": "Theorem 2 (Eqs. (39)–(40)): weighted realignment bound ‖D₁(x₁) C D₂(x₂)‖₁ ≤ N₁(x₁) N₂(x₂) for all separable states and all x₁, x₂ ≥ 0."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.theorem_3_witness_realignment_equivalence",
+      "claims": [
+        "c002"
+      ],
+      "note": "Theorem 3 (Eqs. (41)–(51)): exact equivalence between nonnegativity of every witness in the Eq. (11) class on ρ and the (0,0) de Vicente / realignment-like bound ‖Q‖₁ ≤ √((d₁-1)(d₂-1)/(d₁ d₂))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.witness_nonneg_on_separable",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Every Choi witness C_Φ satisfying Eq. (11) has Tr(C_Φ ρ) ≥ 0 for every finite separable bipartite state ρ."
     }
   ],
   "supplemental_results": [],
@@ -62,42 +358,112 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Certify the affine positivity condition and the realignment equivalence in unequal local dimensions.",
-      "boundary": "The affine norm bound, spectral proof of Mehta's criterion, and positivity whenever the output has the source's trace and purity coordinates are proved. Construction and rank-one extension of the full map family, Eq. (39), and realignment equivalence are open.",
+      "rank": "A",
+      "target": "Verify the affine positivity criterion (Theorem 1), Corollary 1, Propositions 2–3, Example 3, the weighted realignment criterion (Theorem 2 / Proposition 4), and the exact witness-realignment equivalence (Theorem 3) in arbitrary unequal local dimensions.",
+      "boundary": "Both source claims (c001, c002) are completely formalized in Lean 4 for arbitrary unequal finite dimensions d1, d2 and arbitrary orthonormal Hermitian operator bases (with constructive Gell-Mann existence for all d >= 1): Theorem 1 (Eqs. (11)-(18)), Corollary 1 (Eqs. (19)-(20)), Proposition 2 (Eq. (27)), Proposition 3 (Eq. (34)), Example 3 / Appendix A (Eq. (24)), Proposition 4 / CCNR (Eq. (38)), Theorem 2 weighted realignment (Eqs. (39)-(40)), de Vicente criterion (Eq. (51)), and Theorem 3 witness-realignment equivalence (Eqs. (41)-(51)).",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.affineMap_tracePreserving_iff",
+          "coverage": "partial_support",
+          "note": "Exact characterization of trace-preserving affine maps."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.affineMap_unital_iff",
+          "coverage": "partial_support",
+          "note": "Exact characterization of unital affine maps."
+        },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.affine_norm_le",
           "coverage": "partial_support",
-          "note": "Output norm and output trace-coordinate inequality for arbitrary real finite coordinate spaces."
+          "note": "Affine output norm and trace-coordinate inequality in real finite coordinate spaces."
         },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.affine_output_posSemidef",
           "coverage": "partial_support",
-          "note": "The sufficient condition yields positivity of a Hermitian output with the supplied source trace and purity identities."
+          "note": "Positivity of Hermitian outputs satisfying the trace and purity inequalities."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.corollary_1_qubit",
+          "coverage": "full",
+          "note": "Corollary 1 (Eq. (19)) qubit specialization ||t|| + ||s|| + ||Lambda||_infty <= R00."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.corollary_1_unital_tp",
+          "coverage": "full",
+          "note": "Corollary 1 (Eq. (20)) unital trace-preserving specialization ||Lambda||_infty <= 1/(d-1)."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.de_vicente_criterion",
+          "coverage": "full",
+          "note": "The (0,0) de Vicente separability criterion ||Q||_1 <= sqrt((d1-1)(d2-1)/(d1 d2)) (Eq. (51))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.example_3_isometry_positive",
+          "coverage": "full",
+          "note": "Example 3 / Appendix A (Eq. (24)) positivity of the isometry-based map for O O^T = I."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.exists_orthonormalHermitianBasis",
+          "coverage": "partial_support",
+          "note": "Constructive existence of orthonormal Hermitian bases for every d >= 1 via generalized Gell-Mann matrices."
         },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.posSemidef_of_trace_purity",
           "coverage": "partial_support",
-          "note": "Spectral proof of the trace and purity sufficient condition used in the paper."
+          "note": "Spectral proof of Mehta's trace-and-purity positivity lemma (Eq. (10))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.proposition_2_completely_positive",
+          "coverage": "full",
+          "note": "Proposition 2 (Eq. (27)) Choi-matrix complete positivity sufficient condition."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.proposition_3_mirrored_witness",
+          "coverage": "full",
+          "note": "Proposition 3 (Eq. (34)) mirrored-witness bound mu >= 2 R00 / sqrt(d1 d2)."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.proposition_4_ccnr",
+          "coverage": "full",
+          "note": "Proposition 4 (Eq. (38)) CCNR realignment bound ||C||_1 <= 1 on separable states."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.theorem_1_positive",
+          "coverage": "full",
+          "note": "Complete proof of Theorem 1 (Eqs. (11)-(18)) for affine maps in arbitrary unequal dimensions."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.theorem_2_weighted_realignment",
+          "coverage": "full",
+          "note": "Theorem 2 (Eqs. (39)-(40)) weighted realignment bound ||D1(x1) C D2(x2)||_1 <= N1(x1) N2(x2) for all x1, x2 >= 0."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.theorem_3_witness_realignment_equivalence",
+          "coverage": "full",
+          "note": "Theorem 3 (Eqs. (41)-(51)) exact equivalence between the Eq. (11) witness class and the (0,0) realignment-like criterion."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AffRealign23.witness_nonneg_on_separable",
+          "coverage": "partial_support",
+          "note": "Nonnegativity of every Eq. (11) Choi witness on all finite separable bipartite states."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The source targets for this review are finite-dimensional criteria or one-shot quantities; the paper provides no asymptotic limit or scaling theorem for them."
+      "reason": "The source establishes finite-dimensional positivity, complete positivity, and realignment equivalence criteria without an asymptotic scaling theorem."
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The source presents operators, states, or channel testers without a gate-level circuit construction or circuit complexity target."
+      "reason": "The source studies linear maps, Choi matrices, and bipartite correlation matrices without a gate-level circuit construction or complexity target."
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "The source claims concern operator identities and mathematical detection criteria without a separate operational resource bound."
+      "reason": "The source establishes operator positivity and separability criteria without an operational resource bound."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "79ffead0400febcc4d623bb993b4a24fc4f89be7"
+    "library_commit": "9aea17c591a18368a1aacda387ba8f46cc9e0509"
   }
 }
