@@ -18,6 +18,7 @@ public import QatlibQuantumEntanglement.Concepts.Separability.XBlocks
 public import QatlibQuantumEntanglement.Papers.AccessGme20.AccessibleBounds
 public import QatlibQuantumEntanglement.Papers.AdaptiveDist26.AdaptiveWerner
 public import QatlibQuantumEntanglement.Papers.AffRealign23.AffinePositivity
+public import QatlibQuantumEntanglement.Papers.AffRealign23.RealignmentEquivalence
 public import QatlibQuantumEntanglement.Papers.AllBipDistill18.PositiveRank
 public import QatlibQuantumEntanglement.Papers.AllIncompat23.BilateralSharpness
 public import QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocPureOptimum
