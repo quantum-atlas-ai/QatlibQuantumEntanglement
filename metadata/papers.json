@@ -7996,10 +7996,11 @@
     "doi": "10.1103/physreva.88.054101",
     "file": "metadata/papers/TransPerfect13.json",
     "modules": [
+      "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
       "QatlibQuantumEntanglement.Papers.TransPerfect13.TranslationMonogamy"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 15,
     "title": "Violation of Bell inequality in perfect translation invariant systems",
     "year": "2013"
   },
@@ -8339,10 +8340,11 @@
     "doi": "10.1103/physreva.77.014104",
     "file": "metadata/papers/VerticalBell07.json",
     "modules": [
+      "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
       "QatlibQuantumEntanglement.Papers.VerticalBell07.VerticalSchmidtScore"
     ],
     "supplemental_results": 0,
-    "theorems": 3,
+    "theorems": 26,
     "title": "Local vertical measurements and violation of Bell inequality",
     "year": "2007"
   },

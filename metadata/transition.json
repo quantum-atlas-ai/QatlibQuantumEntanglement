@@ -1,6 +1,6 @@
 {
-  "base_metadata_commit": "7a919fea4d0fe06bfc9a0c12d138911eb0e11144",
-  "candidate_library_commit": "82d1bf304388584b4b1d37e49553dc3c09452de9",
+  "base_metadata_commit": "df93164381aa70eb713d9f401daed70b80ebbb38",
+  "candidate_library_commit": "d96d41f0c65b03f429d26bc19380223ea887fad1",
   "retained_papers": {
     "AccessGme20": "313015a681f6d9b673475cbc8183f888515f229729428b2200e3d7659fcbce98",
     "AdaptiveDist26": "31853ca0e3e22e9e4b95797b0a16568dc0c507a5d4c545c8b477c8374a85a3bb",
@@ -372,6 +372,7 @@
     "SloccSemi07": "a453f4961497cee47ac81e70995c95fe4c737525f12483ec2f18df4e5d99dc87",
     "SmallWitness25": "e546221bc63bfc5e0e3d8b254e1ace2ce37eb95076216afd262d7505d50a696f",
     "SmellBell26": "5228f603ef5771ad0d6f2861b2cc7f124bdd6394353d37451c4679e38d0b2d16",
+    "SourceB22N42": "ba3dcc0da1f267b098c3bda43b2969c7cd4d1914e822d713c818f11139404e6b",
     "SpaDecomp13": "f8e003987f8e9caa4c5cd640a8949528c31391b026916ef06f25cda61dcd13d3",
     "SpaOptimal13": "f67d8dc6d04777f04ab35a309104afc998fff1b45bc5110368a780f0608294af",
     "SpectralCglmp25": "c6487b3c2f7a9f3813a862229ad23c10cc3182b1d70bd0d6c7b77c77b0619b28",
@@ -414,7 +415,6 @@
     "ToricQudit25": "27fee7282e4eb27fe479ee9cddbaf128ca5c725a85ee0698a8478cd5bda19937",
     "TraceDyn22": "88c83a60620699cd0587c262c11cdd28753e3e25c7e3a5fcbd3f0e61ae39442c",
     "TransBell13": "ee55a333745217c8fc9380e4a40c86b10965c24c4010e7b67e4d91a0d9ea9c3e",
-    "TransPerfect13": "8008453f2f2bff208eff2a44c417f4f531647c3fb783d8033d6360bb08c05faa",
     "TriPhoton24": "9d1a316213a86ad75103aee4573af56b22c9082e07b5abbead2415f7c37be9fc",
     "TropicalBell24": "fd302b1c8df0b6a6f81f553bd4dcfd2caeb8cb7d95e9bf4432e44fa9bec25083",
     "TrustedInput19": "db0f05f03ffd98a3e593d1ff56c3ed24c8a737bdec5c565586eec80cda1fbf33",
@@ -431,7 +431,6 @@
     "UnivScheme23": "ac8964d412ca551ce33fe913deb8d9417a6d7bbfc74dc0a08b755cd0b21b7862",
     "UnreliableNet25": "d528d3a98ac3b0f57cccf8dcb767aa189cbd4aadb0f42904ae089e37577f27af",
     "UpbTiles99": "34ae45a20726af74a03881b1f457bd2c75cf8f02b3eab399697f8aaac3ad48d2",
-    "VerticalBell07": "2a52117a777d6dc2fc2a6116550f03c49b9257f60c3ae11c2786f893179e025d",
     "VqcPurif22": "4f7b4ce37ffbff9945b61842ade09f6e168e95f8cd686ecde713aad0f641ff17",
     "WeakBell25": "45ac896e683271294a9147026988a8c1a0054bc2e9688ea5716de2458ac3e506",
     "WeakOptimal14": "c65822bff10d02d641469fb1b082064001a27b8114d4f0b3d187ae5f969548ee",

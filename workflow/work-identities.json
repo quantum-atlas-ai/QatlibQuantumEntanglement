@@ -106,7 +106,7 @@
         {
           "library": "QatlibQuantumEntanglement",
           "paper_path": "metadata/papers/VerticalBell07.json",
-          "lean_commit": "26c829402c8cad3b521f2969080366835d93ca46"
+          "lean_commit": "d96d41f0c65b03f429d26bc19380223ea887fad1"
         }
       ]
     },
@@ -1262,7 +1262,7 @@
         {
           "library": "QatlibQuantumEntanglement",
           "paper_path": "metadata/papers/TransPerfect13.json",
-          "lean_commit": "1676da12345b9504f75fd439fa892bfcf5525d5d"
+          "lean_commit": "d96d41f0c65b03f429d26bc19380223ea887fad1"
         }
       ]
     },

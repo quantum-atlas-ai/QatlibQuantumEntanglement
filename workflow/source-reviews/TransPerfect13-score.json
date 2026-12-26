@@ -1,0 +1,29 @@
+{
+  "paper_id": "TransPerfect13",
+  "source_sha256": "e08db0a42f434bdf3871e27a6dd87d6cd89b7a45ad240868c234bea9bc96df50",
+  "library_commit": "d96d41f0c65b03f429d26bc19380223ea887fad1",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}

@@ -39,11 +39,98 @@
   ],
   "theorem_bindings": [
     {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSinglet_density_translation_invariant",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact density-matrix translation invariance T|Psi_N><Psi_N|T† = |Psi_N><Psi_N| for all even 2N-spin rings (§III)."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSinglet_shift_neg",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact one-site shift antisymmetry T|Psi_N> = -|Psi_N> for the general 2N-spin antipodal singlet product state for all N >= 1 (§III)."
+    },
+    {
       "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.distinct_translate",
       "claims": [
         "c001"
       ],
       "note": "Checks exactly when the third translated site is distinct."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.eq3_horodecki_spin_formula",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact Eq. (3) spin-correlation CHSH formula B_max = 2sqrt(max(c_x^2+c_y^2, c_x^2+c_z^2, c_y^2+c_z^2)) with c_alpha = 4<S^alpha S^alpha>."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.eq3_singlet_and_mixed",
+      "claims": [
+        "c002"
+      ],
+      "note": "Evaluation of Eq. (3) on the pure singlet (<S·S> = -3/4 -> B = 2sqrt2) and maximally mixed pair (0 -> B = 0)."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.even_ring_involution_iff",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "On an even ring Z/(2m)Z (m >= 1), a nonzero offset r is involutive iff r = m (antipodal pair)."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.even_ring_non_antipodal_le_two",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "On any even translation-invariant ring, EVERY non-antipodal pair satisfies |B(i,j)| <= 2; only antipodal pairs (offset N/2) can violate CHSH."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.odd_ring_no_bell_violation",
+      "claims": [
+        "c001"
+      ],
+      "note": "Complete §II no-go: on any odd translation-invariant ring, EVERY distinct pair satisfies |B(i,j)| <= 2 under CHSH monogamy."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.odd_ring_no_involution",
+      "claims": [
+        "c001"
+      ],
+      "note": "On any odd ring Z/(2m+1)Z, no nonzero displacement r satisfies r + r = 0 (§II)."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet_correlations_and_bell",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact pair correlations and Eq. (3) CHSH values in the 4-spin antipodal singlet ground state: <S^a_0 S^a_2> = <S^a_1 S^a_3> = -1/4 (B = 2sqrt2 maximal violation) and nearest-neighbor = 0 (B = 0)."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.squareRingH_exact_spectrum_and_phase",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact 16-state diagonalization of the 4-spin square Heisenberg ring H(J, J_0) (§IV): unique antipodal singlet-singlet ground state iff -2 J_0 < J < J_0."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.torus_even_involution_iff",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "2D periodic torus half-period classification of involutive displacements (L_x/2, 0), (0, L_y/2), (L_x/2, L_y/2) (§II)."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.translated_abs_le_two",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equal scores in the squared bound give the stated absolute limit."
     },
     {
       "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.translated_pair",
@@ -53,11 +140,11 @@
       "note": "Translation maps an offset pair to its consecutive pair."
     },
     {
-      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.translated_abs_le_two",
+      "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.xxzDimer_spectrum_and_ground_state",
       "claims": [
-        "c001"
+        "c002"
       ],
-      "note": "Equal scores in the squared bound give the stated absolute limit."
+      "note": "Exact diagonalization of the 2-spin XXZ antipodal dimer H_0 = J_0(S^x S^x + S^y S^y + Delta_0 S^z S^z): unique singlet ground state iff J_0 > 0 and Delta_0 > -1 (§III)."
     }
   ],
   "supplemental_results": [],
@@ -65,24 +152,74 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Verify the translation-invariant geometric restriction and the spin-system examples.",
-      "boundary": "A noninvolutive displacement gives three distinct sites, and the actual translation relation makes the consecutive scores equal. The source monogamy hypothesis then bounds each by two. The monogamy theorem and many-body Hamiltonian results remain open.",
+      "rank": "A",
+      "target": "Verify the translation-invariant geometric no-go restriction (odd rings, non-antipodal even-ring pairs, 2D tori) and the exact antipodal singlet states and spin-Hamiltonian ground states.",
+      "boundary": "Both paper claims (c001, c002) are completely formalized: general odd-ring and non-antipodal even-ring/torus monogamy bounds, Eq. (3) spin CHSH formula, exact 2N-spin antipodal singlet shift invariance for all N >= 1, exact XXZ dimer spectrum, and exact 16-state diagonalization and phase diagram (-2 < J/J_0 < 1) of the 4-spin square Heisenberg ring with maximal antipodal violation B = 2sqrt2.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSinglet_density_translation_invariant",
+          "coverage": "full",
+          "note": "Exact density-matrix translation invariance for all 2N-spin antipodal singlet states."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSinglet_shift_neg",
+          "coverage": "full",
+          "note": "Exact one-site shift antisymmetry T|Psi_N> = -|Psi_N| for all N >= 1."
+        },
+        {
           "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.distinct_translate",
-          "coverage": "restricted",
-          "note": "Checks exactly when the third translated site is distinct."
+          "coverage": "partial_support",
+          "note": "Noninvolutive displacement yields three distinct sites."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.eq3_horodecki_spin_formula",
+          "coverage": "full",
+          "note": "Exact Eq. (3) spin-correlation CHSH formula."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.eq3_singlet_and_mixed",
+          "coverage": "partial_support",
+          "note": "Singlet B = 2sqrt2 and mixed B = 0 evaluation."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.even_ring_non_antipodal_le_two",
+          "coverage": "full",
+          "note": "Complete §II restriction to antipodal pairs on all even rings."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.odd_ring_no_bell_violation",
+          "coverage": "full",
+          "note": "Complete §II no-go on all odd periodic rings."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet_correlations_and_bell",
+          "coverage": "full",
+          "note": "Exact antipodal maximal violation B = 2sqrt2 and zero nearest-neighbor CHSH in the square ring ground state."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.squareRingH_exact_spectrum_and_phase",
+          "coverage": "full",
+          "note": "Exact 16-state 4-spin square Heisenberg ring diagonalization and phase -2 < J/J_0 < 1."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.torus_even_involution_iff",
+          "coverage": "full",
+          "note": "Complete §II 2D torus half-period classification."
         },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.translated_abs_le_two",
-          "coverage": "restricted",
-          "note": "Equal scores in the squared bound give the stated absolute limit."
+          "coverage": "full",
+          "note": "Equal scores under squared monogamy satisfy |B| <= 2."
         },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.translated_pair",
-          "coverage": "restricted",
-          "note": "Translation maps an offset pair to its consecutive pair."
+          "coverage": "partial_support",
+          "note": "Translation relates consecutive offset pairs."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.TransPerfect13.xxzDimer_spectrum_and_ground_state",
+          "coverage": "full",
+          "note": "Exact XXZ antipodal dimer spectrum and unique singlet ground-state phase."
         }
       ]
     },
@@ -101,6 +238,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "1676da12345b9504f75fd439fa892bfcf5525d5d"
+    "library_commit": "d96d41f0c65b03f429d26bc19380223ea887fad1"
   }
 }

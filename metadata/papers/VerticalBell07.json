@@ -36,11 +36,149 @@
   ],
   "theorem_bindings": [
     {
-      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.vertical_axes",
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.diagonal_vertical_bound",
       "claims": [
-        "c001"
+        "c002"
       ],
-      "note": "Checks all norm and orthogonality conditions of the directions."
+      "note": "Ky Fan 2-norm upper bound sqrt2(t_1 + t_2) on |Tr(B rho)| over ALL orthogonal unit measurement pairs for any diagonal correlation tensor."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.eq16_trace_formula",
+      "claims": [
+        "c002"
+      ],
+      "note": "General trace formula Tr(U† W U rho) for arbitrary local unitary U and state rho (Eq. (16))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_bellExp",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact vertical Bell expectation for rho(lambda) across arbitrary local vertical measurement pairs."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_entries",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact entries of the source mixed state rho(lambda) (Eq. (17))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_quadForm_nonneg",
+      "claims": [
+        "c002"
+      ],
+      "note": "Positive semidefiniteness of rho(lambda) for all 0 <= lambda <= 4 (Eq. (17))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_strictly_below_tsirelson",
+      "claims": [
+        "c002"
+      ],
+      "note": "For all 0 <= lambda <= 4, optimal vertical Bell value is at most (16/9)*sqrt2 < 2*sqrt2."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_trace_and_hermitian",
+      "claims": [
+        "c002"
+      ],
+      "note": "Unit trace and Hermiticity of rho(lambda) (Eq. (17))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_turning_point",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact regime turning point at lambda = 7/2 where 2*lambda/9 = 7/9."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_vertical_attained",
+      "claims": [
+        "c002"
+      ],
+      "note": "Explicit orthogonal unit measurement settings attaining the exact global optimum in both regimes 0 <= lambda <= 7/2 and 7/2 <= lambda <= 4."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_vertical_upper_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Global mixed-state upper bound |Tr(B rho(lambda))| <= sqrt2(max(7/9, 2*lambda/9) + 2*lambda/9) over ALL orthogonal unit measurement pairs."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_violation_concurrence_gt_06",
+      "claims": [
+        "c002"
+      ],
+      "note": "Strict concurrence threshold C(rho(lambda)) = 2*lambda/9 > sqrt2 - 7/9 > 0.6 for Bell violation (p. 3)."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_violation_iff",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact mixed-state violation iff 2*lambda/9 > sqrt2 - 7/9."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.orthoPair_bisectors",
+      "claims": [
+        "c002"
+      ],
+      "note": "Orthogonal unit-vector bisector decomposition (a ± a')/sqrt2 for arbitrary local vertical pairs."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.orthoPair_coord_sq_le_one",
+      "claims": [
+        "c002"
+      ],
+      "note": "Coordinate-square bound v_k^2 + v'_k^2 <= 1 for any orthogonal unit-vector pair."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_corr",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Exact Bloch correlation tensor T_{ij} = diag(sin theta cos chi, -sin theta sin chi, 1) of arbitrary pure state |psi(theta, chi)>."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_maximal_iff",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Maximal violation 2sqrt2 is attained iff sin theta = 1 (maximally entangled pure state)."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_vertical_attained",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Explicit orthogonal unit measurement settings attaining sqrt2(1 + sin theta) for all (theta, chi)."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_vertical_upper_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Global pure-state vertical Bell upper bound |Tr(B rho(theta, chi))| <= sqrt2(1 + |sin theta|) over ALL orthogonal unit measurement pairs."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_violation_iff",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Exact pure-state violation threshold: sqrt2(1 + sin theta) > 2 iff sin theta > sqrt2 - 1."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.rotZ_orthoPair",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Z-rotation preserves unit-norm and orthogonality of local measurement pairs."
     },
     {
       "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.score_eq",
@@ -55,6 +193,37 @@
         "c001"
       ],
       "note": "Algebraically isolates the exact threshold for this strategy."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.standardW_eigenvectors",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Exact eigenvectors |eta_1>..|eta_4> and eigenvalues {-2sqrt2, 0, 2sqrt2, 0} of W (Eq. (6))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.standardW_entries",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Explicit 4x4 matrix entries of the standard vertical Bell operator W (Eq. (5))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.standardW_spectral_decomp",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Spectral decomposition W = 2sqrt2(|eta_3><eta_3| - |eta_1><eta_1|) (Eq. (7))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.vertical_axes",
+      "claims": [
+        "c001"
+      ],
+      "note": "Checks all norm and orthogonality conditions of the directions."
     }
   ],
   "supplemental_results": [],
@@ -62,24 +231,94 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Verify the orthogonal-measurement pure-state optimum and mixed-state bounds.",
-      "boundary": "The displayed directions are unit and the two local pairs orthogonal. The chosen opposite-z Schmidt phase gives the exact source CHSH curve by complex trace and crosses two at the stated threshold. Global pure-state optimality and mixed-state cases remain open.",
+      "rank": "A",
+      "target": "Verify the orthogonal-measurement pure-state global optimum, spectral decomposition, and mixed-state rho(lambda) global optima and thresholds.",
+      "boundary": "Both paper claims (c001, c002) are completely formalized: spectral decomposition of W (Eqs. (5)-(7), (16)), global pure-state vertical optimum sqrt2(1 + sin theta) and violation threshold sin theta > sqrt2 - 1, and global mixed-state vertical optimum sqrt2(max(7/9, 2*lambda/9) + 2*lambda/9) with PSD proof, turning point lambda = 7/2, and violation threshold > 0.6.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.diagonal_vertical_bound",
+          "coverage": "full",
+          "note": "Global Ky Fan 2-norm bound over all orthogonal unit measurement pairs."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.eq16_trace_formula",
+          "coverage": "partial_support",
+          "note": "Eq. (16) trace representation under arbitrary local unitaries."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_quadForm_nonneg",
+          "coverage": "partial_support",
+          "note": "Positive semidefiniteness of Eq. (17) mixed state rho(lambda)."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_strictly_below_tsirelson",
+          "coverage": "partial_support",
+          "note": "Mixed-state vertical optimum strictly below 2sqrt2."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_turning_point",
+          "coverage": "partial_support",
+          "note": "Exact turning point lambda = 7/2."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_vertical_attained",
+          "coverage": "full",
+          "note": "Exact attainment of mixed-state optimum for all 0 <= lambda <= 4."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_vertical_upper_bound",
+          "coverage": "full",
+          "note": "Global mixed-state vertical Bell upper bound across both regimes."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_violation_concurrence_gt_06",
+          "coverage": "partial_support",
+          "note": "Mixed-state violation requires concurrence > 0.6."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_violation_iff",
+          "coverage": "full",
+          "note": "Exact mixed-state violation condition 2*lambda/9 > sqrt2 - 7/9."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_maximal_iff",
+          "coverage": "partial_support",
+          "note": "Maximal violation 2sqrt2 iff sin theta = 1."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_vertical_attained",
+          "coverage": "full",
+          "note": "Attainment of sqrt2(1 + sin theta) for arbitrary (theta, chi)."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_vertical_upper_bound",
+          "coverage": "full",
+          "note": "Global pure-state vertical Bell upper bound over all orthogonal settings."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_violation_iff",
+          "coverage": "full",
+          "note": "Violation iff sin theta > sqrt2 - 1."
+        },
+        {
           "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.score_eq",
-          "coverage": "restricted",
-          "note": "Computes the four actual normalized state pairings and simplifies the trigonometric expression."
+          "coverage": "full",
+          "note": "Exact Schmidt-state vertical CHSH curve sqrt2(1 + sin theta)."
         },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.score_violation_iff",
-          "coverage": "restricted",
-          "note": "Algebraically isolates the exact threshold for this strategy."
+          "coverage": "full",
+          "note": "Exact pure-state violation threshold sin theta > sqrt2 - 1."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.standardW_spectral_decomp",
+          "coverage": "full",
+          "note": "Eq. (7) spectral decomposition of standard vertical Bell operator W."
         },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.VerticalBell07.vertical_axes",
-          "coverage": "restricted",
-          "note": "Checks all norm and orthogonality conditions of the directions."
+          "coverage": "partial_support",
+          "note": "Unit norm and orthogonality of displayed vertical axes."
         }
       ]
     },
@@ -98,6 +337,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "26c829402c8cad3b521f2969080366835d93ca46"
+    "library_commit": "d96d41f0c65b03f429d26bc19380223ea887fad1"
   }
 }

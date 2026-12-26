@@ -46219,6 +46219,38 @@
     "statement": "theorem translated_sum : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] (a : G → ℝ) (s : G), ∑ i, a (i + s) = ∑ i, a i",
     "statement_sha256": "b623d64eed486dadbf0f33b116e2d1a224ace197d8a9f8e586b9a8cea4ee2895"
   },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSinglet_density_translation_invariant": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "Density-matrix translation invariance of `|Ψ_N⟩⟨Ψ_N|` on `2N` spins for EVERY `N ≥ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem antipodalSinglet_density_translation_invariant : ∀ {N : ℕ} (hN : 0 < N) (x y : Fin (2 * N) → Bool),\n  QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSingletAmp N\n        (QatlibQuantumEntanglement.Papers.TransPerfect13.shift2N N hN x) *\n      QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSingletAmp N\n        (QatlibQuantumEntanglement.Papers.TransPerfect13.shift2N N hN y) =\n    QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSingletAmp N x *\n      QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSingletAmp N y",
+    "statement_sha256": "9f89f3c25e1a3f2ad2e56390e91d2925e56eb852760e0fd62f62f2c20a948c34"
+  },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSinglet_shift_neg": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "**Exact translation invariance of the `2N`-spin antipodal singlet product (`c002`)**:\nUnder a single cyclic lattice shift `T`, the state vector `|Ψ_N⟩` acquires a uniform global\nsign `-1` (`T |Ψ_N⟩ = -|Ψ_N⟩`, because the pair `(N-1, 2N-1)` swaps orientation to\n`(N, 0)` while `|Ψ⁻⟩` is antisymmetric!), so the pure-state density matrix `|Ψ_N⟩⟨Ψ_N|` is\n**EXACTLY TRANSLATION INVARIANT** for EVERY `N ≥ 1`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem antipodalSinglet_shift_neg : ∀ {N : ℕ} (hN : 0 < N) (x : Fin (2 * N) → Bool),\n  QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSingletAmp N\n      (QatlibQuantumEntanglement.Papers.TransPerfect13.shift2N N hN x) =\n    -QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSingletAmp N x",
+    "statement_sha256": "02214f7f9e67aa35251c6dc77ea2696f9e1473ce6643032c416aa0a08854c739"
+  },
   "QatlibQuantumEntanglement.Papers.TransPerfect13.distinct_translate": {
     "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/TranslationMonogamy.lean",
     "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.TranslationMonogamy",
@@ -46234,6 +46266,153 @@
     ],
     "statement": "theorem distinct_translate : ∀ {G : Type u_1} [inst : AddCommGroup G] (i d : G), d ≠ 0 → d + d ≠ 0 → i ≠ i + d ∧ i + d ≠ i + d + d ∧ i ≠ i + d + d",
     "statement_sha256": "e9dc76173737cd27ab20075e59d38b3fdd140ee846da15872d27410de7788e69"
+  },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.eq3_horodecki_spin_formula": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "**Eq. (3) algebraic identity (`c002`)**:\nIn Pauli units (`t_x = t_y = 4 Sxx`, `t_z = 4 Szz`), the Horodecki CHSH maximum\n`2 √(max(t_x² + t_y², max(t_x² + t_z², t_y² + t_z²)))` equals `spinChshEq3 Sxx Szz`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem eq3_horodecki_spin_formula : ∀ (Sxx Szz : ℝ),\n  have tx := 4 * Sxx;\n  have tz := 4 * Szz;\n  2 * √(max (tx ^ 2 + tx ^ 2) (max (tx ^ 2 + tz ^ 2) (tx ^ 2 + tz ^ 2))) =\n    QatlibQuantumEntanglement.Papers.TransPerfect13.spinChshEq3 Sxx Szz",
+    "statement_sha256": "a7f4ee33d011792538994a04c12009b61e4321920a5b642d94ef68092b55d9d2"
+  },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.eq3_singlet_and_mixed": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "On a singlet pair (`⟨SˣSˣ⟩ = ⟨SʸSʸ⟩ = ⟨SᶻSᶻ⟩ = -1/4`), Eq. (3) yields exact `2√2`;\non a maximally mixed pair (`⟨SˣSˣ⟩ = ⟨SᶻSᶻ⟩ = 0`), Eq. (3) yields `0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem eq3_singlet_and_mixed : QatlibQuantumEntanglement.Papers.TransPerfect13.spinChshEq3 (-(1 / 4)) (-(1 / 4)) = 2 * √2 ∧\n  QatlibQuantumEntanglement.Papers.TransPerfect13.spinChshEq3 0 0 = 0",
+    "statement_sha256": "c3ec065918396ac45ea7c2c7c6cd2bcd86c1bf6a48720968f029fa4df0335b20"
+  },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.even_ring_involution_iff": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "On an even periodic chain `ZMod (2 * N)` (`N ≥ 1`), the UNIQUE nonzero involutive\ndisplacement is the antipodal half-period `d = N`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem even_ring_involution_iff : ∀ {N : ℕ}, 0 < N → ∀ (d : ZMod (2 * N)), d ≠ 0 ∧ d + d = 0 ↔ d = ↑N",
+    "statement_sha256": "c68e4f132ed8a25f2314b9ddb9607e534272ae0b807c4fbb2dffacbbc4e75c1f"
+  },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.even_ring_non_antipodal_le_two": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "**Even-ring antipodal restriction theorem (§II, `c001`)**:\nIn ANY even-sized translation-invariant periodic chain `ZMod (2 * N)` (`N ≥ 1`) obeying\nsquared CHSH monogamy, EVERY distinct non-antipodal pair `(i, j)` (`j ≠ i + N`) satisfies\n`|F(i, j)| ≤ 2`. Hence ONLY antipodal longest-diagonal pairs `(i, i + N)` can violate CHSH!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem even_ring_non_antipodal_le_two : ∀ {N : ℕ},\n  0 < N →\n    ∀ (F : ZMod (2 * N) → ZMod (2 * N) → ℝ),\n      (∀ (i j d : ZMod (2 * N)), F (i + d) (j + d) = F i j) →\n        (∀ (i j k : ZMod (2 * N)), i ≠ j → j ≠ k → i ≠ k → F i j ^ 2 + F j k ^ 2 ≤ 8) →\n          ∀ (i j : ZMod (2 * N)), i ≠ j → j ≠ i + ↑N → |F i j| ≤ 2",
+    "statement_sha256": "9105b22c40a47e072a7e4782550cb7efe12b6abca80afd3e35cb9addfe8a6af7"
+  },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.odd_ring_no_bell_violation": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "**Odd-ring no-go theorem (§II, `c001`)**:\nIn ANY odd-sized translation-invariant periodic chain `ZMod m` (`Odd m`) obeying squared\nCHSH monogamy `F(i, j)² + F(j, k)² ≤ 8`, NO distinct pair `(i, j)` can violate the CHSH\ninequality: `|F(i, j)| ≤ 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem odd_ring_no_bell_violation : ∀ {m : ℕ},\n  Odd m →\n    ∀ (F : ZMod m → ZMod m → ℝ),\n      (∀ (i j d : ZMod m), F (i + d) (j + d) = F i j) →\n        (∀ (i j k : ZMod m), i ≠ j → j ≠ k → i ≠ k → F i j ^ 2 + F j k ^ 2 ≤ 8) → ∀ (i j : ZMod m), i ≠ j → |F i j| ≤ 2",
+    "statement_sha256": "8a9511254e492e1b514a60dfccbb2132261776e93ea08099155711ec394a327d"
+  },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.odd_ring_no_involution": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "On any odd periodic chain `ZMod m`, no nonzero displacement is involutive (`d + d ≠ 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem odd_ring_no_involution : ∀ {m : ℕ}, Odd m → ∀ {d : ZMod m}, d ≠ 0 → d + d ≠ 0",
+    "statement_sha256": "e25f15883f8c38e98c5e0f310a088e751e5e46150f6bc34d515b4b0cd6c9699a"
+  },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet_correlations_and_bell": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "**Exact pair spin correlations and Bell values of the 4-spin antipodal singlet-singlet ground\nstate (`c002`)**:\nIn `sqSingletKet`:\n- Diagonal pairs `(0, 2)` and `(1, 3)` have `⟨S_p · S_q⟩ = -3/4` (each component `-1/4`),\n  giving `B₀₂ = B₁₃ = 2√2` (maximal Tsirelson violation!).\n- Nearest-neighbor pairs `(0, 1), (1, 2), (2, 3), (3, 0)` have `⟨S_p · S_q⟩ = 0` (each component `0`),\n  giving `B₀₁ = B₁₂ = B₂₃ = B₃₀ = 0`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem sqSingletKet_correlations_and_bell : QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet ⬝ᵥ\n      QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet =\n    1 ∧\n  QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet ⬝ᵥ\n        (QatlibQuantumEntanglement.Papers.TransPerfect13.spinDot 0 2).mulVec\n          QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet =\n      -(3 / 4) ∧\n    QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet ⬝ᵥ\n          (QatlibQuantumEntanglement.Papers.TransPerfect13.spinDot 1 3).mulVec\n            QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet =\n        -(3 / 4) ∧\n      QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet ⬝ᵥ\n            (QatlibQuantumEntanglement.Papers.TransPerfect13.spinDot 0 1).mulVec\n              QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet =\n          0 ∧\n        QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet ⬝ᵥ\n              (QatlibQuantumEntanglement.Papers.TransPerfect13.spinDot 1 2).mulVec\n                QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet =\n            0 ∧\n          QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet ⬝ᵥ\n                (QatlibQuantumEntanglement.Papers.TransPerfect13.spinDot 2 3).mulVec\n                  QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet =\n              0 ∧\n            QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet ⬝ᵥ\n                (QatlibQuantumEntanglement.Papers.TransPerfect13.spinDot 3 0).mulVec\n                  QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet =\n              0",
+    "statement_sha256": "9246afe827ad3f69f58c9e06eafcdbaff2a8f570ae9aeb6e70933f9cb6a434a8"
+  },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.squareRingH_exact_spectrum_and_phase": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "**Complete 16-state exact diagonalization of the 4-spin square Heisenberg ring (`c002`)**:\n1. The 16 vectors `sqEigvec 0 .. sqEigvec 15` are pairwise orthogonal and nonzero (hence a\n   complete orthogonal eigenbasis of `ℝ¹⁶`).\n2. Every `sqEigvec k` is an exact eigenvector of `squareRingH J J₀` with eigenvalue `sqEigval J J₀ k`.\n3. `sqSingletKet = (1/2) • sqEigvec 0` has unit norm and is translation invariant up to `-1`.\n4. **Exact phase boundary (Fig. 2)**: For `J₀ > 0`, the antipodal singlet-singlet state\n   `sqSingletKet` is the STRICT UNIQUE GROUND STATE of `squareRingH J J₀` **if and only if\n   `-2 * J₀ < J ∧ J < J₀`** (i.e. `-2 < J / J₀ < 1`)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem squareRingH_exact_spectrum_and_phase : ∀ (J J₀ : ℝ),\n  (∀ (k : Fin 16),\n      QatlibQuantumEntanglement.Papers.TransPerfect13.sqEigvec k ⬝ᵥ\n          QatlibQuantumEntanglement.Papers.TransPerfect13.sqEigvec k ≠\n        0) ∧\n    (∀ (k l : Fin 16),\n        k ≠ l →\n          QatlibQuantumEntanglement.Papers.TransPerfect13.sqEigvec k ⬝ᵥ\n              QatlibQuantumEntanglement.Papers.TransPerfect13.sqEigvec l =\n            0) ∧\n      (∀ (k : Fin 16),\n          (QatlibQuantumEntanglement.Papers.TransPerfect13.squareRingH J J₀).mulVec\n              (QatlibQuantumEntanglement.Papers.TransPerfect13.sqEigvec k) =\n            QatlibQuantumEntanglement.Papers.TransPerfect13.sqEigval J J₀ k •\n              QatlibQuantumEntanglement.Papers.TransPerfect13.sqEigvec k) ∧\n        (0 < J₀ →\n          ((∀ (k : Fin 16),\n              k ≠ 0 →\n                QatlibQuantumEntanglement.Papers.TransPerfect13.sqEigval J J₀ 0 <\n                  QatlibQuantumEntanglement.Papers.TransPerfect13.sqEigval J J₀ k) ↔\n            -2 * J₀ < J ∧ J < J₀))",
+    "statement_sha256": "7a5356c71f49022d95d0305a7d737175b76154d2cbe7c9769bdac331352ca0e8"
+  },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.torus_even_involution_iff": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "**2D torus extension (§II, `c001`)**:\nOn a 2D periodic lattice `ZMod (2 * N₁) × ZMod (2 * N₂)`, a nonzero displacement `(d₁, d₂)`\nis involutive iff it is one of the three half-period offsets `(N₁, 0)`, `(0, N₂)`, `(N₁, N₂)`;\nall other pairs satisfy `|F(p, q)| ≤ 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem torus_even_involution_iff : ∀ {N₁ N₂ : ℕ},\n  0 < N₁ →\n    0 < N₂ → ∀ (d : ZMod (2 * N₁) × ZMod (2 * N₂)), d ≠ 0 ∧ d + d = 0 ↔ d = (↑N₁, 0) ∨ d = (0, ↑N₂) ∨ d = (↑N₁, ↑N₂)",
+    "statement_sha256": "3b168c51ea33e2cc58410d9c1e6c79c5a804e03fe5297761889cf3748a8e3e80"
   },
   "QatlibQuantumEntanglement.Papers.TransPerfect13.translated_abs_le_two": {
     "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/TranslationMonogamy.lean",
@@ -46266,6 +46445,22 @@
     ],
     "statement": "theorem translated_pair : ∀ {G : Type u_1} [inst : AddCommGroup G] (F : G → G → ℝ),\n  (∀ (i j d : G), F (i + d) (j + d) = F i j) → ∀ (i d : G), F i (i + d) = F (i + d) (i + d + d)",
     "statement_sha256": "5b73cf49dc469ec7ce573a299a52beaac9fe1bbcf2e96fd0d00bf2bfa2d74a02"
+  },
+  "QatlibQuantumEntanglement.Papers.TransPerfect13.xxzDimer_spectrum_and_ground_state": {
+    "file": "QatlibQuantumEntanglement/Papers/TransPerfect13/AntipodalBellViolation.lean",
+    "module": "QatlibQuantumEntanglement.Papers.TransPerfect13.AntipodalBellViolation",
+    "note": "**Exact XXZ dimer diagonalization and unique singlet ground state (§III, `c002`)**:\n`dimerBasis` is an orthonormal eigenbasis of `xxzDimer J₀ Δ₀`, and the singlet `|Ψ⁻⟩` is the\nstrict unique ground state if and only if `J₀ > 0 ∧ Δ₀ > -1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TransPerfect13"
+      }
+    ],
+    "statement": "theorem xxzDimer_spectrum_and_ground_state : ∀ (J₀ Δ₀ : ℝ),\n  (∀ (k : Fin 4),\n      (QatlibQuantumEntanglement.Papers.TransPerfect13.xxzDimer J₀ Δ₀).mulVec\n          (QatlibQuantumEntanglement.Papers.TransPerfect13.dimerBasis k) =\n        QatlibQuantumEntanglement.Papers.TransPerfect13.dimerEigval J₀ Δ₀ k •\n          QatlibQuantumEntanglement.Papers.TransPerfect13.dimerBasis k) ∧\n    (∀ (i j : Fin 4),\n        QatlibQuantumEntanglement.Papers.TransPerfect13.dimerBasis i ⬝ᵥ\n            QatlibQuantumEntanglement.Papers.TransPerfect13.dimerBasis j =\n          if i = j then 1 else 0) ∧\n      ((∀ (k : Fin 4),\n          k ≠ 0 →\n            QatlibQuantumEntanglement.Papers.TransPerfect13.dimerEigval J₀ Δ₀ 0 <\n              QatlibQuantumEntanglement.Papers.TransPerfect13.dimerEigval J₀ Δ₀ k) ↔\n        0 < J₀ ∧ -1 < Δ₀)",
+    "statement_sha256": "e9d4261977eeadb3d988ef4384280aa753542120d0445808a3599d388202e751"
   },
   "QatlibQuantumEntanglement.Papers.TriPhoton24.bornProbW0W0_eq": {
     "file": "QatlibQuantumEntanglement/Papers/TriPhoton24/TriangleHardyBorn.lean",
@@ -47377,6 +47572,331 @@
     "statement": "theorem upb_three_qutrit_lower_bound : 2 * (3 - 1) + 1 = 5",
     "statement_sha256": "a86fbffd36034174e64534b56576a9f16cbe269954d14ec061dfb44b46c19192"
   },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.diagonal_vertical_bound": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Ky Fan 2-norm bound for diagonal correlation matrices: for any orthogonal pairs `a ⊥ a'`\nand `b ⊥ b'`, the vertical Bell expectation is bounded by `√2` times the sum of the two\nlargest absolute diagonal entries `|t₀|, |t₁|, |t₂|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem diagonal_vertical_bound : ∀ (t₀ t₁ t₂ : ℝ) {a a' b b' : Fin 3 → ℝ},\n  QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair a a' →\n    QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair b b' →\n      |t₀ * (a 0 * (b 0 + b' 0) + a' 0 * (b 0 - b' 0)) + t₁ * (a 1 * (b 1 + b' 1) + a' 1 * (b 1 - b' 1)) +\n            t₂ * (a 2 * (b 2 + b' 2) + a' 2 * (b 2 - b' 2))| ≤\n        √2 * max (|t₀| + |t₁|) (max (|t₀| + |t₂|) (|t₁| + |t₂|))",
+    "statement_sha256": "f3fc0cd6de0eaeb397c22dc83ed28c598f1e04144ba5006c479dd485a2d61caf"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.eq16_trace_formula": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Eq. (16): For any local unitary `U` and state `ρ`,\n`Tr(U† W U ρ) = 2√2 (Tr(U† |η₃⟩⟨η₃| U ρ) - Tr(U† |η₁⟩⟨η₁| U ρ))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem eq16_trace_formula : ∀ (U ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n  (U.conjTranspose * QatlibQuantumEntanglement.Papers.VerticalBell07.standardW * U * ρ).trace =\n    ↑(2 * √2) *\n      ((U.conjTranspose *\n                QatlibQuantumEntanglement.Papers.VerticalBell07.ketBra\n                  QatlibQuantumEntanglement.Papers.VerticalBell07.eta3 *\n              U *\n            ρ).trace -\n        (U.conjTranspose *\n                QatlibQuantumEntanglement.Papers.VerticalBell07.ketBra\n                  QatlibQuantumEntanglement.Papers.VerticalBell07.eta1 *\n              U *\n            ρ).trace)",
+    "statement_sha256": "530bbdcf5b069d37b682e010a6897987b77d29c0859def0ee455961c70debfbc"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_bellExp": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Exact Bell expectation of `ρ(λ)` expanded in diagonal correlation tensor `(2λ/9, 2λ/9, -7/9)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem mixedRho_bellExp : ∀ (lam : ℝ) (a a' b b' : Fin 3 → ℝ),\n  QatlibQuantumEntanglement.Papers.VerticalBell07.bellExp (QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam)\n      a a' b b' =\n    2 * lam / 9 * (a 0 * (b 0 + b' 0) + a' 0 * (b 0 - b' 0)) +\n        2 * lam / 9 * (a 1 * (b 1 + b' 1) + a' 1 * (b 1 - b' 1)) +\n      -7 / 9 * (a 2 * (b 2 + b' 2) + a' 2 * (b 2 - b' 2))",
+    "statement_sha256": "bf6aefe8b4ab223ac21f60ac2c276d4fe9f74e159f0f78c2cc59a4150087a815"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_entries": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Exact matrix entries of `ρ(λ)` matching Eq. (17) of Xiang and Xiong (2007).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem mixedRho_entries : ∀ (lam : ℝ),\n  QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam (0, 0) (0, 0) = 1 / 9 ∧\n    QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam (0, 1) (0, 1) = 4 / 9 ∧\n      QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam (1, 0) (1, 0) = 4 / 9 ∧\n        QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam (1, 1) (1, 1) = 0 ∧\n          QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam (0, 1) (1, 0) = ↑(lam / 9) ∧\n            QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam (1, 0) (0, 1) = ↑(lam / 9)",
+    "statement_sha256": "57eb0081e4eee05fdb9b0e43e36139fcfda4836a8deb29c080355404526786a6"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_quadForm_nonneg": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "`ρ(λ)` is positive semidefinite for `0 ≤ λ ≤ 4` (indeed for `|λ| ≤ 4`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem mixedRho_quadForm_nonneg : ∀ {lam : ℝ},\n  0 ≤ lam →\n    lam ≤ 4 →\n      ∀ (v : Fin 2 × Fin 2 → ℂ),\n        0 ≤ (star v ⬝ᵥ (QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam).mulVec v).re",
+    "statement_sha256": "5dd1ab5a43f3b57a7739a3c1f82098c09aa86b8084ebad065ee8b3cc67dafda9"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_strictly_below_tsirelson": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "For all `0 ≤ λ ≤ 4`, `ρ(λ)` never reaches the Tsirelson bound `2√2` under local vertical\nmeasurements: `|⟨W⟩_{ρ(λ)}| ≤ 16√2 / 9 < 2√2` (p. 4, Fig. 3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem mixedRho_strictly_below_tsirelson : ∀ {lam : ℝ},\n  0 ≤ lam →\n    lam ≤ 4 →\n      ∀ {a a' b b' : Fin 3 → ℝ},\n        QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair a a' →\n          QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair b b' →\n            |QatlibQuantumEntanglement.Papers.VerticalBell07.bellExp\n                  (QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam) a a' b b'| <\n              2 * √2",
+    "statement_sha256": "74bd506fb366c44305e1de4011157708f0096c54d81aeff8b7501ba1e9f4bb1e"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_trace_and_hermitian": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "`ρ(λ)` has unit trace and is Hermitian for all real `λ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem mixedRho_trace_and_hermitian : ∀ (lam : ℝ),\n  (QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam).trace = 1 ∧\n    (QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam).IsHermitian",
+    "statement_sha256": "1de161450764f7e9e61b1385de514360b0a81aca6dc7369ff60a431380ecc202"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_turning_point": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Exact turning point of Fig. 3: the two linear branches `√2 (7 + 2λ)/9` and `4√2 λ/9`\ncross uniquely at `λ = 7/2 = 3.5`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem mixedRho_turning_point : ∀ (lam : ℝ), 7 / 9 + 2 * lam / 9 = 2 * lam / 9 + 2 * lam / 9 ↔ lam = 7 / 2",
+    "statement_sha256": "60ff0725c29584141c112805a3ba150a7b7103d19f73a24cae57627d58b40216"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_vertical_attained": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "**Exact attainment for `ρ(λ)` across both regimes `0 ≤ λ ≤ 7/2` and `7/2 ≤ λ ≤ 4` (Fig. 3)**:\nEvery `λ ≥ 0` admits a local vertical measurement pair achieving `|⟨W⟩_{ρ(λ)}| = mixedOptimal λ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem mixedRho_vertical_attained : ∀ {lam : ℝ},\n  0 ≤ lam →\n    ∃ a a' b b',\n      QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair a a' ∧\n        QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair b b' ∧\n          |QatlibQuantumEntanglement.Papers.VerticalBell07.bellExp\n                (QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam) a a' b b'| =\n            QatlibQuantumEntanglement.Papers.VerticalBell07.mixedOptimal lam",
+    "statement_sha256": "36a7eeaaf75c82e8f1e1d3943e6e9ff94655549fb2976a786ca8436ed3d44356"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_vertical_upper_bound": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "**Global mixed-state vertical-measurement upper bound (Eq. (17), Fig. 3)**:\nFor every `0 ≤ λ ≤ 4` and EVERY local vertical measurement scheme `a ⊥ a'`, `b ⊥ b'`,\n`|⟨W⟩_{ρ(λ)}| ≤ √2 (max (7/9) (2λ/9) + 2λ/9)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem mixedRho_vertical_upper_bound : ∀ {lam : ℝ},\n  0 ≤ lam →\n    ∀ {a a' b b' : Fin 3 → ℝ},\n      QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair a a' →\n        QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair b b' →\n          |QatlibQuantumEntanglement.Papers.VerticalBell07.bellExp\n                (QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam) a a' b b'| ≤\n            QatlibQuantumEntanglement.Papers.VerticalBell07.mixedOptimal lam",
+    "statement_sha256": "a1dda7b63c007da2bbd9644eae0b06f92ff6b4a51984a2d2b662ccbc5e9a4148"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_violation_concurrence_gt_06": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Any vertical-measurement CHSH violation of `ρ(λ)` requires concurrence `2λ/9 > 0.6` (p. 4).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem mixedRho_violation_concurrence_gt_06 : ∀ {lam : ℝ},\n  0 ≤ lam →\n    (∃ a a' b b',\n        QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair a a' ∧\n          QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair b b' ∧\n            2 <\n              |QatlibQuantumEntanglement.Papers.VerticalBell07.bellExp\n                  (QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam) a a' b b'|) →\n      6 / 10 < 2 * lam / 9",
+    "statement_sha256": "f8b7c95a264b65883ca53f8ce88076ca6633adfc303590e8903ebbc7b7c03152"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_violation_iff": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Exact mixed-state vertical violation threshold (Eq. (17), Fig. 3):\nfor `0 ≤ λ ≤ 4`, `ρ(λ)` violates the CHSH inequality under some local vertical measurement\niff its concurrence `C(λ) = 2λ/9` satisfies `2λ/9 > √2 - 7/9` (which implies `C(λ) > 0.6`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem mixedRho_violation_iff : ∀ {lam : ℝ},\n  0 ≤ lam →\n    ((∃ a a' b b',\n        QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair a a' ∧\n          QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair b b' ∧\n            2 <\n              |QatlibQuantumEntanglement.Papers.VerticalBell07.bellExp\n                  (QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho lam) a a' b b'|) ↔\n      √2 - 7 / 9 < 2 * lam / 9)",
+    "statement_sha256": "d0687d95831bbba2045b7ab15152f96fa6405604107e2cb3c14d0fce9113674a"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.orthoPair_bisectors": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Normalized bisectors `(b + b') / √2` and `(b - b') / √2` of an orthogonal unit pair\nform another orthogonal unit pair.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem orthoPair_bisectors : ∀ {b b' : Fin 3 → ℝ},\n  QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair b b' →\n    QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair (fun i => (b i + b' i) / √2) fun i => (b i - b' i) / √2",
+    "statement_sha256": "e3526b75c30114056ba2444cd0e540a47d6fa1926b10d4908730e2bab50441fe"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.orthoPair_coord_sq_le_one": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "For any orthogonal unit pair `v ⊥ v'` in `ℝ³`, each coordinate satisfies `v_k² + v'_k² ≤ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem orthoPair_coord_sq_le_one : ∀ {v v' : Fin 3 → ℝ},\n  QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair v v' → ∀ (k : Fin 3), v k ^ 2 + v' k ^ 2 ≤ 1",
+    "statement_sha256": "6f381c89ac1b05255840b73ccf5878a1904859ecf1594a622e7366662f24f5f5"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_corr": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Exact correlation function of `|ψ(θ, χ)⟩`: equals a diagonal tensor `(sin θ, sin θ, -1)`\nafter rotating Bob's vector in the `xy`-plane by `χ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem pureRho_corr : ∀ (θ χ : ℝ) (a b : Fin 3 → ℝ),\n  (QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho θ χ *\n          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibQuantumEntanglement.Papers.FullBloch25.observable a)\n            (QatlibQuantumEntanglement.Papers.FullBloch25.observable b)).trace.re =\n    Real.sin θ *\n        (a 0 * QatlibQuantumEntanglement.Papers.VerticalBell07.rotZ χ b 0 +\n          a 1 * QatlibQuantumEntanglement.Papers.VerticalBell07.rotZ χ b 1) -\n      a 2 * QatlibQuantumEntanglement.Papers.VerticalBell07.rotZ χ b 2",
+    "statement_sha256": "6453266f9c22157be13ba95ea69f41b49d2d3d2930403d694a21560292c91815"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_maximal_iff": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Maximal Tsirelson violation `2√2` under local vertical measurements occurs iff `sin θ = 1`\n(maximally entangled pure state, `θ = π/2`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem pureRho_maximal_iff : ∀ (θ : ℝ), √2 * (1 + Real.sin θ) = 2 * √2 ↔ Real.sin θ = 1",
+    "statement_sha256": "4b4ef9130657364d8cee89153b0428a014dedd64300da8245b64f16dbdd165eb"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_vertical_attained": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "**Exact attainment for every `(θ, χ)` (Eqs. (13)–(15), Fig. 2)**:\nThere exists a local vertical measurement scheme `(a ⊥ a', b ⊥ b')` achieving\n`|⟨W⟩_{ψ(θ, χ)}| = √2 (1 + sin θ)`, confirming independence of `χ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem pureRho_vertical_attained : ∀ {θ : ℝ},\n  0 ≤ θ →\n    θ ≤ Real.pi →\n      ∀ (χ : ℝ),\n        ∃ a a' b b',\n          QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair a a' ∧\n            QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair b b' ∧\n              |QatlibQuantumEntanglement.Papers.VerticalBell07.bellExp\n                    (QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho θ χ) a a' b b'| =\n                √2 * (1 + Real.sin θ)",
+    "statement_sha256": "8264388397f344fef13550aa6a145d3802431ef5f04601c3206ac75e2306a466"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_vertical_upper_bound": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "**Global pure-state vertical-measurement upper bound (Eq. (13), Figs. 1–2)**:\nFor EVERY pure two-qubit state `|ψ(θ, χ)⟩` (`0 ≤ θ ≤ π`, arbitrary `χ`) and EVERY local\nvertical measurement scheme `a ⊥ a'`, `b ⊥ b'`,\n`|⟨W⟩_{ψ(θ, χ)}| ≤ √2 (1 + sin θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem pureRho_vertical_upper_bound : ∀ {θ : ℝ},\n  0 ≤ θ →\n    θ ≤ Real.pi →\n      ∀ (χ : ℝ) {a a' b b' : Fin 3 → ℝ},\n        QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair a a' →\n          QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair b b' →\n            |QatlibQuantumEntanglement.Papers.VerticalBell07.bellExp\n                  (QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho θ χ) a a' b b'| ≤\n              √2 * (1 + Real.sin θ)",
+    "statement_sha256": "1d1818aa62a3536c16b9e5635a532811630195cb84c9e588a6a57e96e7e3ac91"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_violation_iff": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Exact pure-state vertical violation threshold (Eq. (15)):\na pure state `|ψ(θ, χ)⟩` (`0 ≤ θ ≤ π`) violates the CHSH inequality under some local vertical\nmeasurement iff its concurrence `sin θ` exceeds `√2 - 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem pureRho_violation_iff : ∀ {θ : ℝ},\n  0 ≤ θ →\n    θ ≤ Real.pi →\n      ∀ (χ : ℝ),\n        (∃ a a' b b',\n            QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair a a' ∧\n              QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair b b' ∧\n                2 <\n                  |QatlibQuantumEntanglement.Papers.VerticalBell07.bellExp\n                      (QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho θ χ) a a' b b'|) ↔\n          √2 - 1 < Real.sin θ",
+    "statement_sha256": "567bc3691a4afcbb46243aafc76aaaac9a1203f02f9b9eca8be40f8865e7d90a"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.rotZ_orthoPair": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "`rotZ χ` preserves orthogonal pairs of unit vectors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem rotZ_orthoPair : ∀ (χ : ℝ) {b b' : Fin 3 → ℝ},\n  QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair b b' →\n    QatlibQuantumEntanglement.Papers.VerticalBell07.IsOrthoPair\n      (QatlibQuantumEntanglement.Papers.VerticalBell07.rotZ χ b)\n      (QatlibQuantumEntanglement.Papers.VerticalBell07.rotZ χ b')",
+    "statement_sha256": "921b21bc83f799b53566c0595d034de5e5aad044a319f856b3dccaf2ab3455ee"
+  },
   "QatlibQuantumEntanglement.Papers.VerticalBell07.score_eq": {
     "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/VerticalSchmidtScore.lean",
     "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.VerticalSchmidtScore",
@@ -47408,6 +47928,57 @@
     ],
     "statement": "theorem score_violation_iff : ∀ (θ : ℝ), 2 < QatlibQuantumEntanglement.Papers.VerticalBell07.score θ ↔ √2 - 1 < Real.sin θ",
     "statement_sha256": "86240eb6b39549de42f20194f043f9c681bc3a85917fa646a27e66b645c89d49"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.standardW_eigenvectors": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Eq. (7): `η₁, η₂, η₃, η₄` are eigenvectors of `W` with eigenvalues `-2√2, 0, 2√2, 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem standardW_eigenvectors : QatlibQuantumEntanglement.Papers.VerticalBell07.standardW.mulVec QatlibQuantumEntanglement.Papers.VerticalBell07.eta1 =\n    -(2 * ↑√2) • QatlibQuantumEntanglement.Papers.VerticalBell07.eta1 ∧\n  QatlibQuantumEntanglement.Papers.VerticalBell07.standardW.mulVec\n        QatlibQuantumEntanglement.Papers.VerticalBell07.eta2 =\n      0 ∧\n    QatlibQuantumEntanglement.Papers.VerticalBell07.standardW.mulVec\n          QatlibQuantumEntanglement.Papers.VerticalBell07.eta3 =\n        (2 * ↑√2) • QatlibQuantumEntanglement.Papers.VerticalBell07.eta3 ∧\n      QatlibQuantumEntanglement.Papers.VerticalBell07.standardW.mulVec\n          QatlibQuantumEntanglement.Papers.VerticalBell07.eta4 =\n        0",
+    "statement_sha256": "76f26273d203cbf61ad87198fa0e9de0cb6d9414090079b24db5122d4c901be0"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.standardW_entries": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Exact Eq. (6) matrix entries of the standard vertical Bell operator `W`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem standardW_entries : QatlibQuantumEntanglement.Papers.VerticalBell07.standardW (0, 0) (0, 0) = -↑√2 ∧\n  QatlibQuantumEntanglement.Papers.VerticalBell07.standardW (0, 0) (1, 1) = -↑√2 ∧\n    QatlibQuantumEntanglement.Papers.VerticalBell07.standardW (0, 1) (0, 1) = ↑√2 ∧\n      QatlibQuantumEntanglement.Papers.VerticalBell07.standardW (0, 1) (1, 0) = -↑√2 ∧\n        QatlibQuantumEntanglement.Papers.VerticalBell07.standardW (1, 0) (0, 1) = -↑√2 ∧\n          QatlibQuantumEntanglement.Papers.VerticalBell07.standardW (1, 0) (1, 0) = ↑√2 ∧\n            QatlibQuantumEntanglement.Papers.VerticalBell07.standardW (1, 1) (0, 0) = -↑√2 ∧\n              QatlibQuantumEntanglement.Papers.VerticalBell07.standardW (1, 1) (1, 1) = -↑√2",
+    "statement_sha256": "a95d94242ba2c33dd42abb62049557a5fb56d61b8807559314e083a2e91ea638"
+  },
+  "QatlibQuantumEntanglement.Papers.VerticalBell07.standardW_spectral_decomp": {
+    "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/GlobalOptimality.lean",
+    "module": "QatlibQuantumEntanglement.Papers.VerticalBell07.GlobalOptimality",
+    "note": "Eq. (7) spectral decomposition of `W`: `W = 2√2 (|η₃⟩⟨η₃| - |η₁⟩⟨η₁|)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "VerticalBell07"
+      }
+    ],
+    "statement": "theorem standardW_spectral_decomp : QatlibQuantumEntanglement.Papers.VerticalBell07.standardW =\n  ↑(2 * √2) •\n    (QatlibQuantumEntanglement.Papers.VerticalBell07.ketBra QatlibQuantumEntanglement.Papers.VerticalBell07.eta3 -\n      QatlibQuantumEntanglement.Papers.VerticalBell07.ketBra QatlibQuantumEntanglement.Papers.VerticalBell07.eta1)",
+    "statement_sha256": "b6ec2fedff803b009189010e4281f94910c6cefd110bdd8833e9c592a5469615"
   },
   "QatlibQuantumEntanglement.Papers.VerticalBell07.vertical_axes": {
     "file": "QatlibQuantumEntanglement/Papers/VerticalBell07/VerticalSchmidtScore.lean",

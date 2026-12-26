@@ -1,0 +1,134 @@
+{
+  "paper_id": "VerticalBell07",
+  "source_sha256": "a11adde2d85553794dfe0824a657aae1b90abe5dd3084ac0e8e445b77429cae3",
+  "library_commit": "d96d41f0c65b03f429d26bc19380223ea887fad1",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Section II, Eqs. (5)-(9) & (15)": [
+        "c001"
+      ],
+      "Sections II-III, Eqs. (16)-(17), global pure-state & mixed-state optima": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Eqs. (5)-(9) and (15) establish the vertical local measurement Bell operator W, its spectral decomposition 2sqrt2(|eta_3><eta_3| - |eta_1><eta_1|), the Schmidt CHSH curve sqrt2(1 + sin theta), and the pure-state concurrence threshold sin theta > sqrt2 - 1."
+      },
+      "c002": {
+        "math": "Sections II-III prove global optimality of sqrt2(1 + |sin theta|) over ALL local orthogonal unit measurement pairs for pure states |psi(theta, chi)> and prove the exact global mixed-state vertical optimum sqrt2(max(7/9, 2*lambda/9) + 2*lambda/9) for rho(lambda) (Eq. (17)) with turning point lambda = 7/2 and violation threshold 2*lambda/9 > sqrt2 - 7/9 (> 0.6)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified formally in Lean 4 both via the original explicit Schmidt-state evaluation (VerticalSchmidtScore) and via the full spectral decomposition of W (GlobalOptimality).",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified formally in Lean 4 via the Ky Fan 2-norm bound over arbitrary orthogonal unit vector pairs (diagonal_vertical_bound), proving both global upper bounds and exact attainment for all pure states (theta, chi) and all physical mixed states rho(lambda) (0 <= lambda <= 4) across both regimes.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Verify the orthogonal-measurement pure-state global optimum, spectral decomposition, and mixed-state rho(lambda) global optima and thresholds.",
+      "boundary": "Both paper claims (c001, c002) are completely formalized: spectral decomposition of W (Eqs. (5)-(7), (16)), global pure-state vertical optimum sqrt2(1 + sin theta) and violation threshold sin theta > sqrt2 - 1, and global mixed-state vertical optimum sqrt2(max(7/9, 2*lambda/9) + 2*lambda/9) with PSD proof, turning point lambda = 7/2, and violation threshold > 0.6.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.vertical_axes": {
+              "coverage": "partial_support",
+              "note": "Unit norm and orthogonality of displayed vertical axes."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.score_eq": {
+              "coverage": "full",
+              "note": "Exact Schmidt-state vertical CHSH curve sqrt2(1 + sin theta)."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.score_violation_iff": {
+              "coverage": "full",
+              "note": "Exact pure-state violation threshold sin theta > sqrt2 - 1."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.standardW_spectral_decomp": {
+              "coverage": "full",
+              "note": "Eq. (7) spectral decomposition of standard vertical Bell operator W."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_vertical_attained": {
+              "coverage": "full",
+              "note": "Attainment of sqrt2(1 + sin theta) for arbitrary (theta, chi)."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_violation_iff": {
+              "coverage": "full",
+              "note": "Violation iff sin theta > sqrt2 - 1."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_maximal_iff": {
+              "coverage": "partial_support",
+              "note": "Maximal violation 2sqrt2 iff sin theta = 1."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.eq16_trace_formula": {
+              "coverage": "partial_support",
+              "note": "Eq. (16) trace representation under arbitrary local unitaries."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.diagonal_vertical_bound": {
+              "coverage": "full",
+              "note": "Global Ky Fan 2-norm bound over all orthogonal unit measurement pairs."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.pureRho_vertical_upper_bound": {
+              "coverage": "full",
+              "note": "Global pure-state vertical Bell upper bound over all orthogonal settings."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_quadForm_nonneg": {
+              "coverage": "partial_support",
+              "note": "Positive semidefiniteness of Eq. (17) mixed state rho(lambda)."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_vertical_upper_bound": {
+              "coverage": "full",
+              "note": "Global mixed-state vertical Bell upper bound across both regimes."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_vertical_attained": {
+              "coverage": "full",
+              "note": "Exact attainment of mixed-state optimum for all 0 <= lambda <= 4."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_turning_point": {
+              "coverage": "partial_support",
+              "note": "Exact turning point lambda = 7/2."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_violation_iff": {
+              "coverage": "full",
+              "note": "Exact mixed-state violation condition 2*lambda/9 > sqrt2 - 7/9."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_violation_concurrence_gt_06": {
+              "coverage": "partial_support",
+              "note": "Mixed-state violation requires concurrence > 0.6."
+            },
+            "QatlibQuantumEntanglement.Papers.VerticalBell07.mixedRho_strictly_below_tsirelson": {
+              "coverage": "partial_support",
+              "note": "Mixed-state vertical optimum strictly below 2sqrt2."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The source targets for this review are finite-dimensional criteria or one-shot quantities; the paper provides no asymptotic limit or scaling theorem for them.",
+      "claims": {}
+    },
+    "circuit": {
+      "reason": "The source presents operators, states, or channel testers without a gate-level circuit construction or circuit complexity target.",
+      "claims": {}
+    },
+    "resource": {
+      "reason": "The source claims concern operator identities and mathematical detection criteria without a separate operational resource bound.",
+      "claims": {}
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "paper_id": "TransPerfect13",
+  "source_sha256": "e08db0a42f434bdf3871e27a6dd87d6cd89b7a45ad240868c234bea9bc96df50",
+  "library_commit": "d96d41f0c65b03f429d26bc19380223ea887fad1",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Section II, Eq. (2), translation-invariant monogamy no-go on rings and tori": [
+        "c001"
+      ],
+      "Sections III-IV, Eq. (3), antipodal singlet product states and Heisenberg/XXZ lattice models": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "Section II & Eq. (2) prove that under squared CHSH monogamy B_ab^2 + B_ac^2 <= 8 and perfect translation invariance, no pair on an odd periodic ring can violate CHSH (|B| <= 2), and on an even ring or torus only involutive (half-period / antipodal) pairs can exceed 2."
+      },
+      "c002": {
+        "math": "Sections III-IV establish the exact spin-correlation CHSH formula Eq. (3), construct exact translation-invariant 2N-spin antipodal singlet product states (T|Psi_N> = -|Psi_N| -> translation-invariant density matrix) for all N >= 1, diagonalize the XXZ antipodal dimer (unique singlet ground state iff J_0 > 0, Delta_0 > -1), and solve the 4-spin square Heisenberg ring H(J, J_0) showing the unique antipodal singlet ground state for -2 < J/J_0 < 1 with maximal antipodal violation B = 2sqrt2 and zero nearest-neighbor violation."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified formally in Lean 4 for all odd rings Z/(2m+1)Z, all even rings Z/(2m)Z, and arbitrary 2D periodic tori Z/Lx × Z/Ly.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified formally in Lean 4 for arbitrary 2N-spin antipodal singlet product states, exact 4-state XXZ dimer diagonalization, and exact 16-state rational diagonalization of the 4-spin square Heisenberg ring H(J, J_0) giving the exact phase boundary -2 J_0 < J < J_0 and pair correlations (-1/4 per axis on diagonals -> B = 2sqrt2, 0 on edges -> B = 0).",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Verify the translation-invariant geometric no-go restriction (odd rings, non-antipodal even-ring pairs, 2D tori) and the exact antipodal singlet states and spin-Hamiltonian ground states.",
+      "boundary": "Both paper claims (c001, c002) are completely formalized: general odd-ring and non-antipodal even-ring/torus monogamy bounds, Eq. (3) spin CHSH formula, exact 2N-spin antipodal singlet shift invariance for all N >= 1, exact XXZ dimer spectrum, and exact 16-state diagonalization and phase diagram (-2 < J/J_0 < 1) of the 4-spin square Heisenberg ring with maximal antipodal violation B = 2sqrt2.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.distinct_translate": {
+              "coverage": "partial_support",
+              "note": "Noninvolutive displacement yields three distinct sites."
+            },
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.translated_pair": {
+              "coverage": "partial_support",
+              "note": "Translation relates consecutive offset pairs."
+            },
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.translated_abs_le_two": {
+              "coverage": "full",
+              "note": "Equal scores under squared monogamy satisfy |B| <= 2."
+            },
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.odd_ring_no_bell_violation": {
+              "coverage": "full",
+              "note": "Complete §II no-go on all odd periodic rings."
+            },
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.even_ring_non_antipodal_le_two": {
+              "coverage": "full",
+              "note": "Complete §II restriction to antipodal pairs on all even rings."
+            },
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.torus_even_involution_iff": {
+              "coverage": "full",
+              "note": "Complete §II 2D torus half-period classification."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.eq3_horodecki_spin_formula": {
+              "coverage": "full",
+              "note": "Exact Eq. (3) spin-correlation CHSH formula."
+            },
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.eq3_singlet_and_mixed": {
+              "coverage": "partial_support",
+              "note": "Singlet B = 2sqrt2 and mixed B = 0 evaluation."
+            },
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSinglet_shift_neg": {
+              "coverage": "full",
+              "note": "Exact one-site shift antisymmetry T|Psi_N> = -|Psi_N| for all N >= 1."
+            },
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.antipodalSinglet_density_translation_invariant": {
+              "coverage": "full",
+              "note": "Exact density-matrix translation invariance for all 2N-spin antipodal singlet states."
+            },
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.xxzDimer_spectrum_and_ground_state": {
+              "coverage": "full",
+              "note": "Exact XXZ antipodal dimer spectrum and unique singlet ground-state phase."
+            },
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.squareRingH_exact_spectrum_and_phase": {
+              "coverage": "full",
+              "note": "Exact 16-state 4-spin square Heisenberg ring diagonalization and phase -2 < J/J_0 < 1."
+            },
+            "QatlibQuantumEntanglement.Papers.TransPerfect13.sqSingletKet_correlations_and_bell": {
+              "coverage": "full",
+              "note": "Exact antipodal maximal violation B = 2sqrt2 and zero nearest-neighbor CHSH in the square ring ground state."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The source targets for this review are finite-dimensional criteria or one-shot quantities; the paper provides no asymptotic limit or scaling theorem for them.",
+      "claims": {}
+    },
+    "circuit": {
+      "reason": "The source presents operators, states, or channel testers without a gate-level circuit construction or circuit complexity target.",
+      "claims": {}
+    },
+    "resource": {
+      "reason": "The source claims concern operator identities and mathematical detection criteria without a separate operational resource bound.",
+      "claims": {}
+    }
+  }
+}

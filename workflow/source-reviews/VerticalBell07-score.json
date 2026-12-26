@@ -1,0 +1,29 @@
+{
+  "paper_id": "VerticalBell07",
+  "source_sha256": "a11adde2d85553794dfe0824a657aae1b90abe5dd3084ac0e8e445b77429cae3",
+  "library_commit": "d96d41f0c65b03f429d26bc19380223ea887fad1",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}
