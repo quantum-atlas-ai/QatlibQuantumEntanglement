@@ -1,0 +1,138 @@
+{
+  "paper_id": "ApparatusSelf03",
+  "source_sha256": "7c803791b0a672a2495337daff646fa57e083d312e826ec9c585b4175c3f6f18",
+  "library_commit": "072dc82a7a2c72efff95922c260652a1ad64a97c",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§I–II, ideal three-angle polarization statistics and unbiased local marginals": [
+        "c001"
+      ],
+      "§§III–V, Propositions 1–4, Definition 2, and Theorem 1 local-isometry self-testing of an unknown bipartite quantum apparatus": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§§I–II specify the ideal two-qubit Bell-state apparatus measured along three polarization angles {0, pi/8, -pi/8}, asserting exact joint outcome probabilities cos^2(alpha - beta)/2 (equal outcomes) and sin^2(alpha - beta)/2 (unequal outcomes), same-angle perfect correlation, and unbiased 1/2 single-side marginals."
+      },
+      "c002": {
+        "math": "§III Theorem 1 and §§IV–V (Propositions 1–4, Definition 2) assert that any finite-dimensional bipartite pure state Psi and projective measurement apparatus reproducing the nine three-angle ideal probability distributions admit garbage Hilbert spaces E_A, E_B, a normalized pure garbage state Psi_{E_A E_B}, and local linear isometries U_A : supp(rho_A) -> C^2 tensor E_A and U_B : supp(rho_B) -> C^2 tensor E_B conjugating the restricted test projectors to P_ideal tensor I and mapping Psi to Phi^+ tensor Psi_{E_A E_B}, along with the Definition 2 subspace isomorphism and Proposition 3 correlation equivalence."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified formally in Lean 4 across PolarizationJointLaw (joint_eq, alice_marginal for arbitrary real angles) and SelfTestingApparatus (idealProb_same, idealProb_correlator, idealProb_alice_marginal, idealProb_bob_marginal, idealProj_eq_pauli, ideal_born_prob_eq).",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified formally in Lean 4 for arbitrary finite-dimensional local Hilbert spaces ιA, ιB in SelfTestingApparatus: support identification supp(rho_A) = range(Psi) (range_mul_conjTranspose_eq_range, suppA_eq_range, suppB_eq_range), Proposition 1 (proposition_1), Proposition 2 (proposition_2), Proposition 4 (proposition_4_left, proposition_4_right), support invariance (PA_maps_suppA, PB_maps_suppB), Mayers-Yao extended NOT Pauli algebra (notA_sq_psi, notA_obsZ_anticomm_psi, PA_eq_pauli_combo_psi), Theorem 1 (theorem_1_alice_projectors, theorem_1_bob_projectors, theorem_1_alice_matrix, theorem_1_bob_matrix, theorem_1_state, theorem_1_self_testing), Definition 2 subspace isomorphism (spanBasis_orthonormal, idealToSpan_frobInner, idealToSpan_idealBell, idealToSpan_intertwines), and Proposition 3 (proposition_3). All equations and propositions in arXiv:quant-ph/0307205v3 hold as stated.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Verify the ideal three-angle reference probabilities and the complete Mayers-Yao self-testing equivalence (Propositions 1-4, Definition 2, Theorem 1) for arbitrary finite-dimensional unknown bipartite apparatuses.",
+      "boundary": "Both source claims (c001, c002) are completely formalized in Lean 4 for arbitrary finite dimensions: the exact ideal three-angle Born law and marginals, support-subspace identification range(rho_A) = range(Psi), Propositions 1-4, extended-NOT Pauli relations, Definition 2 isometric embedding, and Theorem 1 local-isometry self-testing of both projectors and the bipartite state.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.joint_eq": {
+              "coverage": "full",
+              "note": "Exact finite rank-one Born trace law cos^2/2 and sin^2/2 for arbitrary real angles."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.alice_marginal": {
+              "coverage": "full",
+              "note": "Exact 1/2 Alice marginal obtained by summing Bob's outcomes."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.ideal_born_prob_eq": {
+              "coverage": "full",
+              "note": "Exact Born probability agreement between the ideal Bell state/Pauli projectors and the three-angle reference table."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb_alice_marginal": {
+              "coverage": "partial_support",
+              "note": "Unbiased 1/2 Alice marginals for the discrete three-angle reference table."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb_bob_marginal": {
+              "coverage": "partial_support",
+              "note": "Unbiased 1/2 Bob marginals for the discrete three-angle reference table."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.proposition_1": {
+              "coverage": "partial_support",
+              "note": "Proposition 1: same-angle Alice and Bob projectors agree on Psi."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.proposition_2": {
+              "coverage": "partial_support",
+              "note": "Proposition 2: multi-angle projector products and correlator identities on Psi."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.proposition_4_left": {
+              "coverage": "partial_support",
+              "note": "Proposition 4 (Alice): equality on Psi iff equality on supp(rho_A)."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.proposition_4_right": {
+              "coverage": "partial_support",
+              "note": "Proposition 4 (Bob): equality on Psi iff equality on supp(rho_B)."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.notA_sq_psi": {
+              "coverage": "partial_support",
+              "note": "Extended NOT involution N_A^2 Psi = Psi (Eq. (7))."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.notA_obsZ_anticomm_psi": {
+              "coverage": "partial_support",
+              "note": "Extended NOT anticommutation {N_A, Z_A} Psi = 0 (Eq. (8))."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PA_eq_pauli_combo_psi": {
+              "coverage": "partial_support",
+              "note": "Exact Pauli representation of all six test projectors on Psi."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.theorem_1_alice_projectors": {
+              "coverage": "full",
+              "note": "Theorem 1 (Alice): local isometry conjugates restricted test projectors to P_ideal tensor I_{E_A}."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.theorem_1_bob_projectors": {
+              "coverage": "full",
+              "note": "Theorem 1 (Bob): local isometry conjugates restricted test projectors to P_ideal tensor I_{E_B}."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.theorem_1_state": {
+              "coverage": "full",
+              "note": "Theorem 1 (state): local isometries map Psi to Phi^+ tensor Psi_{E_A E_B} with normalized garbage state."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.theorem_1_self_testing": {
+              "coverage": "full",
+              "note": "Complete Theorem 1 local-isometry self-testing theorem for arbitrary finite-dimensional unknown apparatus."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.idealToSpan_intertwines": {
+              "coverage": "full",
+              "note": "Definition 2 subspace isometry intertwining all Alice and Bob test projectors."
+            },
+            "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.proposition_3": {
+              "coverage": "full",
+              "note": "Proposition 3 (§V): exact equivalence of multi-projector correlations between actual and ideal apparatuses."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The source proves exact finite-dimensional algebraic and local-isometry self-testing theorems without an asymptotic scaling limit.",
+      "claims": {}
+    },
+    "circuit": {
+      "reason": "The source characterizes unknown projective measurement devices and states without a gate-level circuit construction or complexity bound.",
+      "claims": {}
+    },
+    "resource": {
+      "reason": "The source establishes exact statistical self-testing equivalence without a separate operational resource bound or key-rate theorem.",
+      "claims": {}
+    }
+  }
+}

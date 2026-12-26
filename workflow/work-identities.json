@@ -6067,7 +6067,7 @@
         {
           "library": "QatlibQuantumEntanglement",
           "paper_path": "metadata/papers/ApparatusSelf03.json",
-          "lean_commit": "ed12c23008cc82899b81ee236353c2387d437090"
+          "lean_commit": "072dc82a7a2c72efff95922c260652a1ad64a97c"
         }
       ]
     },

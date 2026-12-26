@@ -238,10 +238,11 @@
     "claims": 2,
     "file": "metadata/papers/ApparatusSelf03.json",
     "modules": [
-      "QatlibQuantumEntanglement.Papers.ApparatusSelf03.PolarizationJointLaw"
+      "QatlibQuantumEntanglement.Papers.ApparatusSelf03.PolarizationJointLaw",
+      "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus"
     ],
     "supplemental_results": 0,
-    "theorems": 2,
+    "theorems": 45,
     "title": "Self testing quantum apparatus",
     "year": "2003"
   },

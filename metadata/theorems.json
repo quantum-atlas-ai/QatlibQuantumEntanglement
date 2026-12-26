@@ -8379,6 +8379,582 @@
     "statement": "theorem target_relations : ∀ (c s : ℝ),\n  QatlibQuantumEntanglement.Papers.AnyQubitSelf12.zLeft (QatlibQuantumEntanglement.Papers.AnyQubitSelf12.target c s) =\n      QatlibQuantumEntanglement.Papers.AnyQubitSelf12.zRight\n        (QatlibQuantumEntanglement.Papers.AnyQubitSelf12.target c s) ∧\n    (fun i =>\n        s *\n          QatlibQuantumEntanglement.Papers.AnyQubitSelf12.xLeft\n            (fun j =>\n              QatlibQuantumEntanglement.Papers.AnyQubitSelf12.target c s j +\n                QatlibQuantumEntanglement.Papers.AnyQubitSelf12.zRight\n                  (QatlibQuantumEntanglement.Papers.AnyQubitSelf12.target c s) j)\n            i) =\n      fun i =>\n      c *\n        QatlibQuantumEntanglement.Papers.AnyQubitSelf12.xRight\n          (fun j =>\n            QatlibQuantumEntanglement.Papers.AnyQubitSelf12.target c s j -\n              QatlibQuantumEntanglement.Papers.AnyQubitSelf12.zLeft\n                (QatlibQuantumEntanglement.Papers.AnyQubitSelf12.target c s) j)\n          i",
     "statement_sha256": "5966cc15b56e9edc0e528c754b83407f31e86567886024f59af820eccb8e54cb"
   },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PA_eq_pauli_combo_psi": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "On `|Ψ⟩`, every Alice projector `P_{(α,a)}^{Ã}` equals the exact ideal `I, Z, X`\nlinear combination of `1, obsA .zero, notA`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PA_eq_pauli_combo_psi : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool),\n  S.PA α a * S.Ψ =\n    (match α, a with\n      | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero, false =>\n        ↑(1 / 2) • (1 + S.obsA QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero)\n      | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero, true =>\n        ↑(1 / 2) • (1 - S.obsA QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero)\n      | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.posPi8, false =>\n        ↑(1 / 2) • (1 + ↑(√2)⁻¹ • (S.obsA QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero + S.notA))\n      | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.posPi8, true =>\n        ↑(1 / 2) • (1 - ↑(√2)⁻¹ • (S.obsA QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero + S.notA))\n      | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.negPi8, false =>\n        ↑(1 / 2) • (1 + ↑(√2)⁻¹ • (S.obsA QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero - S.notA))\n      | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.negPi8, true =>\n        ↑(1 / 2) • (1 - ↑(√2)⁻¹ • (S.obsA QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero - S.notA))) *\n      S.Ψ",
+    "statement_sha256": "08f31e769b3d0dee1eef5cbeccabeaa71a2fbffac38f0a2e69be37991b5ac550"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PA_herm": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "theorem PA_herm : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool), (self.PA α a).IsHermitian",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PA_herm : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool), (self.PA α a).IsHermitian",
+    "statement_sha256": "38e86e511009b038bb3302a80a2910fb54834c76085d4d4257969d16ce45c7b1"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PA_idem": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "theorem PA_idem : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool), self.PA α a * self.PA α a = self.PA α a",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PA_idem : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool), self.PA α a * self.PA α a = self.PA α a",
+    "statement_sha256": "33d3b7be8f513cdc8f2652a4c0ebeed08ca367231f32699466f1833ba4c671a1"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PA_maps_suppA": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Every Alice test projector leaves the reduced-state support `Â` invariant.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PA_maps_suppA : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool) {v : EuclideanSpace ℂ ιA},\n  v ∈ S.suppA → (Matrix.toEuclideanLin (S.PA α a)) v ∈ S.suppA",
+    "statement_sha256": "a4664178db355d25b471ed38d2474bf5f8d5add4516320a94ce5994c5d642a4e"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PA_ortho": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Distinct outcomes of the same Alice measurement are orthogonal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PA_ortho : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) {a a' : Bool}, a ≠ a' → S.PA α a * S.PA α a' = 0",
+    "statement_sha256": "04a94b2894a2c1c1897d848506db8887eb3778b4999cede180a89b726bcaba84"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PA_psi_normSq": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Marginal squared norm `‖P_a^{Ã} |Ψ⟩‖² = 1/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PA_psi_normSq : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobNormSq (S.PA α a * S.Ψ) = 1 / 2",
+    "statement_sha256": "ae5322353304d68beacc31814374a24165ff549c1060f089591f842c45c0b766"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PA_sum": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "theorem PA_sum : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle), self.PA α false + self.PA α true = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PA_sum : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle), self.PA α false + self.PA α true = 1",
+    "statement_sha256": "bc0709713e974920b6d5490a337c834e690a061a28185482146b5d184c0913bf"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PB_herm": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "theorem PB_herm : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (b : Bool), (self.PB β b).IsHermitian",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PB_herm : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (b : Bool), (self.PB β b).IsHermitian",
+    "statement_sha256": "690c49e8fb9774f5d629bafa815c8efa5b7c4680a73aa9be3d1c2777d7a94da6"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PB_idem": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "theorem PB_idem : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (b : Bool), self.PB β b * self.PB β b = self.PB β b",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PB_idem : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (b : Bool), self.PB β b * self.PB β b = self.PB β b",
+    "statement_sha256": "94f2632753710f0fe653493a56244e79bbd8a7625194ae7cb5af5334e852bb08"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PB_maps_suppB": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Every Bob test projector leaves the reduced-state support `B̂` invariant.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PB_maps_suppB : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (b : Bool) {w : EuclideanSpace ℂ ιB},\n  w ∈ S.suppB → (Matrix.toEuclideanLin (S.PB β b)) w ∈ S.suppB",
+    "statement_sha256": "5693c429c0a2f68c1d8d1b59d5dfae37321d378338e95c3c25faa53b0db7d92f"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PB_ortho": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Distinct outcomes of the same Bob measurement are orthogonal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PB_ortho : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) {b b' : Bool}, b ≠ b' → S.PB β b * S.PB β b' = 0",
+    "statement_sha256": "8da5d8e834b605eb35bd0b48e69cac7178e0b2d12c767b27caaea9632ce61e9e"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PB_psi_normSq": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Marginal squared norm `‖P_b^{B̃} |Ψ⟩‖² = 1/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PB_psi_normSq : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (b : Bool),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobNormSq (S.Ψ * (S.PB β b).transpose) = 1 / 2",
+    "statement_sha256": "9286e99019519b7c203fb2988e6d3a7dd88dc3041c9d2c954e09afc4b2fd65db"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.PB_sum": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "theorem PB_sum : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle), self.PB β false + self.PB β true = 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem PB_sum : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle), self.PB β false + self.PB β true = 1",
+    "statement_sha256": "6cb7571bf3aef35a4a42519bbf91eaf5f4b72d811987a02b462969c1e24f4dd6"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.idealToSpan_frobInner": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "`idealToSpan` preserves Frobenius inner products (`⟪idealToSpan M, idealToSpan N⟫_F = ⟪M, N⟫_F`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem idealToSpan_frobInner : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (M N : Matrix (Fin 2) (Fin 2) ℂ),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobInner (S.idealToSpan M) (S.idealToSpan N) =\n    QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobInner M N",
+    "statement_sha256": "e4bfb480b0e7fae6e6a44cd7386c030e306f015f86c8be8ca036824239495932"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.idealToSpan_idealBell": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "`idealToSpan` maps the ideal Bell state `Φ⁺` to the actual state `Ψ` (Definition 2, A2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem idealToSpan_idealBell : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB),\n  S.idealToSpan QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealBell = S.Ψ",
+    "statement_sha256": "062e175befd6eb1fb4b6619d1463dcc91e0c365dbe4885c992c1c14fbd37e7cc"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.idealToSpan_intertwines": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "`idealToSpan` intertwines every test projector pair `P_a^A ⊗ P_b^B` with `P_a^{Ã} ⊗ P_b^{B̃}`\n(Definition 2, A1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem idealToSpan_intertwines : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a b : Bool) (M : Matrix (Fin 2) (Fin 2) ℂ),\n  S.PA α a * S.idealToSpan M * (S.PB β b).transpose =\n    S.idealToSpan\n      (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj α a * M *\n        (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj β b).transpose)",
+    "statement_sha256": "7a154c32695e18300b37219a71d9611cb3805ba587080cbc0995fd2de01dc524"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.notA_obsZ_anticomm_psi": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "On `|Ψ⟩`, `N_{Ã}` anticommutes with `Z_{Ã} = A_0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem notA_obsZ_anticomm_psi : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB),\n  (S.notA * S.obsA QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero +\n        S.obsA QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero * S.notA) *\n      S.Ψ =\n    0",
+    "statement_sha256": "2da0a85d4937240fc1943f9f391923e9a0c50c257f9270c7b84163ca5b778ccc"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.notA_sq_psi": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "On `|Ψ⟩`, `N_{Ã}² |Ψ⟩ = |Ψ⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem notA_sq_psi : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB),\n  S.notA * S.notA * S.Ψ = S.Ψ",
+    "statement_sha256": "1f51219796a15c835131da004ab41c73770bca50a050134708a83a25ecae0cfd"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.prob_eq": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Observed joint probabilities match the ideal specification for all `a, b ∈ Θ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem prob_eq : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (self : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a b : Bool),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobNormSq (self.PA α a * self.Ψ * (self.PB β b).transpose) =\n    QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb α β a b",
+    "statement_sha256": "553b00f8199eb32f23fc980b04b4c121b41ee56527e2fae14495fb49c08be013"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.projSuppA_comp_PA": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "On `Â`, `P_{Â} P_a^{Ã} P_{Â}` coincides with `PA_hat α a`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem projSuppA_comp_PA : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool) (v : ↥S.suppA),\n  S.projSuppA ((Matrix.toEuclideanLin (S.PA α a)) (S.projSuppA ↑v)) = ↑((S.PA_hat α a) v)",
+    "statement_sha256": "a2fde702c2af4d0a5b1706259c1658e7731820c7d5daa2fa05141678bfb005b0"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.proposition_1": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "**Proposition 1** (Mayers–Yao §V.A): for every `a = (α, x) ∈ Θ`,\n`P_a^{Ã} P_a^{B̃} |Ψ⟩ = P_a^{Ã} |Ψ⟩ = P_a^{B̃} |Ψ⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem proposition_1 : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool),\n  S.PA α a * S.Ψ * (S.PB α a).transpose = S.PA α a * S.Ψ ∧ S.PA α a * S.Ψ = S.Ψ * (S.PB α a).transpose",
+    "statement_sha256": "489cedfc744a569d5dea75226a7c46b62daf8e6d471d8c80babec2e450b1c7a6"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.proposition_2": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "**Proposition 2** (Mayers–Yao §V.A): for `α ≠ β`, the four vectors\n`B(α, β) = { (P_{(α,a)}^{Ã} ⊗ P_{(β,b)}^{B̃}) |Ψ⟩ }` are pairwise orthogonal and have the\nexact same squared lengths as the ideal vectors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem proposition_2 : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle),\n  (∀ (a b a' b' : Bool),\n      (a, b) ≠ (a', b') →\n        QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobInner (S.PA α a * S.Ψ * (S.PB β b).transpose)\n            (S.PA α a' * S.Ψ * (S.PB β b').transpose) =\n          0) ∧\n    ∀ (a b : Bool),\n      QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobNormSq (S.PA α a * S.Ψ * (S.PB β b).transpose) =\n        QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobNormSq\n          (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj α a *\n              QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealBell *\n            (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj β b).transpose)",
+    "statement_sha256": "ac47558fcfb5fe181957a43e38cdc8fc5ad76da3fd3d095c132c6489bd3ef28e"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.proposition_3": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "**Proposition 3** (Mayers–Yao §V.A): any linear relation holding among the ideal\npost-measurement states `(P_a^A ⊗ P_b^B) Φ⁺` holds with the exact same scalar coefficients\nfor the actual states `(P_a^{Ã} ⊗ P_b^{B̃}) Ψ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem proposition_3 : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α β α' β' : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (x y : Bool) (T : Bool → Bool → ℂ),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj α x *\n          QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealBell *\n        (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj β y).transpose =\n      ∑ x',\n        ∑ y',\n          T x' y' •\n            (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj α' x' *\n                QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealBell *\n              (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj β' y').transpose) →\n    S.PA α x * S.Ψ * (S.PB β y).transpose = ∑ x', ∑ y', T x' y' • (S.PA α' x' * S.Ψ * (S.PB β' y').transpose)",
+    "statement_sha256": "3d245c10e628dd5de8b8e6a5482011636b2656b75f31c8a6ad4cd04f0e0f3554"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.proposition_4_left": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "**Proposition 4** (Mayers–Yao §V.B, Alice side): two linear operators on `Ã` agree on\n`|Ψ_{ÃB̃}⟩` if and only if they agree on the reduced-state support `Â`, and the image of `A`\non `Â` equals the residual density-matrix support of `(A ⊗ I) |Ψ⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem proposition_4_left : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB) {m : Type u_3}\n  [inst_4 : Fintype m] [inst_5 : DecidableEq m] (A A' : Matrix m ιA ℂ),\n  (A * S.Ψ = A' * S.Ψ ↔ ∀ v ∈ S.suppA, A.mulVec v.ofLp = A'.mulVec v.ofLp) ∧\n    Submodule.map (Matrix.toEuclideanLin A) S.suppA = (Matrix.toEuclideanLin (A * S.Ψ * (A * S.Ψ).conjTranspose)).range",
+    "statement_sha256": "a956398950c7d44b07478b71fe9a72d2a99862aaac8a0741a09bb3617ae1b71f"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.proposition_4_right": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "**Proposition 4** (Bob side): analogous characterization on `B̂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem proposition_4_right : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB) {m : Type u_3}\n  [inst_4 : Fintype m] [inst_5 : DecidableEq m] (B B' : Matrix m ιB ℂ),\n  (S.Ψ * B.transpose = S.Ψ * B'.transpose ↔ ∀ w ∈ S.suppB, B.mulVec w.ofLp = B'.mulVec w.ofLp) ∧\n    Submodule.map (Matrix.toEuclideanLin B) S.suppB =\n      (Matrix.toEuclideanLin (B * S.Ψ.transpose * (B * S.Ψ.transpose).conjTranspose)).range",
+    "statement_sha256": "0995afd917ee8152f739b2ac1cd190d05eb107dad4b174d7c887589a421858df"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.psi_normSq": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Total state norm `‖Ψ‖_F² = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem psi_normSq : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobNormSq S.Ψ = 1",
+    "statement_sha256": "ea8e805ab20301ecf74359c9ac966553be7605faf628955dbf2ca665e4a3d966"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.same_angle_opposite_zero": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Eq. (1): opposite outcomes at the same angle annihilate `|Ψ⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem same_angle_opposite_zero : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) {a b : Bool},\n  a ≠ b → S.PA α a * S.Ψ * (S.PB α b).transpose = 0",
+    "statement_sha256": "394448ec8cf228a8f8b75cc4af98c7559c9b54d5592761ca8e76d7626c7e31cc"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.spanBasis_orthonormal": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "The canonical basis matrices `E_{ij}` are pairwise Frobenius-orthonormal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem spanBasis_orthonormal : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (i j i' j' : Fin 2),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobInner (S.spanBasis i j) (S.spanBasis i' j') =\n    if (i, j) = (i', j') then 1 else 0",
+    "statement_sha256": "97e86e42000251926b4ff82fc00c9ee1b86cba812a374132d9895e4de2866965"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.suppA_eq_range": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "`suppA` equals the column space `range(Ψ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem suppA_eq_range : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB),\n  S.suppA = (Matrix.toEuclideanLin S.Ψ).range",
+    "statement_sha256": "2811329b339691e107106fcb194dc1325fcba130de27eeb2dbbbf5db3a552df4"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.suppB_eq_range": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "`suppB` equals the column space `range(Ψᵀ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem suppB_eq_range : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB),\n  S.suppB = (Matrix.toEuclideanLin S.Ψ.transpose).range",
+    "statement_sha256": "e629e01b9086e0e9ad1feac2fc7dad301fe1952c0a0e2f8f015404a51b87474c"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.theorem_1_alice_matrix": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Matrix-form Bullet 1: `U_{Â} P_a^{Ã} U_{Â}† = P_a^A ⊗ I_{E_A}` and `U_{Â} U_{Â}† = I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem theorem_1_alice_matrix : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool),\n  S.isoMatA * S.isoMatA.conjTranspose = 1 ∧\n    S.isoMatA * S.PA α a * S.isoMatA.conjTranspose =\n      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj α a) 1",
+    "statement_sha256": "b18398980adb7c290eb2401a145a128d4e27b52feb077039580d28a2211d58b5"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.theorem_1_alice_projectors": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "**Theorem 1, Bullet 1** (Mayers–Yao §III, operator form on `Â`):\nfor every `a = (α, x) ∈ Θ`, `U_{Â} P_a^{Â} U_{Â}† = P_a^A ⊗ I_{E_A}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem theorem_1_alice_projectors : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool)\n  (x : EuclideanSpace ℂ (Fin 2 × Fin S.dimEA)),\n  S.localIsoA ((S.PA_hat α a) (S.localIsoA.symm x)) =\n    (Matrix.toEuclideanLin\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj α a) 1))\n      x",
+    "statement_sha256": "241f66923098f2b9df59349651d14a745226c83c2129b8d81a13ab2e8cb479f1"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.theorem_1_bob_matrix": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Matrix-form Bullet 2: `U_{B̂} P_b^{B̃} U_{B̂}† = P_b^B ⊗ I_{E_B}` and `U_{B̂} U_{B̂}† = I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem theorem_1_bob_matrix : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (b : Bool),\n  S.isoMatB * S.isoMatB.conjTranspose = 1 ∧\n    S.isoMatB * S.PB β b * S.isoMatB.conjTranspose =\n      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj β b) 1",
+    "statement_sha256": "3dd5c21865c870e474479937aab268ec80846f0d02757bcbf4a253557d586a37"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.theorem_1_bob_projectors": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "**Theorem 1, Bullet 2** (Mayers–Yao §III, operator form on `B̂`):\nfor every `b = (β, y) ∈ Θ`, `U_{B̂} P_b^{B̂} U_{B̂}† = P_b^B ⊗ I_{E_B}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem theorem_1_bob_projectors : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB)\n  (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (b : Bool)\n  (y : EuclideanSpace ℂ (Fin 2 × Fin S.dimEB)),\n  S.localIsoB ((S.PB_hat β b) (S.localIsoB.symm y)) =\n    (Matrix.toEuclideanLin\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj β b) 1))\n      y",
+    "statement_sha256": "e3078b865af895422c6d138cd4446e1facf898f9fa6ef8604d81139301615362"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.theorem_1_self_testing": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "**Theorem 1** (Mayers–Yao 2003, `arXiv:quant-ph/0307205v3`, §III):\nevery unknown bipartite apparatus matching the nine three-angle ideal probability\ndistributions admits garbage spaces `E_A, E_B`, a normalized pure state `Ψ_{E_A E_B}`,\nand local linear isometries `U_{Â} : Â ≃ₗᵢ[ℂ] ℂ² ⊗ E_A` and `U_{B̂} : B̂ ≃ₗᵢ[ℂ] ℂ² ⊗ E_B`\nmapping the restricted test projectors to `P_a^A ⊗ I_{E_A}`, `P_b^B ⊗ I_{E_B}` and the\nsource state to `Φ⁺_{AB} ⊗ Ψ_{E_A E_B}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem theorem_1_self_testing : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB),\n  ∃ dA dB UA UB UA_mat UB_mat ΨE,\n    (∀ (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool)\n        (x : EuclideanSpace ℂ (Fin 2 × Fin dA)),\n        UA ((S.PA_hat α a) (UA.symm x)) =\n          (Matrix.toEuclideanLin\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj α a) 1))\n            x) ∧\n      (∀ (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (b : Bool)\n          (y : EuclideanSpace ℂ (Fin 2 × Fin dB)),\n          UB ((S.PB_hat β b) (UB.symm y)) =\n            (Matrix.toEuclideanLin\n                (Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                  (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj β b) 1))\n              y) ∧\n        (∀ (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool),\n            UA_mat * S.PA α a * UA_mat.conjTranspose =\n              Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj α a) 1) ∧\n          (∀ (β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (b : Bool),\n              UB_mat * S.PB β b * UB_mat.conjTranspose =\n                Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                  (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj β b) 1) ∧\n            UA_mat * S.Ψ * UB_mat.transpose =\n                Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealBell\n                  ΨE ∧\n              QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobNormSq ΨE = 1",
+    "statement_sha256": "97b02eda2018b02c206a72a4000159c6b02cd376c5d465e25c2b7cb91196c0dd"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting.theorem_1_state": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "**Theorem 1, Bullet 3** (Mayers–Yao §III):\n`(U_{Â} ⊗ U_{B̂}) |Ψ_{ÃB̃}⟩ = |Φ⁺_{AB}⟩ ⊗ |Ψ_{E_A E_B}⟩` and `‖Ψ_{E_A E_B}‖_F² = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem theorem_1_state : ∀ {ιA : Type u_1} {ιB : Type u_2} [inst : Fintype ιA] [inst_1 : DecidableEq ιA] [inst_2 : Fintype ιB]\n  [inst_3 : DecidableEq ιB] (S : QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestSetting ιA ιB),\n  S.isoMatA * S.Ψ * S.isoMatB.transpose =\n      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealBell\n        S.garbageState ∧\n    QatlibQuantumEntanglement.Papers.ApparatusSelf03.frobNormSq S.garbageState = 1",
+    "statement_sha256": "62deb2fd8f723d764133e736b06ad864b5d3e1b18cc754a6d84b5a3e711060a5"
+  },
   "QatlibQuantumEntanglement.Papers.ApparatusSelf03.alice_marginal": {
     "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/PolarizationJointLaw.lean",
     "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.PolarizationJointLaw",
@@ -8395,6 +8971,102 @@
     "statement": "theorem alice_marginal : ∀ (α β : ℝ) (a : Bool),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.joint α β a false +\n      QatlibQuantumEntanglement.Papers.ApparatusSelf03.joint α β a true =\n    1 / 2",
     "statement_sha256": "8837f45af1bc04fac89c57702a3b9d22b4214c0909d0cba6133579092e1b2cdf"
   },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb_alice_marginal": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Ideal marginal probability for Alice is `1/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem idealProb_alice_marginal : ∀ (α β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb α β a false +\n      QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb α β a true =\n    1 / 2",
+    "statement_sha256": "bd99ba80a8db1d53aba0f22c6b2ddabf96f564e74db78636296b4ba7e3ab7046"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb_bob_marginal": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Ideal marginal probability for Bob is `1/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem idealProb_bob_marginal : ∀ (α β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (b : Bool),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb α β false b +\n      QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb α β true b =\n    1 / 2",
+    "statement_sha256": "fae03de1a45c2b9d0f4c4bea88502292d4b57d894f377c13a27d98527b5a94bb"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb_correlator": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Ideal correlator `E(α, β) = ∑_{a,b} (-1)^{a≠b} p((α,a), (β,b)) = cos(2(α - β))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem idealProb_correlator : ∀ (α β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb α β false false +\n        QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb α β true true -\n      (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb α β false true +\n        QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb α β true false) =\n    Real.cos (2 * (α.toReal - β.toReal))",
+    "statement_sha256": "a9fd2954ed108902ad3ff0281dc018580fb186136747a466719ece6d2f12f7fa"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb_same": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Same-angle ideal joint probabilities: perfect correlation `1/2` for equal outcomes,\n`0` for unequal outcomes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem idealProb_same : ∀ (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a b : Bool),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb α α a b = if a = b then 1 / 2 else 0",
+    "statement_sha256": "6d62899eda75542404631b856236addc781fe0550bc6c838524f7665f6ee0935"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj_eq_pauli": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Explicit `I, Z, X` expansion of the ideal projectors `P_a^A`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem idealProj_eq_pauli : ∀ (α : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a : Bool),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj α a =\n    match α, a with\n    | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero, false =>\n      ↑(1 / 2) • (1 + QatlibQuantumEntanglement.Papers.ApparatusSelf03.pauliZMat)\n    | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.zero, true =>\n      ↑(1 / 2) • (1 - QatlibQuantumEntanglement.Papers.ApparatusSelf03.pauliZMat)\n    | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.posPi8, false =>\n      ↑(1 / 2) •\n        (1 +\n          ↑(√2)⁻¹ •\n            (QatlibQuantumEntanglement.Papers.ApparatusSelf03.pauliZMat +\n              QatlibQuantumEntanglement.Papers.ApparatusSelf03.pauliXMat))\n    | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.posPi8, true =>\n      ↑(1 / 2) •\n        (1 -\n          ↑(√2)⁻¹ •\n            (QatlibQuantumEntanglement.Papers.ApparatusSelf03.pauliZMat +\n              QatlibQuantumEntanglement.Papers.ApparatusSelf03.pauliXMat))\n    | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.negPi8, false =>\n      ↑(1 / 2) •\n        (1 +\n          ↑(√2)⁻¹ •\n            (QatlibQuantumEntanglement.Papers.ApparatusSelf03.pauliZMat -\n              QatlibQuantumEntanglement.Papers.ApparatusSelf03.pauliXMat))\n    | QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle.negPi8, true =>\n      ↑(1 / 2) •\n        (1 -\n          ↑(√2)⁻¹ •\n            (QatlibQuantumEntanglement.Papers.ApparatusSelf03.pauliZMat -\n              QatlibQuantumEntanglement.Papers.ApparatusSelf03.pauliXMat))",
+    "statement_sha256": "533cec8153f889a09617ab687d56d1c38d31270c1dda2a649f179b0b0a292da7"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.ideal_born_prob_eq": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Ideal Born probability `‖(P_a^A ⊗ P_b^B) Φ⁺‖²` matches `idealProb α β a b`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem ideal_born_prob_eq : ∀ (α β : QatlibQuantumEntanglement.Papers.ApparatusSelf03.TestAngle) (a b : Bool),\n  ((QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj α a *\n                QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealBell *\n              (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj β b).transpose).conjTranspose *\n          (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj α a *\n              QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealBell *\n            (QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProj β b).transpose)).trace.re =\n    QatlibQuantumEntanglement.Papers.ApparatusSelf03.idealProb α β a b",
+    "statement_sha256": "b1b422950d70b159ed516f4df713133bee63ca227e106d8af2225b88583b6797"
+  },
   "QatlibQuantumEntanglement.Papers.ApparatusSelf03.joint_eq": {
     "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/PolarizationJointLaw.lean",
     "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.PolarizationJointLaw",
@@ -8410,6 +9082,22 @@
     ],
     "statement": "theorem joint_eq : ∀ (α β : ℝ) (a b : Bool),\n  QatlibQuantumEntanglement.Papers.ApparatusSelf03.joint α β a b =\n    if a = b then Real.cos (α - β) ^ 2 / 2 else Real.sin (α - β) ^ 2 / 2",
     "statement_sha256": "879bb8cbd03421a146a3544c1901c3fa347c72e3f35ae825c0aaa682fef97290"
+  },
+  "QatlibQuantumEntanglement.Papers.ApparatusSelf03.range_mul_conjTranspose_eq_range": {
+    "file": "QatlibQuantumEntanglement/Papers/ApparatusSelf03/SelfTestingApparatus.lean",
+    "module": "QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus",
+    "note": "Residual density matrix support equals the column space `range(Ψ.toEuclideanLin)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ApparatusSelf03"
+      }
+    ],
+    "statement": "theorem range_mul_conjTranspose_eq_range : ∀ {m : Type u_1} {n : Type u_2} [inst : Fintype m] [inst_1 : Fintype n] [inst_2 : DecidableEq m]\n  [inst_3 : DecidableEq n] (Ψ : Matrix m n ℂ),\n  (Matrix.toEuclideanLin (Ψ * Ψ.conjTranspose)).range = (Matrix.toEuclideanLin Ψ).range",
+    "statement_sha256": "d92cd92e11f7b202ea3460148ead7a1c3da33f61f33003307ca15dc6287f4b6c"
   },
   "QatlibQuantumEntanglement.Papers.ApproxWit24.covering_halfspaces_sandwich": {
     "file": "QatlibQuantumEntanglement/Papers/ApproxWit24/CapOrientation.lean",

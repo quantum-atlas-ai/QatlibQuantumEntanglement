@@ -1,0 +1,29 @@
+{
+  "paper_id": "ApparatusSelf03",
+  "source_sha256": "7c803791b0a672a2495337daff646fa57e083d312e826ec9c585b4175c3f6f18",
+  "library_commit": "072dc82a7a2c72efff95922c260652a1ad64a97c",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}

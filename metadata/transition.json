@@ -1,9 +1,10 @@
 {
-  "base_metadata_commit": "3b78f3f8b955c03d3f2d22db6ee595bcd57343f5",
-  "candidate_library_commit": "9aea17c591a18368a1aacda387ba8f46cc9e0509",
+  "base_metadata_commit": "b834d79d508898f46b8d4bcb35dea39b61a65009",
+  "candidate_library_commit": "072dc82a7a2c72efff95922c260652a1ad64a97c",
   "retained_papers": {
     "AccessGme20": "313015a681f6d9b673475cbc8183f888515f229729428b2200e3d7659fcbce98",
     "AdaptiveDist26": "31853ca0e3e22e9e4b95797b0a16568dc0c507a5d4c545c8b477c8374a85a3bb",
+    "AffRealign23": "2ef1a686dba098f192d6df224da1104d788ccfebf5ba3b6ff0c6e60b1c15a3e6",
     "AllBipDistill18": "2e24199efa0dd45e2dafea3d653cf4485372cb014d683040e7c0daee1a03e8bf",
     "AllIncompat23": "37a588637c074764c85dde5a88242c50503ea5778632625438a272caba45e222",
     "AllPureBiloc17": "d7c77fc84e6d47af8a404f38e8d43f3ca94c404aefe3a4cd4534d5b33bc5eed3",
@@ -13,7 +14,6 @@
     "AnalogDistill26": "4285ef9946dc076cf73157fb0181f919ece810f81443ffcfa82ca266a2d524dc",
     "AntiScale26": "5f8fbb56d60eb10673fbb8503a123ac68eaf965a34d6cabb5eefe4efd6205601",
     "AnyQubitSelf12": "83aa6cb87d4a58a07da6e4337a302b7a33ab25a75f7fc6d77576fc40b2965472",
-    "ApparatusSelf03": "9c464177a97c88bf58718ff80f472823b6d41d9c37a749a5362b63639513d399",
     "ApproxWit24": "e4c43e8ccc98f1cccaaf0bcabe0d4dd830fcbae9f7f3af75f3771aac3c3bc672",
     "AssistPur11": "b87bb3448e3de102460cea5d4a26b847884ab04daeff14c438e1f28fbddb6f90",
     "AssistedDist11": "4f997780cfa3750a9e484ceb99243432cfc4c86f39a3eba5b7c0fd6df62a394c",
