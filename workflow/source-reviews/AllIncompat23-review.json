@@ -1,0 +1,124 @@
+{
+  "paper_id": "AllIncompat23",
+  "source_sha256": "cd8777e33876250ebd0386a1e5422567e570bd476755a9224aaf4c6adf5b763f",
+  "library_commit": "c474d98378d23fad6187d321ce01fe2d61b2d9e8",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§II, bilateral sharpness scaling of two-setting Bell correlators and no-violation region": [
+        "c001"
+      ],
+      "§§III–V, Observations 1–4 and Corollaries 1–3 comparing projective/POVM incompatibility and CHSH nonlocality": [
+        "c002"
+      ]
+    },
+    "assertions": {
+      "c001": {
+        "math": "§II asserts that unsharpness parameters multiply bilinearly in two-setting CHSH correlators and that a sufficiently small sharpness product preserves the classical CHSH bound ≤ 2."
+      },
+      "c002": {
+        "math": "§§III–V assert: Observation 1 (incompatible projective pairs on both parties always admit a CHSH-violating pure state), Observation 2 (explicit unsharp qubit POVMs with λ ∈ (1/√2, 2^{-1/4}] are incompatible on both sides yet violate none of the four CHSH inequalities for any state), Observation 3 & Corollaries 1–2 (exact local-unitary CHSH maximum F1(X(E), Δ) = (2 - X)√(1 + Δ) + X√(1 - Δ), threshold E > (1 - √(2√2 - 2))/2, and non-monotonicity for 0 < E < 1/2 vs monotonicity at E = 1/2), Observation 4 (exact one-sided maximum T1(X, λ) for X ≤ X_c(λ) and T2(X) for X_c(λ) ≤ X), and Corollary 3 (universal CHSH violation across all incompatible Alice measurements iff E = 1/2)."
+      }
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified formally in BilateralSharpness.lean via score_smul (exact bilinear sharpness product) and scaled_score_abs_le_two (exact no-violation bound whenever λ_A λ_B ≤ 1/√2).",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified formally in ProjectiveAndPovmIncompat.lean: Observation 1 in arbitrary finite dimensions via Landau's identity (chshOp_sq, observation_1_projective_violation); Observation 2 non-joint-measurability on both sides and universal ≤ 2√2 λ^2 bound across all four CHSH operators with λ = 3/4 witness (obs2Alice_incompatible, obs2Bob_incompatible, observation_2_povm_bound, observation_2_incompatible_no_violation); Observation 3 exact SVD upper bound and explicit SU(2) attainment (observation_3_exact_max); Corollary 1 threshold (corollary_1_entanglement_threshold); Corollary 2 non-monotonicity/monotonicity (corollary_2_monotonicity); and Observation 4 exact one-sided maximization (le_Xc_iff_le_DeltaStar, observation_4_one_sided_max). However, Corollary 3 is refuted under Observation 4's local-unitary model (e001): every E ∈ (0, 1/2] and λ ∈ (0, 1] yields max_φ F1(X(E), λ sin φ) > 2 (counterexample_corollary_3_lu_model, counterexample_corollary_3_quarter), and both p. 6 proof bullets have reversed directions (observation_4_proof_bullets_false). Without local-unitary optimization on Alice, Corollary 3 holds as an exact iff (corollary_3_fixed_state_iff).",
+        "errata": [
+          "e001"
+        ]
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Verify the bilateral sharpness scaling (c001) and the full projective, unsharp-POVM, and fixed-entanglement CHSH incompatibility comparisons (Observations 1–4 and Corollaries 1–3, c002).",
+      "boundary": "Claim c001 is completely proved (A). For c002, all valid main results (Observations 1–4, Corollaries 1–2, plus the corrected fixed-state version of Corollary 3) are completely formalized in Lean 4; Corollary 3 under Observation 4's local-unitary model and the two p. 6 proof bullets are refuted by confirmed Lean counterexample e001, so c002 is scored B (substantial) rather than A.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.score_smul": {
+              "coverage": "full",
+              "note": "Bilinearity gives the exact product factor of local sharpnesses in the two-setting CHSH correlator."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.scaled_score_abs_le_two": {
+              "coverage": "full",
+              "note": "The unit-ball Tsirelson bound gives the exact no-violation region for small sharpness product."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.chshOp_sq": {
+              "coverage": "partial_support",
+              "note": "Landau's identity S^2 = 4I - [A0, A1] ⊗ [B0, B1] for arbitrary finite-dimensional projective dichotomic observables."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.observation_1_projective_violation": {
+              "coverage": "partial_support",
+              "note": "Observation 1 (§III.A): incompatible projective pairs on Alice and Bob always admit a pure CHSH-violating bipartite state in arbitrary finite dimensions."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.obs2Alice_incompatible": {
+              "coverage": "partial_support",
+              "note": "Observation 2 (§III.B): Alice's unsharp qubit POVMs are incompatible whenever λ > 1/√2."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.obs2Bob_incompatible": {
+              "coverage": "partial_support",
+              "note": "Observation 2 (§III.B): Bob's unsharp qubit POVMs are incompatible whenever λ > 1/√2."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.observation_2_povm_bound": {
+              "coverage": "partial_support",
+              "note": "Observation 2 (§III.B): |Tr(ρ S_k)| ≤ 2√2 λ^2 for every bipartite density matrix ρ and all four CHSH operators."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.observation_2_incompatible_no_violation": {
+              "coverage": "partial_support",
+              "note": "Observation 2 witness at λ = 3/4 proving bilateral POVM incompatibility without any CHSH violation."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.observation_3_exact_max": {
+              "coverage": "partial_support",
+              "note": "Observation 3 (§IV.A, Eq. (16)): exact local-unitary CHSH maximum F1(X(E), Δ) with explicit SU(2) attainment."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.corollary_1_entanglement_threshold": {
+              "coverage": "partial_support",
+              "note": "Corollary 1 (§IV.A): exact entanglement threshold E > (1 - √(2√2 - 2))/2 guaranteeing violation for every Δ ∈ (0, 1]."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.corollary_2_monotonicity": {
+              "coverage": "partial_support",
+              "note": "Corollary 2 (§IV.A): non-monotonicity in Δ for partially entangled states 0 < E < 1/2 versus strict monotonicity at E = 1/2."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.le_Xc_iff_le_DeltaStar": {
+              "coverage": "partial_support",
+              "note": "Observation 4 regime equivalence X ≤ X_c(λ) ↔ λ ≤ Δ*(X)."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.observation_4_one_sided_max": {
+              "coverage": "partial_support",
+              "note": "Observation 4 (§IV.B, Eqs. (17)–(18)): exact piecewise maximum T1(X, λ) and T2(X) over Bob's incompatibility φ ∈ [0, π/2]."
+            },
+            "QatlibQuantumEntanglement.Papers.AllIncompat23.corollary_3_fixed_state_iff": {
+              "coverage": "partial_support",
+              "note": "Exact fixed-state iff version of Corollary 3 without local-unitary optimization on Alice."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The source targets for this review are finite-dimensional criteria or one-shot quantities; the paper provides no asymptotic limit or scaling theorem for them.",
+      "claims": {}
+    },
+    "circuit": {
+      "reason": "The source presents operators, states, or channel testers without a gate-level circuit construction or circuit complexity target.",
+      "claims": {}
+    },
+    "resource": {
+      "reason": "The source claims concern operator identities and mathematical detection criteria without a separate operational resource bound.",
+      "claims": {}
+    }
+  }
+}

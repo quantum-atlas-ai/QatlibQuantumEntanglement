@@ -87,10 +87,11 @@
     "doi": "10.1103/physreva.111.052208",
     "file": "metadata/papers/AllIncompat23.json",
     "modules": [
-      "QatlibQuantumEntanglement.Papers.AllIncompat23.BilateralSharpness"
+      "QatlibQuantumEntanglement.Papers.AllIncompat23.BilateralSharpness",
+      "QatlibQuantumEntanglement.Papers.AllIncompat23.ProjectiveAndPovmIncompat"
     ],
-    "supplemental_results": 0,
-    "theorems": 2,
+    "supplemental_results": 1,
+    "theorems": 17,
     "title": "Measurement incompatibility at all remote parties do not always permit Bell nonlocality",
     "year": "2023"
   },

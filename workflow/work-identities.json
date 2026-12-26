@@ -4490,7 +4490,7 @@
         {
           "library": "QatlibQuantumEntanglement",
           "paper_path": "metadata/papers/AllIncompat23.json",
-          "lean_commit": "1676da12345b9504f75fd439fa892bfcf5525d5d"
+          "lean_commit": "c474d98378d23fad6187d321ce01fe2d61b2d9e8"
         }
       ]
     },

@@ -1,0 +1,31 @@
+{
+  "paper_id": "AllIncompat23",
+  "source_sha256": "cd8777e33876250ebd0386a1e5422567e570bd476755a9224aaf4c6adf5b763f",
+  "library_commit": "c474d98378d23fad6187d321ce01fe2d61b2d9e8",
+  "scope": "paper",
+  "paper_rank": "B",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    },
+    "c002": {
+      "rank": "B",
+      "aspects": {
+        "math": "B"
+      },
+      "errata": [
+        "e001"
+      ]
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}
