@@ -30,6 +30,7 @@ public import QatlibQuantumEntanglement.Papers.AnalogDistill26.FinitePauliDetect
 public import QatlibQuantumEntanglement.Papers.AntiScale26.AnticommutingSums
 public import QatlibQuantumEntanglement.Papers.AnyQubitSelf12.TiltedQubitTarget
 public import QatlibQuantumEntanglement.Papers.ApparatusSelf03.PolarizationJointLaw
+public import QatlibQuantumEntanglement.Papers.ApparatusSelf03.SelfTestingApparatus
 public import QatlibQuantumEntanglement.Papers.ApproxWit24.CapOrientation
 public import QatlibQuantumEntanglement.Papers.AssistPur11.AssistedMeasurement
 public import QatlibQuantumEntanglement.Papers.AssistedDist11.AssistedRates
