@@ -46,32 +46,316 @@
         "c001"
       ],
       "note": "Checks the qutrit instance used in the reported bound-entanglement experiment."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.mub_fourth_moment_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves the m-MUB fourth-moment inequality ∑_s ∑_i |⟨b_{s,i}|u⟩|^4 ≤ 1 + (m - 1)/d for any normalized vector."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.mubIndex_le_of_separable",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves the general Eq. (9) MUB separability criterion I_m(ρ) ≤ 1 + (m - 1)/d for all finite dimensions d ≥ 1 and m-MUB families."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.bellState_eq_weyl_apply",
+      "claims": [
+        "c001"
+      ],
+      "note": "Verifies the Weyl-operator construction |Ω_{k,l}⟩ = (W_{k,l} ⊗ I)|Ω_{0,0}⟩ (Eqs. (4)–(5))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.bellState_inner",
+      "claims": [
+        "c001"
+      ],
+      "note": "Verifies orthonormality of the generalized Bell basis {|Ω_{k,l}⟩}."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.bellProj_posSemidef",
+      "claims": [
+        "c001"
+      ],
+      "note": "Shows every generalized Bell projector P_{k,l} is positive semidefinite."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.bellProj_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Shows every generalized Bell projector P_{k,l} has unit trace."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.sum_bellProj_k",
+      "claims": [
+        "c001"
+      ],
+      "note": "Evaluates the diagonal sum ∑_k P_{k,l} for each shift l ∈ ZMod d."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.sum_bellProj_eq_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Verifies completeness ∑_{k,l} P_{k,l} = I of the Bell basis."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.eq10State_eq_simplexWeightState",
+      "claims": [
+        "c001"
+      ],
+      "note": "Equivalence between the printed Eq. (10) (q1, q2, q3, q) magic-simplex parameterization and spectral-weight (A, B, C, D, E) coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.eq10State_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Shows Tr(ρ[d]) = 1 for the Eq. (10) magic-simplex family."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact trace formula for simplexWeightState in spectral-weight coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState_eq_bell_add_diag",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact decomposition ρ = (A - B) P_{0,0} + diag(w(i - j)) underlying the partial-transpose block structure."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState_posSemidef_iff",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact positivity characterization ρ[d] ≥ 0 iff all Bell weights A, B, C, D, E are nonnegative."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.partialTransposeA_simplexWeightState_posSemidef_iff",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact necessary and sufficient PPT condition for ρ[d]^{T_A} ≥ 0 in every dimension d ≥ 3."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.mubCorrelation_comp_shifted",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact correlation C_{comp, shifted}(ρ[d]) = d·C in the computational/shifted-computational basis."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.mubCorrelation_unbiased_conj",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact correlation C_{B, B*}(ρ[d]) = (1 + (d - 1)(A - B))/d for any basis unbiased to the computational basis paired with its complex conjugate."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.mubIndex_simplexWeightState",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact closed-form evaluation of I_m(ρ[d]) for any m-MUB family containing the computational basis."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.completeMubIndex_eq10_formula",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact Eq. (10) complete-MUB formula I_{d+1}(ρ[d]) = 1 + (1 + q1 - q2 + (d - 1) q3 - (d - 3) q)/d."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.eq11_lower_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact universal lower bound 2 - I_{d+1}(ρ[d]) ≥ -1/(d + 2√d) over all PSD unit-trace PPT states in the Eq. (10) family for every d ≥ 3."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.eq11_attained",
+      "claims": [
+        "c001"
+      ],
+      "note": "Explicit PSD unit-trace PPT Eq. (10) witness attaining 2 - I_{d+1} = -1/(d + 2√d) < 0 (hence PPT-bound entangled and detected) for every d ≥ 3."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.eq11_numeric_values",
+      "claims": [
+        "c001"
+      ],
+      "note": "Verifies all six printed Eq. (11) numeric values of -1/(d + 2√d) for d = 3, 4, 5, 7, 8, 9."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.no_bound_entanglement_d2",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves that no PPT-bound entanglement is detected by the MUB criterion in d = 2."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.no_detection_le_d_sub_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves that m ≤ d - 1 MUBs never detect PPT-bound entanglement in the Eq. (10) magic-simplex family for any d ≥ 3."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.no_detection_d6_m3",
+      "claims": [
+        "c001"
+      ],
+      "note": "Specializes no_detection_le_d_sub_one to d = 6, m = 3, proving that three MUBs in d = 6 give no detection."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.qutritMubA_isMubFamily",
+      "claims": [],
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.qutritMubB_isMubFamily",
+      "claims": [],
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.counterexample_qutrit_m3",
+      "claims": [],
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.counterexample_m_eq_d_all_dims",
+      "claims": [],
+      "supplemental": "s001"
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "In dimension d = 3 with only m = 3 < 4 explicit qutrit MUBs (computational, Fourier, and quadratic-phase Fourier), the exact rational Eq. (10) state (q1, q2, q3) = (85/129, -8/129, 35/43) is PSD, unit-trace, and PPT, yet violates the m = 3 MUB separability bound with I_3 = 218/129 > 5/3 = 215/129 and is therefore entangled. More generally, m = d MUBs detect Eq. (10) PPT-bound entanglement in every dimension d ≥ 3.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "§4, Eqs. (10)–(11) and discussion of partial MUB sets (pp. 4–5)",
+        "note": "Exact Lean counterexample evidence for e001, complementing the sharp m ≤ d - 1 non-detection boundary."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "The §4 claim (pp. 4–5) that PPT-bound entanglement in the Eq. (10) magic-simplex family is detected only with a complete set of m = d + 1 MUBs is false: m = d MUBs already detect Eq. (10) PPT-bound entanglement in every dimension d ≥ 3, including m = 3 < 4 in d = 3.",
+      "source": {
+        "locator": "§4, Eqs. (10)–(11) and discussion of partial MUB sets (pp. 4–5)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1309.2271v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "With the three explicit qutrit MUBs (computational, Fourier, and quadratic-phase Fourier) in d = 3, the exact rational Eq. (10) state (q1, q2, q3) = (85/129, -8/129, 35/43) is proved PSD, unit-trace, and PPT, yet yields I_3 = 218/129 > 5/3 = 215/129 and is therefore non-separable (counterexample_qutrit_m3). The same m = d detection holds in every dimension d ≥ 3 (counterexample_m_eq_d_all_dims), while m ≤ d - 1 MUBs indeed detect nothing (no_detection_le_d_sub_one, no_detection_d6_m3)."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.counterexample_qutrit_m3",
+          "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean"
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.counterexample_m_eq_d_all_dims",
+          "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean"
+        }
+      ]
+    }
+  ],
   "relations": [],
   "doi": "10.1088/0031-8949/2014/t160/014017",
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Verify MUB detection of PPT-bound entanglement in the printed magic-simplex family.",
-      "boundary": "The general Fourier overlap and its d=2,3 instances are proved. Positivity, PPT regions, magic-simplex detection and the tested complete-set necessity remain open.",
+      "rank": "B",
+      "target": "Verify MUB detection of PPT-bound entanglement in the printed Eq. (10) magic-simplex family, the Eq. (11) optimal violation bound, d = 6 m = 3 non-detection, and the tested partial-MUB detection threshold.",
+      "boundary": "All positive assertions of c001 are completely proved in Lean 4 for arbitrary finite dimensions d ≥ 3: the Eq. (9) MUB separability criterion, exact PSD and PPT iff conditions for Eq. (10), the exact universal Eq. (11) optimum -1/(d + 2√d) and all six numeric values (d = 3, 4, 5, 7, 8, 9), d = 2 non-existence, and sharp non-detection for all m ≤ d - 1 (including d = 6, m = 3). The remaining clause claiming necessity of a complete set of m = d + 1 MUBs is refuted by confirmed counterexample e001 (m = 3 < 4 in d = 3 and m = d for all d ≥ 3), so c001 is honestly scored B (substantial) rather than A.",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.completeMubIndex_eq10_formula",
+          "coverage": "partial_support",
+          "note": "Proves the exact Eq. (10) complete-MUB formula I_{d+1} = 1 + (1 + q1 - q2 + (d - 1)q3 - (d - 3)q)/d."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.eq10State_eq_simplexWeightState",
+          "coverage": "partial_support",
+          "note": "Establishes exact equivalence between printed Eq. (10) parameters (q1, q2, q3, q) and spectral weights (A, B, C, D, E)."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.eq11_attained",
+          "coverage": "partial_support",
+          "note": "Constructs the explicit PPT-bound entangled Eq. (10) state attaining 2 - I_{d+1} = -1/(d + 2√d) < 0 for every d ≥ 3."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.eq11_lower_bound",
+          "coverage": "partial_support",
+          "note": "Proves the exact universal lower bound 2 - I_{d+1} ≥ -1/(d + 2√d) over all PPT Eq. (10) states for all d ≥ 3."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.eq11_numeric_values",
+          "coverage": "partial_support",
+          "note": "Verifies all six printed Eq. (11) values for d = 3, 4, 5, 7, 8, 9."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.mubIndex_le_of_separable",
+          "coverage": "partial_support",
+          "note": "Proves the general Eq. (9) MUB separability bound I_m(ρ) ≤ 1 + (m - 1)/d for arbitrary finite dimension d ≥ 1."
+        },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.mub_overlap",
           "coverage": "partial_support",
-          "note": "Proves the MUB definition used by the criterion, not the entanglement classification."
+          "note": "Proves the general computational/Fourier MUB overlap identity."
         },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.mub_overlap_three",
           "coverage": "partial_support",
-          "note": "Checks the d=3 overlap relevant to the experiment."
+          "note": "Checks the qutrit MUB overlap instance."
         },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.mub_overlap_two",
           "coverage": "partial_support",
-          "note": "Checks the d=2 overlap."
+          "note": "Checks the qubit MUB overlap instance."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.no_bound_entanglement_d2",
+          "coverage": "partial_support",
+          "note": "Proves absence of MUB-detected PPT-bound entanglement in d = 2."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.no_detection_d6_m3",
+          "coverage": "partial_support",
+          "note": "Proves that three MUBs in d = 6 detect no PPT-bound entanglement in the Eq. (10) family."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.no_detection_le_d_sub_one",
+          "coverage": "partial_support",
+          "note": "Proves sharp non-detection for all m ≤ d - 1 MUBs in every dimension d ≥ 3."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.partialTransposeA_simplexWeightState_posSemidef_iff",
+          "coverage": "partial_support",
+          "note": "Proves exact PPT iff for the Eq. (10) magic-simplex family for all d ≥ 3."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState_posSemidef_iff",
+          "coverage": "partial_support",
+          "note": "Proves exact positivity iff for the Eq. (10) magic-simplex family for all d ≥ 3."
         }
       ]
     },
@@ -90,6 +374,6 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "0ced082632143d7c9547338bd464a274a7051899"
+    "library_commit": "ca350542b672ffb4a8975b4289f6ce5e861dbf50"
   }
 }

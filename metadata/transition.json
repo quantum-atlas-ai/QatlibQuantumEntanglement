@@ -1,6 +1,6 @@
 {
-  "base_metadata_commit": "b834d79d508898f46b8d4bcb35dea39b61a65009",
-  "candidate_library_commit": "072dc82a7a2c72efff95922c260652a1ad64a97c",
+  "base_metadata_commit": "2842f1de65ed2330506e3fee527bd7c742dce68a",
+  "candidate_library_commit": "ca350542b672ffb4a8975b4289f6ce5e861dbf50",
   "retained_papers": {
     "AccessGme20": "313015a681f6d9b673475cbc8183f888515f229729428b2200e3d7659fcbce98",
     "AdaptiveDist26": "31853ca0e3e22e9e4b95797b0a16568dc0c507a5d4c545c8b477c8374a85a3bb",
@@ -14,6 +14,7 @@
     "AnalogDistill26": "4285ef9946dc076cf73157fb0181f919ece810f81443ffcfa82ca266a2d524dc",
     "AntiScale26": "5f8fbb56d60eb10673fbb8503a123ac68eaf965a34d6cabb5eefe4efd6205601",
     "AnyQubitSelf12": "83aa6cb87d4a58a07da6e4337a302b7a33ab25a75f7fc6d77576fc40b2965472",
+    "ApparatusSelf03": "6cc95ec3fad17b7b6b3b4978cb9a13357c26f09a4b8a199b4d85fffe2eaedde4",
     "ApproxWit24": "e4c43e8ccc98f1cccaaf0bcabe0d4dd830fcbae9f7f3af75f3771aac3c3bc672",
     "AssistPur11": "b87bb3448e3de102460cea5d4a26b847884ab04daeff14c438e1f28fbddb6f90",
     "AssistedDist11": "4f997780cfa3750a9e484ceb99243432cfc4c86f39a3eba5b7c0fd6df62a394c",
@@ -244,7 +245,6 @@
     "MirrorOptimal22": "d1866d047aef0298b9aacbe1644a2160fb2faa5b4e4d00fcb66a1c84ff06ff5b",
     "MirrorWit25": "2e3189fb860f8c23e264bdcb8bf7e069b3a915aa4239afd7264125c532eb88a5",
     "MlGme23": "7f860a77b1fc5dd68d40e17f713e63f780b8a69f74a1b45d6ee8701dc2c50642",
-    "MubBound13": "74507f3939800afba2169c781e3fe1ea3f2249ec1aba0036f7c8e8153da7ed8b",
     "MubDiagonal08": "be1865e45f15f8a5fd62f4345108ba7c6ad1fb73b7ceceeb2e6aefd10995a3b4",
     "MubMaps17": "e49289014d6003227e036a1f9f967523e3732047a0d8698738dcfd943f6dc273",
     "MubWit15": "7d264a89a6554be82de291618c72a377f57b6e5660e3daf019f5db8f5097aa76",

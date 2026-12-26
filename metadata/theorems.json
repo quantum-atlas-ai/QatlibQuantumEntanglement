@@ -33437,6 +33437,276 @@
     "statement": "theorem svm_accuracy_gain : 87.67 - 86.80 = 0.87",
     "statement_sha256": "a90ac1dee0903b9279374f5103d7ba6f03fceb285c3c79c39414ca6c3b02367e"
   },
+  "QatlibQuantumEntanglement.Papers.MubBound13.bellProj_posSemidef": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Every generalized Bell projector `P_{k,l}` is positive semidefinite.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem bellProj_posSemidef : ∀ (d : ℕ) [inst : NeZero d] (k l : ZMod d), (QatlibQuantumEntanglement.Papers.MubBound13.bellProj d k l).PosSemidef",
+    "statement_sha256": "9fd4d11e773daf1e6f599902c888899c309053c9c87a7e82601244118d4cba52"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.bellProj_trace": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Every generalized Bell projector `P_{k,l}` has unit trace.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem bellProj_trace : ∀ (d : ℕ) [inst : NeZero d] (k l : ZMod d), (QatlibQuantumEntanglement.Papers.MubBound13.bellProj d k l).trace = 1",
+    "statement_sha256": "f10cc5fbd40a7447559612a2ecd1fc5d1aeba8e3a06cacddb25d9223b40bdce4"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.bellState_eq_weyl_apply": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Eq. (5): `|Ω_{k,l}⟩` is obtained from `|Ω_{0,0}⟩` by applying `I_d ⊗ W_{k,l}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem bellState_eq_weyl_apply : ∀ (d : ℕ) [inst : NeZero d] (k l : ZMod d) (p : ZMod d × ZMod d),\n  QatlibQuantumEntanglement.Papers.MubBound13.bellState d k l p =\n    ∑ q,\n      (if p.1 = q.1 then 1 else 0) * QatlibQuantumEntanglement.Papers.MubBound13.weylOp d k l p.2 q.2 *\n        QatlibQuantumEntanglement.Papers.MubBound13.bellState d 0 0 q",
+    "statement_sha256": "cc79e37d807cfe7c158909f6b1cb2409f97154c6dd174810bf14442ee15fe792"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.bellState_inner": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "The `d²` Bell states are orthonormal: `⟨Ω_{k,l} | Ω_{k',l'}⟩ = δ_{k,k'} δ_{l,l'}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem bellState_inner : ∀ (d : ℕ) [inst : NeZero d] (k l k' l' : ZMod d),\n  star (QatlibQuantumEntanglement.Papers.MubBound13.bellState d k l) ⬝ᵥ\n      QatlibQuantumEntanglement.Papers.MubBound13.bellState d k' l' =\n    if k = k' ∧ l = l' then 1 else 0",
+    "statement_sha256": "59ce60aee4bfa607e906f0f0f0fb0a4488f28251eadf17ebca270fc60e72cc48"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.completeMubIndex_eq10_formula": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Complete-set MUB index `I_{d+1}(ρ[d])` expressed in Eq. (10)'s `(q₁, q₂, q₃, q)` parameters:\n`I_{d+1}(ρ[d]) = 1 + (1 + q₁ - q₂ + (d - 1) q₃ - (d - 3) q) / d`.\nThis explains the exact denominators `d² - (d + 1)` and `(d + 1)(d - 1)` in Eq. (10), making\nthe entanglement boundary `I_{d+1} = 2` a slope-`+1` line `q₁ - q₂ = const` in Fig. 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem completeMubIndex_eq10_formula : ∀ (d : ℕ),\n  3 ≤ d →\n    ∀ (q1 q2 q3 q : ℝ),\n      have dr := ↑d;\n      have E := (1 - q1 / (dr ^ 2 - (dr + 1)) - q2 / (dr + 1) - q3 - (dr - 3) * q) / dr ^ 2;\n      have A := E + q1 / (dr ^ 2 - (dr + 1));\n      have B := E + q2 / ((dr + 1) * (dr - 1));\n      have C := E + q3 / dr;\n      dr * C + dr * (1 + (dr - 1) * (A - B)) / dr = 1 + (1 + q1 - q2 + (dr - 1) * q3 - (dr - 3) * q) / dr",
+    "statement_sha256": "00d9c2f2eb57bc6b2e862caaf080f348b7de36f88b89fd6dbfdcd7a32233e567"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.counterexample_m_eq_d_all_dims": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "**Universal `m = d` counterexample for every dimension `d ≥ 3`**: in every dimension\n`d ≥ 3`, there exist explicit Eq. (10) parameters `(q₁, q₂, q₃, q)` giving a PSD,\nunit-trace, PPT state whose `m = d` MUB correlation sum strictly exceeds the separability\nbound `1 + (d - 1) / d` by `1 / (6 d²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MubBound13",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem counterexample_m_eq_d_all_dims : ∀ (d : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    ∃ A B C D E,\n      (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E).PosSemidef ∧\n        (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E).trace = 1 ∧\n          (QatlibQuantumEntanglement.Papers.MubBound13.partialTransposeA\n                (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E)).PosSemidef ∧\n            ↑d * C + (↑d - 1) * (1 + (↑d - 1) * (A - B)) / ↑d = 1 + (↑d - 1) / ↑d + 1 / (6 * ↑d ^ 2) ∧\n              1 + (↑d - 1) / ↑d < ↑d * C + (↑d - 1) * (1 + (↑d - 1) * (A - B)) / ↑d",
+    "statement_sha256": "224831a4e7a0ac6a87be1ff78e4ffeaf954c8906b3a3c6864f062324b3478bf4"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.counterexample_qutrit_m3": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "**Confirmed Counterexample (`e001`)**: in dimension `d = 3`, the explicit Eq. (10) state\n`qutritCounterexampleState` is PSD, unit-trace, and PPT, yet ONLY `m = 3 < 4 = d + 1` MUBs\n(`qutritMubA`, `qutritMubB`) achieve `I_3 = 218/129 > 5/3 = 1 + (3 - 1)/3`, proving it is\nPPT-bound entangled and directly refuting the §4 claim that complete `m = d + 1` MUBs are\nrequired to detect Eq. (10) PPT-bound entanglement.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MubBound13",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem counterexample_qutrit_m3 : QatlibQuantumEntanglement.Papers.MubBound13.qutritCounterexampleState.PosSemidef ∧\n  QatlibQuantumEntanglement.Papers.MubBound13.qutritCounterexampleState.trace = 1 ∧\n    (QatlibQuantumEntanglement.Papers.MubBound13.partialTransposeA\n          QatlibQuantumEntanglement.Papers.MubBound13.qutritCounterexampleState).PosSemidef ∧\n      QatlibQuantumEntanglement.Papers.MubBound13.mubIndex QatlibQuantumEntanglement.Papers.MubBound13.qutritMubA\n            QatlibQuantumEntanglement.Papers.MubBound13.qutritMubB\n            QatlibQuantumEntanglement.Papers.MubBound13.qutritCounterexampleState =\n          218 / 129 ∧\n        1 + (3 - 1) / 3 <\n            QatlibQuantumEntanglement.Papers.MubBound13.mubIndex QatlibQuantumEntanglement.Papers.MubBound13.qutritMubA\n              QatlibQuantumEntanglement.Papers.MubBound13.qutritMubB\n              QatlibQuantumEntanglement.Papers.MubBound13.qutritCounterexampleState ∧\n          ¬QatlibQuantumEntanglement.Papers.MubBound13.IsSeparable\n              QatlibQuantumEntanglement.Papers.MubBound13.qutritCounterexampleState",
+    "statement_sha256": "4d808296becd49673044d3b504a3046a50903055c99ccd0de68831708ea2a557"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.eq10State_eq_simplexWeightState": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Exact identity between the printed Eq. (10) state `eq10State d q1 q2 q3 q` and\n`simplexWeightState d A B C D E` for every dimension `d ≥ 3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem eq10State_eq_simplexWeightState : ∀ (d : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    ∀ (q1 q2 q3 q : ℝ),\n      have dr := ↑d;\n      have E := (1 - q1 / (dr ^ 2 - (dr + 1)) - q2 / (dr + 1) - q3 - (dr - 3) * q) / dr ^ 2;\n      QatlibQuantumEntanglement.Papers.MubBound13.eq10State d q1 q2 q3 q =\n        QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d (E + q1 / (dr ^ 2 - (dr + 1)))\n          (E + q2 / ((dr + 1) * (dr - 1))) (E + q3 / dr) (E + q / dr) E",
+    "statement_sha256": "844d0b50cddfd295d04315877412653f11adc8b3baebd6cadb7d80187a3a771f"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.eq10State_trace": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Unit trace condition for Eq. (10)'s printed parameterization `eq10State` (`d ≥ 3`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem eq10State_trace : ∀ (d : ℕ) [inst : NeZero d],\n  3 ≤ d → ∀ (q1 q2 q3 q : ℝ), (QatlibQuantumEntanglement.Papers.MubBound13.eq10State d q1 q2 q3 q).trace = 1",
+    "statement_sha256": "16d8f555481c9fc17af253aa908c2cacefd3d3571d894c466dc810c78046e361"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.eq11_attained": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "**Universal Eq. (11) exact attainment**: for EVERY dimension `d ≥ 3`, there exists a\nvalid PSD, unit-trace, PPT state `eq10State d q1 q2 q3 q` achieving the exact minimum\n`2 - I_{d+1}(ρ[d]) = -1 / (d + 2√d)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem eq11_attained : ∀ (d : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    ∃ q1 q2 q3 q,\n      (QatlibQuantumEntanglement.Papers.MubBound13.eq10State d q1 q2 q3 q).PosSemidef ∧\n        (QatlibQuantumEntanglement.Papers.MubBound13.eq10State d q1 q2 q3 q).trace = 1 ∧\n          (QatlibQuantumEntanglement.Papers.MubBound13.partialTransposeA\n                (QatlibQuantumEntanglement.Papers.MubBound13.eq10State d q1 q2 q3 q)).PosSemidef ∧\n            2 - (1 + (1 + q1 - q2 + (↑d - 1) * q3 - (↑d - 3) * q) / ↑d) = -(1 / (↑d + 2 * √↑d))",
+    "statement_sha256": "bb918dc51e905469d743c5537a928d62f9724f46f8b31386cb6d055539bed24c"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.eq11_lower_bound": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "**Universal Eq. (11) lower bound**: for EVERY dimension `d ≥ 3` and EVERY PSD,\nunit-trace, PPT state `ρ[d]` in Eq. (10),\n`2 - I_{d+1}(ρ[d]) ≥ -1 / (d + 2√d)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem eq11_lower_bound : ∀ (d : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    ∀ (A B C D E : ℝ),\n      (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E).PosSemidef →\n        (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E).trace = 1 →\n          (QatlibQuantumEntanglement.Papers.MubBound13.partialTransposeA\n                (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E)).PosSemidef →\n            -(1 / (↑d + 2 * √↑d)) ≤ 2 - (↑d * C + ↑d * (1 + (↑d - 1) * (A - B)) / ↑d)",
+    "statement_sha256": "f80a1407cabff60b0c2c898df21d187c1dd35571b0f9b7af3003de3647388779"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.eq11_numeric_values": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Verification of all six reported numerical values in Eq. (11) (`d = 3, 4, 5, 7, 8, 9`):\n`-0.1547..., -0.125 (exact), -0.1056..., -0.0814..., -0.0732..., -1/15 = -0.0667... (exact)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem eq11_numeric_values : (-(155 / 1000) < -(1 / (3 + 2 * √3)) ∧ -(1 / (3 + 2 * √3)) < -(154 / 1000)) ∧\n  -(1 / (4 + 2 * √4)) = -(1 / 8) ∧\n    (-(106 / 1000) < -(1 / (5 + 2 * √5)) ∧ -(1 / (5 + 2 * √5)) < -(105 / 1000)) ∧\n      (-(82 / 1000) < -(1 / (7 + 2 * √7)) ∧ -(1 / (7 + 2 * √7)) < -(81 / 1000)) ∧\n        (-(74 / 1000) < -(1 / (8 + 2 * √8)) ∧ -(1 / (8 + 2 * √8)) < -(73 / 1000)) ∧ -(1 / (9 + 2 * √9)) = -(1 / 15)",
+    "statement_sha256": "36a575fa7635516f23d632c1340762dfc2d54b4918be67b4739609cf4fdf568e"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.mubCorrelation_comp_shifted": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Exact correlation in the shifted computational basis: `C_{comp, shifted}(ρ[d]) = d · C`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem mubCorrelation_comp_shifted : ∀ (d : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    ∀ (A B C D E : ℝ),\n      QatlibQuantumEntanglement.Papers.MubBound13.mubCorrelation\n          (QatlibQuantumEntanglement.Papers.MubBound13.compBasis d)\n          (QatlibQuantumEntanglement.Papers.MubBound13.shiftedCompBasis d)\n          (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E) =\n        ↑d * C",
+    "statement_sha256": "9cfd478bfe1f7402c89e227b24b999fd05b54e712c283e332705ff1f73982b11"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.mubCorrelation_unbiased_conj": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Exact correlation in any orthonormal basis `U` mutually unbiased to the computational basis\npaired with its conjugate `U*`: `C_{U, U*}(ρ[d]) = (1 + (d - 1)(A - B)) / d` (when `Tr ρ[d] = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem mubCorrelation_unbiased_conj : ∀ (d : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    ∀ (A B C D E : ℝ),\n      A + (↑d - 1) * B + ↑d * C + ↑d * (↑d - 3) * D + ↑d * E = 1 →\n        ∀ {U : ZMod d → ZMod d → ℂ},\n          QatlibQuantumEntanglement.Papers.MubBound13.IsOrthonormalBasis U →\n            (∀ (i j : ZMod d), Complex.normSq (U i j) = (↑d)⁻¹) →\n              QatlibQuantumEntanglement.Papers.MubBound13.mubCorrelation U (fun i j => star (U i j))\n                  (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E) =\n                (1 + (↑d - 1) * (A - B)) / ↑d",
+    "statement_sha256": "88fbc5ef6f02c9a902c2b9db85bb7ed4cb92f5eb7a3fe7d674975f6c38c023c0"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.mubIndex_le_of_separable": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "**Eq. (9) (MUB separability criterion)**: for any finite dimension `d ≥ 1`, any two\n`m`-MUB families `A, B`, and any separable bipartite state `ρ`,\n`I_m(ρ) ≤ 1 + (m - 1) / d` (with `I_{d+1}(ρ) ≤ 2` for `m = d + 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem mubIndex_le_of_separable : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] [Nonempty α] {m : ℕ} {A B : Fin m → α → α → ℂ},\n  QatlibQuantumEntanglement.Papers.MubBound13.IsMubFamily m A →\n    QatlibQuantumEntanglement.Papers.MubBound13.IsMubFamily m B →\n      ∀ {ρ : Matrix (α × α) (α × α) ℂ},\n        QatlibQuantumEntanglement.Papers.MubBound13.IsSeparable ρ →\n          QatlibQuantumEntanglement.Papers.MubBound13.mubIndex A B ρ ≤ 1 + (↑m - 1) / ↑(Fintype.card α)",
+    "statement_sha256": "ff47a5ed699a6d416e78b4fb2a02bbbb4e4cebe3f330baa9be7ebb605c03b369"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.mubIndex_simplexWeightState": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Exact closed-form evaluation of `I_m(ρ[d])` for any `m`-MUB family (`m ≥ 1`) whose\n0-th basis is the computational basis (shifted on Bob) and whose remaining `m - 1` bases\nare conjugate-paired on Bob.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem mubIndex_simplexWeightState : ∀ (d m : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    ∀ (hm : 1 ≤ m) (A B C D E : ℝ),\n      A + (↑d - 1) * B + ↑d * C + ↑d * (↑d - 3) * D + ↑d * E = 1 →\n        ∀ {U : Fin m → ZMod d → ZMod d → ℂ},\n          QatlibQuantumEntanglement.Papers.MubBound13.IsMubFamily m U →\n            U ⟨0, hm⟩ = QatlibQuantumEntanglement.Papers.MubBound13.compBasis d →\n              have V := fun s =>\n                if s = ⟨0, hm⟩ then QatlibQuantumEntanglement.Papers.MubBound13.shiftedCompBasis d\n                else fun i j => star (U s i j);\n              QatlibQuantumEntanglement.Papers.MubBound13.mubIndex U V\n                  (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E) =\n                ↑d * C + (↑m - 1) * (1 + (↑d - 1) * (A - B)) / ↑d",
+    "statement_sha256": "32fe4c611c108bcfc326f88e9151892e9ba821d0a04587486a2c11767fd4d8b9"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.mub_fourth_moment_le": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Bessel-type fourth-moment bound for any `m`-MUB family on a finite-dimensional Hilbert space:\n`∑_{s, i} |⟨a_{s,i} | u⟩|⁴ ≤ 1 + (m - 1) / d` for every unit vector `u`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem mub_fourth_moment_le : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] [Nonempty α] {m : ℕ} {A : Fin m → α → α → ℂ},\n  QatlibQuantumEntanglement.Papers.MubBound13.IsMubFamily m A →\n    ∀ {u : α → ℂ},\n      ∑ k, Complex.normSq (u k) = 1 →\n        ∑ s, ∑ i, QatlibQuantumEntanglement.Papers.MubBound13.basisProb (A s) u i ^ 2 ≤ 1 + (↑m - 1) / ↑(Fintype.card α)",
+    "statement_sha256": "c47c60da93829305bc8192a514832230e62e92e923418ab1bc9648af9dae6993"
+  },
   "QatlibQuantumEntanglement.Papers.MubBound13.mub_overlap": {
     "file": "QatlibQuantumEntanglement/Papers/MubBound13/MubOverlap.lean",
     "module": "QatlibQuantumEntanglement.Papers.MubBound13.MubOverlap",
@@ -33484,6 +33754,180 @@
     ],
     "statement": "theorem mub_overlap_two : ∀ (j k : ZMod 2),\n  star (QatlibQuantumEntanglement.Papers.MubBound13.mubAmplitude 2 j k) *\n      QatlibQuantumEntanglement.Papers.MubBound13.mubAmplitude 2 j k =\n    2⁻¹",
     "statement_sha256": "e6bdcafbe8959f659a3499a4a755a19c1098155727c4cf71e6e80c91425a3f0a"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.no_bound_entanglement_d2": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "**No bound entanglement in `d = 2`** (§4, Fig. 1(a)): in two-qubit Bell-diagonal states\n`ρ = ∑ c_{k,l} P_{k,l}`, positivity and PPT imply `I_3 ≤ 2` under both shifted and unshifted\ncomputational pairings.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem no_bound_entanglement_d2 : ∀ (A B C : ℝ),\n  0 ≤ A → 0 ≤ B → 0 ≤ C → A + B + 2 * C = 1 → A ≤ 1 / 2 → 2 * C + (1 + (A - B)) ≤ 2 ∧ A + B + (1 + (A - B)) ≤ 2",
+    "statement_sha256": "5d34d7054118c61cc0749cdbec6420ec6c0b5d047e33c7b5e08afcfbc3c611b4"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.no_detection_d6_m3": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "**Dimension `d = 6`, `m = 3` specialization** (§4): any three MUBs in `d = 6`\ndetect zero PPT-bound entanglement in the Eq. (10) magic-simplex family.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem no_detection_d6_m3 : ∀ (A B C D E : ℝ),\n  (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState 6 A B C D E).PosSemidef →\n    (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState 6 A B C D E).trace = 1 →\n      (QatlibQuantumEntanglement.Papers.MubBound13.partialTransposeA\n            (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState 6 A B C D E)).PosSemidef →\n        6 * C + 2 * (1 + 5 * (A - B)) / 6 ≤ 1 + 2 / 6 ∧ 3 * (1 + 5 * (A - B)) / 6 ≤ 1 + 2 / 6",
+    "statement_sha256": "1e48e9f00969d28dadee00deaf958b4af0b92231b55f8198b0a77851b8d8e8e9"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.no_detection_le_d_sub_one": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "**Sharp sub-threshold non-detection (`m ≤ d - 1`)**: for EVERY dimension `d ≥ 3`, EVERY\nnumber of MUBs `1 ≤ m ≤ d - 1`, and EVERY PSD, unit-trace, PPT state `ρ[d]` in Eq. (10),\n`I_m(ρ[d]) ≤ 1 + (m - 1) / d` (zero bound entanglement detected, both with and without the\nshifted computational basis).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem no_detection_le_d_sub_one : ∀ (d m : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    1 ≤ m →\n      m ≤ d - 1 →\n        ∀ (A B C D E : ℝ),\n          (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E).PosSemidef →\n            (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E).trace = 1 →\n              (QatlibQuantumEntanglement.Papers.MubBound13.partialTransposeA\n                    (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E)).PosSemidef →\n                ↑d * C + (↑m - 1) * (1 + (↑d - 1) * (A - B)) / ↑d ≤ 1 + (↑m - 1) / ↑d ∧\n                  ↑m * (1 + (↑d - 1) * (A - B)) / ↑d ≤ 1 + (↑m - 1) / ↑d",
+    "statement_sha256": "1e23985573187f4d5ca791c6c0320c90e2d6c2e3274f1e7254554261d3727f11"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.partialTransposeA_simplexWeightState_posSemidef_iff": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "**Exact PPT (partial-transpose positivity) characterization** of `simplexWeightState`\nfor every finite dimension `d ≥ 3`:\n`ρ^{T_A} ⪰ 0 ↔ 0 ≤ A + (d-1)B ∧ 0 ≤ C ∧ 0 ≤ E ∧ (A-B)² ≤ (d C)(d E) ∧ (4 ≤ d → |A-B| ≤ d D)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem partialTransposeA_simplexWeightState_posSemidef_iff : ∀ (d : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    ∀ (A B C D E : ℝ),\n      (QatlibQuantumEntanglement.Papers.MubBound13.partialTransposeA\n            (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E)).PosSemidef ↔\n        0 ≤ A + (↑d - 1) * B ∧ 0 ≤ C ∧ 0 ≤ E ∧ (A - B) ^ 2 ≤ ↑d * C * (↑d * E) ∧ (4 ≤ d → |A - B| ≤ ↑d * D)",
+    "statement_sha256": "995b8f6ace5349c27a3950c88dfb464e32a94b457ad165bf55b16973efd542c7"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.qutritMubA_isMubFamily": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "`qutritMubA` is a valid family of 3 mutually unbiased bases in `ℂ³`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MubBound13",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem qutritMubA_isMubFamily : QatlibQuantumEntanglement.Papers.MubBound13.IsMubFamily 3 QatlibQuantumEntanglement.Papers.MubBound13.qutritMubA",
+    "statement_sha256": "cb69b585252e75269a5a00c7cc368c19b86b33c80bc58e70f50b44d4ba68ad5e"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.qutritMubB_isMubFamily": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "`qutritMubB` is also a valid family of 3 mutually unbiased bases in `ℂ³`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "MubBound13",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem qutritMubB_isMubFamily : QatlibQuantumEntanglement.Papers.MubBound13.IsMubFamily 3 QatlibQuantumEntanglement.Papers.MubBound13.qutritMubB",
+    "statement_sha256": "dbd4d07280fbb8f51bc2301f084903b0aeaa251c4e18bc60d40e537baa021607"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState_eq_bell_add_diag": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Exact diagonal-plus-Bell decomposition of `simplexWeightState d A B C D E`:\n`ρ = (A - B) P_{0,0} + diag(w(i - j))`, where `w(0) = B, w(1) = C, w(-1) = E, w(l) = D`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem simplexWeightState_eq_bell_add_diag : ∀ (d : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    ∀ (A B C D E : ℝ),\n      QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E =\n        ↑(A - B) • QatlibQuantumEntanglement.Papers.MubBound13.bellProj d 0 0 +\n          Matrix.diagonal fun p =>\n            ↑(if p.1 - p.2 = 0 then B else if p.1 - p.2 = 1 then C else if p.1 - p.2 = -1 then E else D)",
+    "statement_sha256": "83f99ec9ca2a14e87d0c9732cc2e3e6852e394213766b9c26d26931d0212f44f"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState_posSemidef_iff": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "**Exact positivity characterization** of `simplexWeightState d A B C D E` for all `d ≥ 3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem simplexWeightState_posSemidef_iff : ∀ (d : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    ∀ (A B C D E : ℝ),\n      (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E).PosSemidef ↔\n        0 ≤ A ∧ 0 ≤ B ∧ 0 ≤ C ∧ (4 ≤ d → 0 ≤ D) ∧ 0 ≤ E",
+    "statement_sha256": "37580f1285e1af9abdcfeacbc4f102509e3b06868991ef8177774907ebcf1c7f"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState_trace": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Exact trace of `simplexWeightState d A B C D E` for `d ≥ 3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem simplexWeightState_trace : ∀ (d : ℕ) [inst : NeZero d],\n  3 ≤ d →\n    ∀ (A B C D E : ℝ),\n      (QatlibQuantumEntanglement.Papers.MubBound13.simplexWeightState d A B C D E).trace =\n        ↑(A + (↑d - 1) * B + ↑d * C + ↑d * (↑d - 3) * D + ↑d * E)",
+    "statement_sha256": "dcebe3ffd2320bb2a645385d65ef5c6b3201160b0e666a91dd1a1c8643073e28"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.sum_bellProj_eq_one": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "Completeness of the `d²` Bell projectors: `∑_{k, l} P_{k,l} = I_{d²}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem sum_bellProj_eq_one : ∀ (d : ℕ) [inst : NeZero d], ∑ l, ∑ k, QatlibQuantumEntanglement.Papers.MubBound13.bellProj d k l = 1",
+    "statement_sha256": "d48d7566cdd4d2c812c9b10be88a6d5df05eaa5bd07e88348d6dd1e417310a2d"
+  },
+  "QatlibQuantumEntanglement.Papers.MubBound13.sum_bellProj_k": {
+    "file": "QatlibQuantumEntanglement/Papers/MubBound13/MagicSimplexMub.lean",
+    "module": "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
+    "note": "**Key diagonal-sum identity**: summing the Bell projectors over the phase index `k`\nyields the purely diagonal projector onto `{(i, j) | j = i - l}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "MubBound13"
+      }
+    ],
+    "statement": "theorem sum_bellProj_k : ∀ (d : ℕ) [inst : NeZero d] (l : ZMod d) (p q : ZMod d × ZMod d),\n  (∑ k, QatlibQuantumEntanglement.Papers.MubBound13.bellProj d k l) p q = if p = q ∧ p.2 = p.1 - l then 1 else 0",
+    "statement_sha256": "f4fbb46d911dcb9ed7f108e5e9acc51d874852f3da05645f698e97b7e0568557"
   },
   "QatlibQuantumEntanglement.Papers.MubDiagonal08.allPartialTransposesPositive_iff": {
     "file": "QatlibQuantumEntanglement/Papers/MubDiagonal08/PairProjection.lean",

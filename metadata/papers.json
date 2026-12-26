@@ -4727,10 +4727,11 @@
     "doi": "10.1088/0031-8949/2014/t160/014017",
     "file": "metadata/papers/MubBound13.json",
     "modules": [
+      "QatlibQuantumEntanglement.Papers.MubBound13.MagicSimplexMub",
       "QatlibQuantumEntanglement.Papers.MubBound13.MubOverlap"
     ],
-    "supplemental_results": 0,
-    "theorems": 3,
+    "supplemental_results": 1,
+    "theorems": 31,
     "title": "Mutually Unbiased Bases and Bound Entanglement",
     "year": "2014"
   },

@@ -1277,7 +1277,7 @@
         {
           "library": "QatlibQuantumEntanglement",
           "paper_path": "metadata/papers/MubBound13.json",
-          "lean_commit": "0ced082632143d7c9547338bd464a274a7051899"
+          "lean_commit": "ca350542b672ffb4a8975b4289f6ce5e861dbf50"
         }
       ]
     },

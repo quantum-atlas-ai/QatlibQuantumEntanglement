@@ -1,16 +1,18 @@
 {
   "paper_id": "MubBound13",
   "source_sha256": "436c61b6f039c118b33db84318694efcbee5b8d42128680d81373885da37883c",
-  "library_commit": "0ced082632143d7c9547338bd464a274a7051899",
+  "library_commit": "ca350542b672ffb4a8975b4289f6ce5e861dbf50",
   "scope": "paper",
-  "paper_rank": "C",
+  "paper_rank": "B",
   "claims": {
     "c001": {
-      "rank": "C",
+      "rank": "B",
       "aspects": {
-        "math": "C"
+        "math": "B"
       },
-      "errata": []
+      "errata": [
+        "e001"
+      ]
     }
   },
   "open_claims": [],
