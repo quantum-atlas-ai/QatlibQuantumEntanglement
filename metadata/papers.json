@@ -107,10 +107,11 @@
     "doi": "10.1103/physreva.96.020304",
     "file": "metadata/papers/AllPureBiloc17.json",
     "modules": [
-      "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocPureOptimum"
+      "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocPureOptimum",
+      "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork"
     ],
-    "supplemental_results": 0,
-    "theorems": 3,
+    "supplemental_results": 1,
+    "theorems": 26,
     "title": "All entangled pure quantum states violate the bilocality inequality",
     "year": "2017"
   },

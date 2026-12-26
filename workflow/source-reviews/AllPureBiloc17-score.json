@@ -1,0 +1,31 @@
+{
+  "paper_id": "AllPureBiloc17",
+  "source_sha256": "232802a31fb146d600e2ab144044e56f0921caa696335c232cb6505335669630",
+  "library_commit": "381aae5458215f762acd15d7e8c11c82e27a2acb",
+  "scope": "paper",
+  "paper_rank": "A",
+  "claims": {
+    "c001": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": [
+        "e001"
+      ]
+    },
+    "c002": {
+      "rank": "A",
+      "aspects": {
+        "math": "A"
+      },
+      "errata": []
+    }
+  },
+  "open_claims": [],
+  "verified_scope": [
+    "c001",
+    "c002"
+  ],
+  "passed": true
+}

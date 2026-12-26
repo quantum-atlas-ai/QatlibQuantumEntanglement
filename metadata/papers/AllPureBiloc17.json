@@ -9,7 +9,7 @@
   "year": "2017",
   "cite_key": "GisinEtAl2017AllPureBiloc",
   "doi": "10.1103/physreva.96.020304",
-  "summary": "Exact optimization of the pure-state bilocality functional Eqs. (6)–(8) showing every pair of entangled pure states attains 2√(1 + cq) > 2.",
+  "summary": "Complete formalization of Gisin et al. (2017): bilocal LHV bound √|I| + √|J| ≤ 2 (Eqs. (3)–(5)), Bell-state measurement pure-state optimum 2√(1 + cq) > 2 (Eqs. (1)–(2), (6)–(8)), mixed-state SVD optimum 2√(ξ₁ζ₁ + ξ₂ζ₂) and Horodecki CHSH connection (Eqs. (9)–(13)), plus a confirmed typo erratum on the p. 3 critical-visibility comparison.",
   "id": "AllPureBiloc17",
   "title": "All entangled pure quantum states violate the bilocality inequality",
   "arxiv_id": "1702.00333",
@@ -22,16 +22,16 @@
   "claims": [
     {
       "id": "c001",
-      "locator": "Eqs. (6)–(8), pure Schmidt sources in the bilocality inequality",
-      "statement": "For pure Schmidt sources with product parameter k = c q ≥ 0 and first-quadrant angles α, γ ∈ [0, π/2], S = 2√(cos α cos γ) + 2√(k sin α sin γ) ≤ 2√(1 + k), equality holds at cos α = cos γ = 1/√(1 + k), and every entangled pair (c, q > 0) strictly exceeds the bilocal bound 2.",
+      "locator": "Eqs. (1)–(2), (6)–(8), pure Schmidt sources under Bell-state measurement",
+      "statement": "For pure Schmidt sources under Bob's Bell-state measurement with product parameter k = c q ≥ 0 and first-quadrant angles α, γ ∈ [0, π/2], S = 2√(cos α cos γ) + 2√(k sin α sin γ) ≤ 2√(1 + k), equality holds at cos α = cos γ = 1/√(1 + k), and every pair of entangled pure states (c, q > 0) strictly exceeds the bilocal bound 2.",
       "aspects": [
         "math"
       ]
     },
     {
       "id": "c002",
-      "locator": "Eqs. (3)–(5) and general mixed-state / star-network extensions",
-      "statement": "All bilocal hidden-variable distributions satisfy √|I| + √|J| ≤ 2, and the pure-state violation extends to Bell-state measurements, mixed states and n-source star networks.",
+      "locator": "Eqs. (3)–(5) and (9)–(13), bilocal LHV bound and general mixed two-qubit BSM optimum",
+      "statement": "All bilocal hidden-variable distributions satisfy √|I| + √|J| ≤ 2, and for arbitrary mixed two-qubit states ρ_AB, ρ_BC under Bell-state measurement, the maximum bilocality score is 2√(ξ₁ζ₁ + ξ₂ζ₂) ≤ √(max CHSH(ρ_AB) · max CHSH(ρ_BC)), so identical states violate bilocality via BSM iff they violate CHSH.",
       "aspects": [
         "math"
       ]
@@ -39,11 +39,53 @@
   ],
   "theorem_bindings": [
     {
-      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocPure_le",
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3.e_ortho",
+      "claims": [
+        "c002"
+      ],
+      "note": "Orthonormality of left singular basis vectors in the 3×3 SVD structure."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3.mulVec_u",
+      "claims": [
+        "c002"
+      ],
+      "note": "Action T *ᵥ u k = ξ k • e k in the 3×3 SVD structure."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3.u_ortho",
+      "claims": [
+        "c002"
+      ],
+      "note": "Orthonormality of right singular basis vectors in the 3×3 SVD structure."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3.ξ_antitone",
+      "claims": [
+        "c002"
+      ],
+      "note": "Descending ordering ξ₀ ≥ ξ₁ ≥ ξ₂ of singular values in the 3×3 SVD structure."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3.ξ_nonneg",
+      "claims": [
+        "c002"
+      ],
+      "note": "Nonnegativity of singular values in the 3×3 SVD structure."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.all_entangled_pure_states_violate_bilocality",
       "claims": [
         "c001"
       ],
-      "note": "Proves the upper bound 2√(1 + k) over first-quadrant measurement angles."
+      "note": "End-to-end quantum BSM bilocality violation > 2 for every pair of entangled pure two-qubit states (Eqs. (6)–(8))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bellKet_orthonormal_and_bsm_eigen",
+      "claims": [
+        "c001"
+      ],
+      "note": "Orthonormality and Pauli eigenstate equations for the four Bell states (Eqs. (1)–(2))."
     },
     {
       "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocPure_eq",
@@ -53,42 +95,287 @@
       "note": "Proves attainment of 2√(1 + k) at the printed optimal angles."
     },
     {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocPure_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Proves the upper bound 2√(1 + k) over first-quadrant measurement angles."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.biloc_le_geom_mean_chsh",
+      "claims": [
+        "c002"
+      ],
+      "note": "Geometric-mean upper bound relating mixed-state BSM bilocality to the Horodecki CHSH maxima (Eq. (12))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocal_expectation_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Factorized expectation bound √|I| + √|J| ≤ 2 for independent hidden-variable weights."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocal_lhv_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Full bilocal hidden-variable inequality √|I| + √|J| ≤ 2 over all finite 2-local distributions (Eqs. (3)–(5))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix_isotropic_noise",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Linear scaling of the Pauli correlation matrix under isotropic white noise."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix_schmidtState",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact diagonal Pauli correlation matrix diag(c, -c, 1) of a pure Schmidt state."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.critical_visibility_printed_direction_witness",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Witness for confirmed typo erratum e001 (p. 3 below Eq. (8)): at (c, q) = (1, 1/2), V_AB^biloc V_BC^biloc = 2/3 > √(2/5) = V_AB^loc V_BC^loc."
+    },
+    {
       "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.entangled_pure_violate",
       "claims": [
         "c001"
       ],
       "note": "Shows 2 < 2√(1 + c q) for all positive Schmidt parameters c, q > 0."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.exists_svd3",
+      "claims": [
+        "c002"
+      ],
+      "note": "Existence of a 3×3 real singular value decomposition for arbitrary correlation matrices."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.horodecki_chsh_max",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact Horodecki CHSH maximum 2√(ξ₁² + ξ₂²) over all unit Bloch directions."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.identical_state_chsh_iff_biloc",
+      "claims": [
+        "c002"
+      ],
+      "note": "For identical states ρ_AB = ρ_BC, BSM bilocality violation holds iff CHSH violation holds (Eq. (13))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_biloc_I_J_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "Bloch correlation-matrix representation of I and J for arbitrary two-qubit states under BSM (Eq. (9))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_bsm_biloc_attained",
+      "claims": [
+        "c002"
+      ],
+      "note": "Explicit local Bloch measurements attaining 2√(ξ₁ζ₁ + ξ₂ζ₂) for arbitrary mixed states (Eq. (10))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_bsm_biloc_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "Global upper bound 2√(ξ₁ζ₁ + ξ₂ζ₂) over all local unit Bloch measurements (Eq. (10))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_bsm_violates_iff",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact BSM bilocality violation condition ξ₁ζ₁ + ξ₂ζ₂ > 1 for mixed states (Eq. (11))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.noisy_pure_critical_visibility_ge",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Proves 1/(√(1+c²)√(1+q²)) ≤ 1/(1+cq) for all c, q ≥ 0 with equality iff c = q."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.pure_bsm_correlators",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact BSM correlators I = cos α cos γ and J = c q sin α sin γ for pure Schmidt states (Eq. (6))."
+    },
+    {
+      "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.svd3_transpose_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "Sorted singular values of Tᵀ coincide with those of T."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Witness for the printed direction typo on p. 3 (left column, below Eq. (8)) of arXiv:1702.00333v1: the paper writes V_AB^biloc V_BC^biloc = 1/(1 + cq) ≤ V_AB^loc V_BC^loc = 1/(√(1+c²)√(1+q²)) ('smaller'), whereas (1+c²)(1+q²) - (1+cq)² = (c-q)² ≥ 0 implies the opposite direction ≥ (strict at c = 1, q = 1/2, where 2/3 > √(2/5)), consistent with Eq. (12) on the same page.",
+      "aspects": [
+        "math"
+      ],
+      "basis": {
+        "locator": "p. 3, left column, paragraph below Eq. (8)",
+        "note": "Lean proof backing confirmed typo erratum e001."
+      }
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "On p. 3 (left column, below Eq. (8)), the comparison between critical isotropic noise visibilities for bilocality and CHSH locality prints the inequality backwards: it writes V_AB^biloc V_BC^biloc = 1/(1+cq) ≤ V_AB^loc V_BC^loc = 1/(√(1+c²)√(1+q²)) ('smaller'), whereas (1+c²)(1+q²) - (1+cq)² = (c-q)² ≥ 0 gives V_AB^biloc V_BC^biloc ≥ V_AB^loc V_BC^loc (strict whenever c ≠ q, e.g., 2/3 > √(2/5) at c = 1, q = 1/2), matching Eq. (12) on the same page.",
+      "source": {
+        "locator": "p. 3, left column, paragraph below Eq. (8)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1702.00333v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified directly on arXiv:1702.00333v1 p. 3 and proved in critical_visibility_printed_direction_witness and noisy_pure_critical_visibility_ge."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.critical_visibility_printed_direction_witness",
+          "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
-      "target": "Verify the bilocality LHV bound √|I| + √|J| ≤ 2, the exact pure-state optimum 2√(1 + cq) > 2 and the star-network generalization.",
-      "boundary": "The pure-state functional upper bound, optimal-angle attainment and strict violation for all entangled pure pairs are proved. The bilocal LHV bound derivation from independent sources, mixed-state bounds and multi-source star extensions remain open.",
+      "rank": "A",
+      "target": "Verify the bilocal LHV bound sqrt(|I|) + sqrt(|J|) <= 2, the exact BSM pure-state optimum 2 sqrt(1 + c q) > 2, and the general mixed two-qubit BSM optimum 2 sqrt(xi_1 zeta_1 + xi_2 zeta_2) with its Horodecki CHSH equivalence.",
+      "boundary": "Both source claims (c001, c002) are completely formalized in Lean 4: Bell-state measurement eigenstructure and pure-state correlators (Eqs. (1)-(2), (6)-(8)), arbitrary finite bilocal LHV bound (Eqs. (3)-(5)), 3x3 real SVD and general mixed two-qubit BSM upper bound and attainment (Eqs. (9)-(11)), exact Horodecki CHSH maximum, geometric-mean inequality Eq. (12), and identical-state CHSH/bilocality equivalence Eq. (13). Historical mention of n-source star networks was removed from c002 as Open Question 3 on p. 4. The printed direction typo in the p. 3 critical-visibility comparison is recorded separately as confirmed typo erratum e001.",
       "covered_by": [
         {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.all_entangled_pure_states_violate_bilocality",
+          "coverage": "full",
+          "note": "End-to-end quantum BSM violation > 2 for every pair of entangled pure two-qubit states (Eqs. (6)-(8))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bellKet_orthonormal_and_bsm_eigen",
+          "coverage": "partial_support",
+          "note": "Orthonormality of the four Bell states and Pauli eigenstate relations (Eqs. (1)-(2))."
+        },
+        {
           "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocPure_eq",
-          "coverage": "equivalent",
-          "note": "Proves attainment of 2√(1 + k) at the printed optimal angles."
+          "coverage": "full",
+          "note": "Exact attainment of 2 sqrt(1 + c q) at optimal angles cos(alpha) = cos(gamma) = 1/sqrt(1 + c q) (Eq. (8))."
         },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocPure_le",
-          "coverage": "equivalent",
-          "note": "Proves the upper bound 2√(1 + k) over first-quadrant measurement angles."
+          "coverage": "full",
+          "note": "Exact upper bound 2 sqrt(1 + c q) over first-quadrant measurement angles (Eq. (7))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.biloc_le_geom_mean_chsh",
+          "coverage": "full",
+          "note": "Geometric-mean upper bound S_biloc^max <= sqrt(S_CHSH(rho_AB)^max * S_CHSH(rho_BC)^max) (Eq. (12))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocal_expectation_bound",
+          "coverage": "partial_support",
+          "note": "Bilocal expectation factorization bound sqrt(|I|) + sqrt(|J|) <= 2 for independent hidden-variable weights."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocal_lhv_bound",
+          "coverage": "full",
+          "note": "Full bilocal hidden-variable inequality sqrt(|I|) + sqrt(|J|) <= 2 for all finite 2-local distributions (Eqs. (3)-(5))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix_isotropic_noise",
+          "coverage": "partial_support",
+          "note": "Linear scaling of the Pauli correlation matrix under isotropic white noise."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix_schmidtState",
+          "coverage": "partial_support",
+          "note": "Exact diagonal Pauli correlation matrix diag(c, -c, 1) of a pure Schmidt state."
         },
         {
           "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.entangled_pure_violate",
-          "coverage": "equivalent",
-          "note": "Shows 2 < 2√(1 + c q) for all positive Schmidt parameters c, q > 0."
+          "coverage": "full",
+          "note": "Strict bilocality violation 2 < 2 sqrt(1 + c q) for all positive Schmidt products c q > 0."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.exists_svd3",
+          "coverage": "partial_support",
+          "note": "Existence of 3x3 real singular value decomposition for arbitrary correlation tensors."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.horodecki_chsh_max",
+          "coverage": "partial_support",
+          "note": "Exact Horodecki CHSH maximum 2 sqrt(xi_1^2 + xi_2^2) over all unit local Bloch directions."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.identical_state_chsh_iff_biloc",
+          "coverage": "full",
+          "note": "For identical states rho_AB = rho_BC, BSM bilocality violation holds iff CHSH violation holds (Eq. (13))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_biloc_I_J_eq",
+          "coverage": "partial_support",
+          "note": "Exact Bloch correlation tensor formulas for I and J of arbitrary two-qubit states under BSM (Eq. (9))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_bsm_biloc_attained",
+          "coverage": "full",
+          "note": "Exact attainment of 2 sqrt(xi_1 zeta_1 + xi_2 zeta_2) via optimal local Bloch settings (Eq. (10))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_bsm_biloc_le",
+          "coverage": "full",
+          "note": "Global upper bound S_biloc <= 2 sqrt(xi_1 zeta_1 + xi_2 zeta_2) over all unit Bloch settings (Eq. (10))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_bsm_violates_iff",
+          "coverage": "full",
+          "note": "Exact mixed-state BSM bilocality violation criterion xi_1 zeta_1 + xi_2 zeta_2 > 1 (Eq. (11))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.noisy_pure_critical_visibility_ge",
+          "coverage": "partial_support",
+          "note": "Exact comparison 1/(sqrt(1+c^2) sqrt(1+q^2)) <= 1/(1+cq) for critical isotropic noise visibilities (equality iff c = q)."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.pure_bsm_correlators",
+          "coverage": "full",
+          "note": "Exact BSM pure-state correlators I = cos(alpha) cos(gamma) and J = c q sin(alpha) sin(gamma) (Eq. (6))."
+        },
+        {
+          "fqn": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.svd3_transpose_eq",
+          "coverage": "partial_support",
+          "note": "Invariance of sorted singular values under transposition of the correlation matrix."
         }
       ]
     },
     "asymptotic": {
       "rank": "not_applicable",
-      "reason": "The source establishes exact violation for entangled pure states in bilocal and finite star networks without an asymptotic scaling theorem."
+      "reason": "The source establishes exact violation criteria for two-qubit pure and mixed states in the bilocal network without an asymptotic scaling theorem."
     },
     "circuit": {
       "rank": "not_applicable",
@@ -96,11 +383,11 @@
     },
     "resource": {
       "rank": "not_applicable",
-      "reason": "The source establishes a qualitative violation criterion for all entangled pure states without quantitative device-efficiency or resource-overhead targets."
+      "reason": "The source establishes exact algebraic bilocality violation criteria without quantitative device-efficiency or resource-overhead targets."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "da435c881ac7434af00566a731e27959f76a7abc"
+    "library_commit": "381aae5458215f762acd15d7e8c11c82e27a2acb"
   }
 }

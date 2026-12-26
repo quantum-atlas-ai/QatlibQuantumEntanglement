@@ -6995,6 +6995,118 @@
     "statement": "theorem score_smul : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (a a' b b' : E) (s t : ℝ),\n  QatlibQuantumEntanglement.Papers.AllIncompat23.score (s • a) (s • a') (t • b) (t • b') =\n    s * t * QatlibQuantumEntanglement.Papers.AllIncompat23.score a a' b b'",
     "statement_sha256": "8153e144027061e52141a1f9a51659c5c7ad6e7b7c78cd45735d9b71ad99bf89"
   },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3.e_ortho": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "theorem e_ortho : ∀ {T : Matrix (Fin 3) (Fin 3) ℝ} (self : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T) (i j : Fin 3),\n  self.e i ⬝ᵥ self.e j = if i = j then 1 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem e_ortho : ∀ {T : Matrix (Fin 3) (Fin 3) ℝ} (self : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T) (i j : Fin 3),\n  self.e i ⬝ᵥ self.e j = if i = j then 1 else 0",
+    "statement_sha256": "b15dbaa35e3f983b1cef287e025d85a30f2678ed8843611fce526355d28c4f94"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3.mulVec_u": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "theorem mulVec_u : ∀ {T : Matrix (Fin 3) (Fin 3) ℝ} (self : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T) (k : Fin 3),\n  T.mulVec (self.u k) = self.ξ k • self.e k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem mulVec_u : ∀ {T : Matrix (Fin 3) (Fin 3) ℝ} (self : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T) (k : Fin 3),\n  T.mulVec (self.u k) = self.ξ k • self.e k",
+    "statement_sha256": "426afcfa06d685503b179a071fc7d6e1bd5f616d5687a7bb6d4d7da4bdd31ed5"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3.u_ortho": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "theorem u_ortho : ∀ {T : Matrix (Fin 3) (Fin 3) ℝ} (self : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T) (i j : Fin 3),\n  self.u i ⬝ᵥ self.u j = if i = j then 1 else 0",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem u_ortho : ∀ {T : Matrix (Fin 3) (Fin 3) ℝ} (self : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T) (i j : Fin 3),\n  self.u i ⬝ᵥ self.u j = if i = j then 1 else 0",
+    "statement_sha256": "75dacc52c88c31d4d077559d1de46e10f0f82c7493ba9903511654c27acea1b3"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3.ξ_antitone": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "theorem ξ_antitone : ∀ {T : Matrix (Fin 3) (Fin 3) ℝ} (self : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T),\n  self.ξ 1 ≤ self.ξ 0 ∧ self.ξ 2 ≤ self.ξ 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem ξ_antitone : ∀ {T : Matrix (Fin 3) (Fin 3) ℝ} (self : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T),\n  self.ξ 1 ≤ self.ξ 0 ∧ self.ξ 2 ≤ self.ξ 1",
+    "statement_sha256": "69b19b6b0662f24cbe0ce8ed72f5293235331d60294eb31a0d700442d40e472d"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3.ξ_nonneg": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "theorem ξ_nonneg : ∀ {T : Matrix (Fin 3) (Fin 3) ℝ} (self : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T) (k : Fin 3),\n  0 ≤ self.ξ k",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem ξ_nonneg : ∀ {T : Matrix (Fin 3) (Fin 3) ℝ} (self : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T) (k : Fin 3),\n  0 ≤ self.ξ k",
+    "statement_sha256": "bd8e9adfbf2dc996982dd851cf9cb5a73ccf83e8b75318e3f49afcbda3c46536"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.all_entangled_pure_states_violate_bilocality": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Eqs. (6)–(8): every pair of entangled pure two-qubit states (`c₀, c₁, q₀, q₁ > 0`)\nadmits planar projective measurements for Alice and Charlie with Bob's standard BSM that\nattain `S_biloc = 2 √(1 + c q) > 2`, violating the bilocal bound `2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem all_entangled_pure_states_violate_bilocality : ∀ (c₀ c₁ q₀ q₁ : ℝ),\n  0 < c₀ →\n    0 < c₁ →\n      0 < q₀ →\n        0 < q₁ →\n          c₀ ^ 2 + c₁ ^ 2 = 1 →\n            q₀ ^ 2 + q₁ ^ 2 = 1 →\n              have c := 2 * c₀ * c₁;\n              have q := 2 * q₀ * q₁;\n              ∃ α γ,\n                0 ≤ α ∧\n                  α ≤ Real.pi / 2 ∧\n                    0 ≤ γ ∧\n                      γ ≤ Real.pi / 2 ∧\n                        QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumBilocScore\n                              (QatlibQuantumEntanglement.Papers.AllPureBiloc17.schmidtState c₀ c₁)\n                              (QatlibQuantumEntanglement.Papers.AllPureBiloc17.schmidtState q₀ q₁)\n                              ![Real.sin α, 0, Real.cos α] ![-Real.sin α, 0, Real.cos α] ![0, 0, 1] ![1, 0, 0]\n                              ![0, 0, 1] ![1, 0, 0] ![Real.sin γ, 0, Real.cos γ] ![-Real.sin γ, 0, Real.cos γ] =\n                            2 * √(1 + c * q) ∧\n                          2 < 2 * √(1 + c * q)",
+    "statement_sha256": "52af5fb8cd4f7854143687c0336c913533e194031aea483b7aa356f76071179d"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bellKet_orthonormal_and_bsm_eigen": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Eqs. (1)–(2): the four Bell states are orthonormal and are simultaneous eigenvectors of\nBob's BSM observables `B₀ = σ_z ⊗ σ_z` and `B₁ = σ_x ⊗ σ_x` with eigenvalues\n`(bitSign b₀, bitSign b₁)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem bellKet_orthonormal_and_bsm_eigen : ∀ (b₀ b₁ c₀ c₁ : Bool),\n  (∑ p,\n        star (QatlibQuantumEntanglement.Papers.AllPureBiloc17.bellKet b₀ b₁ p) *\n          QatlibQuantumEntanglement.Papers.AllPureBiloc17.bellKet c₀ c₁ p =\n      if b₀ = c₀ ∧ b₁ = c₁ then 1 else 0) ∧\n    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibQuantumEntanglement.Papers.AllPureBiloc17.pauliAxis 2)\n              (QatlibQuantumEntanglement.Papers.AllPureBiloc17.pauliAxis 2)).mulVec\n          (QatlibQuantumEntanglement.Papers.AllPureBiloc17.bellKet b₀ b₁) =\n        ↑(QatlibQuantumEntanglement.Papers.AllPureBiloc17.bitSign b₀) •\n          QatlibQuantumEntanglement.Papers.AllPureBiloc17.bellKet b₀ b₁ ∧\n      (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (QatlibQuantumEntanglement.Papers.AllPureBiloc17.pauliAxis 0)\n              (QatlibQuantumEntanglement.Papers.AllPureBiloc17.pauliAxis 0)).mulVec\n          (QatlibQuantumEntanglement.Papers.AllPureBiloc17.bellKet b₀ b₁) =\n        ↑(QatlibQuantumEntanglement.Papers.AllPureBiloc17.bitSign b₁) •\n          QatlibQuantumEntanglement.Papers.AllPureBiloc17.bellKet b₀ b₁",
+    "statement_sha256": "5405ea4c344c70f69a247e76ab05c0a65d19409766823ab9b26807f158511ee6"
+  },
   "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocPure_eq": {
     "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocPureOptimum.lean",
     "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocPureOptimum",
@@ -7027,6 +7139,102 @@
     "statement": "theorem bilocPure_le : ∀ (k α γ : ℝ),\n  0 ≤ k →\n    0 ≤ α →\n      α ≤ Real.pi / 2 →\n        0 ≤ γ → γ ≤ Real.pi / 2 → QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocPure k α γ ≤ 2 * √(1 + k)",
     "statement_sha256": "ce0e5bf63a62cfddd23761d10219db1f9cb3a4a8f5f857ceebd8ca5188142432"
   },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.biloc_le_geom_mean_chsh": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Eq. (12): Cauchy-Schwarz link between the maximal bilocal value and the Horodecki\nmaximal CHSH values of the two sources:\n`S_biloc^max = 2 √(ξ₁ ζ₁ + ξ₂ ζ₂) ≤ √(S_AB^max S_BC^max)`.\nConsequently, violating the bilocality inequality under Bob's aligned BSM implies that at\nleast one of `ρAB` or `ρBC` violates CHSH.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem biloc_le_geom_mean_chsh : ∀ (ξ₁ ξ₂ ζ₁ ζ₂ : ℝ),\n  0 ≤ ξ₁ →\n    0 ≤ ξ₂ →\n      0 ≤ ζ₁ →\n        0 ≤ ζ₂ →\n          have sBiloc := 2 * √(ξ₁ * ζ₁ + ξ₂ * ζ₂);\n          have sAB := 2 * √(ξ₁ ^ 2 + ξ₂ ^ 2);\n          have sBC := 2 * √(ζ₁ ^ 2 + ζ₂ ^ 2);\n          sBiloc ≤ √(sAB * sBC) ∧ (2 < sBiloc → 2 < sAB ∨ 2 < sBC)",
+    "statement_sha256": "36117add2c79effbed0201aa73a489b05b3d93073016bc1d891ab7c966c1458a"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocal_expectation_bound": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Eq. (3) in expectation form: for any two independent finite probability distributions\n`q₁, q₂` and local response means bounded in `[-1, 1]`, `√|I| + √|J| ≤ 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem bilocal_expectation_bound : ∀ {Λ : Type u_1} {M : Type u_2} [inst : Fintype Λ] [inst_1 : Fintype M] (q₁ : Λ → ℝ) (q₂ : M → ℝ),\n  (∀ (l : Λ), 0 ≤ q₁ l) →\n    ∑ l, q₁ l = 1 →\n      (∀ (m : M), 0 ≤ q₂ m) →\n        ∑ m, q₂ m = 1 →\n          ∀ (a₀ a₁ : Λ → ℝ) (b₀ b₁ : Λ → M → ℝ) (c₀ c₁ : M → ℝ),\n            (∀ (l : Λ), |a₀ l| ≤ 1) →\n              (∀ (l : Λ), |a₁ l| ≤ 1) →\n                (∀ (l : Λ) (m : M), |b₀ l m| ≤ 1) →\n                  (∀ (l : Λ) (m : M), |b₁ l m| ≤ 1) →\n                    (∀ (m : M), |c₀ m| ≤ 1) →\n                      (∀ (m : M), |c₁ m| ≤ 1) →\n                        have I := ∑ l, ∑ m, q₁ l * q₂ m * (a₀ l + a₁ l) * b₀ l m * (c₀ m + c₁ m);\n                        have J := ∑ l, ∑ m, q₁ l * q₂ m * (a₀ l - a₁ l) * b₁ l m * (c₀ m - c₁ m);\n                        √|I| + √|J| ≤ 2",
+    "statement_sha256": "3b9c8d445bd0764a5941c5fd327e8d5de448d56d195389a998825171cc4edab2"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocal_lhv_bound": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Eqs. (3)–(5): every finite 2-local hidden-variable distribution satisfies\n`S_biloc = √|I| + √|J| ≤ 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem bilocal_lhv_bound : ∀ {Λ : Type u_1} {M : Type u_2} [inst : Fintype Λ] [inst_1 : Fintype M] (q₁ : Λ → ℝ) (q₂ : M → ℝ)\n  (pA : Fin 2 → Λ → Bool → ℝ) (pB : Λ → M → Bool → Bool → ℝ) (pC : Fin 2 → M → Bool → ℝ),\n  (∀ (l : Λ), 0 ≤ q₁ l) →\n    ∑ l, q₁ l = 1 →\n      (∀ (m : M), 0 ≤ q₂ m) →\n        ∑ m, q₂ m = 1 →\n          (∀ (x : Fin 2) (l : Λ) (a : Bool), 0 ≤ pA x l a) →\n            (∀ (x : Fin 2) (l : Λ), ∑ a, pA x l a = 1) →\n              (∀ (l : Λ) (m : M) (b₀ b₁ : Bool), 0 ≤ pB l m b₀ b₁) →\n                (∀ (l : Λ) (m : M), ∑ b₀, ∑ b₁, pB l m b₀ b₁ = 1) →\n                  (∀ (z : Fin 2) (m : M) (c : Bool), 0 ≤ pC z m c) →\n                    (∀ (z : Fin 2) (m : M), ∑ c, pC z m c = 1) →\n                      QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocScore\n                          (QatlibQuantumEntanglement.Papers.AllPureBiloc17.bilocalDist q₁ q₂ pA pB pC) ≤\n                        2",
+    "statement_sha256": "3de5420aa8e4e9f25b0c7f6c7239c26173568ee5df3ee11570c78027635f3213"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix_isotropic_noise": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Mixing any two-qubit state `ρ` with the maximally mixed state `I / 4` scales its\nPauli correlation matrix linearly by the visibility `V`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem corrMatrix_isotropic_noise : ∀ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (V : ℝ),\n  QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix (↑V • ρ + ↑((1 - V) / 4) • 1) =\n    V • QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρ",
+    "statement_sha256": "a17258e29c6bf39cb8f1d86c729a409f5952ef4ea17c119c09ceb0e7adc44287"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix_schmidtState": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Exact correlation matrix of the pure Schmidt state `c₀ |00⟩ + c₁ |11⟩`:\n`diag(2 c₀ c₁, -2 c₀ c₁, c₀² + c₁²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem corrMatrix_schmidtState : ∀ (c₀ c₁ : ℝ),\n  QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix\n      (QatlibQuantumEntanglement.Papers.AllPureBiloc17.schmidtState c₀ c₁) =\n    Matrix.diagonal ![2 * c₀ * c₁, -(2 * c₀ * c₁), c₀ ^ 2 + c₁ ^ 2]",
+    "statement_sha256": "cfc8ae28a657e1f49fc644deb595d6627c0809a875cf01094baed8bf096e3295"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.critical_visibility_printed_direction_witness": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Witness for the printed direction typo on p. 3 of `arXiv:1702.00333v1`: at `(c, q) = (1, 1/2)`,\n`V_AB^biloc V_BC^biloc = 1 / (1 + c q) = 2/3 > √(2/5) = V_AB^loc V_BC^loc`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "AllPureBiloc17",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem critical_visibility_printed_direction_witness : 1 / (√(1 + 1 ^ 2) * √(1 + (1 / 2) ^ 2)) < 1 / (1 + 1 * (1 / 2))",
+    "statement_sha256": "8255085fbb9f1b3e9ef2a438899705ab50b2755dd5b95458b870db08747439c1"
+  },
   "QatlibQuantumEntanglement.Papers.AllPureBiloc17.entangled_pure_violate": {
     "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocPureOptimum.lean",
     "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocPureOptimum",
@@ -7042,6 +7250,167 @@
     ],
     "statement": "theorem entangled_pure_violate : ∀ (c q : ℝ), 0 < c → 0 < q → 2 < 2 * √(1 + c * q)",
     "statement_sha256": "3ff3cdb392b83e72db45c3beca31576df7f3d946213b1a0addc03f385abfea1c"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.exists_svd3": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Every `3 × 3` real matrix admits a sorted singular value decomposition.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem exists_svd3 : ∀ (T : Matrix (Fin 3) (Fin 3) ℝ), Nonempty (QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T)",
+    "statement_sha256": "700fa98a1465fecf73fb263e8983d70a7da1662c32dc212bc09b77ff3cdc45ca"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.horodecki_chsh_max": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Horodecki CHSH theorem (Ref. [30] / p. 3): for any two-qubit matrix `ρ` with correlation\nmatrix singular values `ξ₁ ≥ ξ₂ ≥ ξ₃ ≥ 0`, every choice of unit Bloch observables obeys\n`|CHSH(ρ)| ≤ 2 √(ξ₁² + ξ₂²)`, and this bound is attained by explicit unit Bloch vectors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem horodecki_chsh_max : ∀ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n  (s :\n    QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3\n      (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρ)),\n  (∀ (a a' b b' : Fin 3 → ℝ),\n      a ⬝ᵥ a = 1 →\n        a' ⬝ᵥ a' = 1 →\n          b ⬝ᵥ b = 1 →\n            b' ⬝ᵥ b' = 1 →\n              |QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumChsh ρ a a' b b'| ≤\n                2 * √(s.ξ 0 ^ 2 + s.ξ 1 ^ 2)) ∧\n    ∃ a a' b b',\n      a ⬝ᵥ a = 1 ∧\n        a' ⬝ᵥ a' = 1 ∧\n          b ⬝ᵥ b = 1 ∧\n            b' ⬝ᵥ b' = 1 ∧\n              QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumChsh ρ a a' b b' = 2 * √(s.ξ 0 ^ 2 + s.ξ 1 ^ 2)",
+    "statement_sha256": "3164c44d49363b94e55798f7c029e3b9174266b2e993a319430c8e3f848bbec3"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.identical_state_chsh_iff_biloc": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Eq. (13): for two identical two-qubit Hermitian states `ρAB = ρBC = ρ` (under the same\ncorrelation singular values `ξ₁ ≥ ξ₂ ≥ ξ₃ ≥ 0`), the maximal BSM bilocal value equals the\nHorodecki maximal CHSH value `2 √(ξ₁² + ξ₂²)`. Hence `ρ` violates CHSH iff `ρ ⊗ ρ` violates\nthe bilocality inequality under Bob's aligned BSM (no nonlocality activation via BSM).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem identical_state_chsh_iff_biloc : ∀ {ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},\n  ρ.IsHermitian →\n    ∀\n      (sL :\n        QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3\n          (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρ))\n      (sR :\n        QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3\n          (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρ).transpose),\n      sR.ξ 0 = sL.ξ 0 ∧ sR.ξ 1 = sL.ξ 1 →\n        2 * √(sL.ξ 0 * sR.ξ 0 + sL.ξ 1 * sR.ξ 1) = 2 * √(sL.ξ 0 ^ 2 + sL.ξ 1 ^ 2) ∧\n          ((∃ a a' b b',\n              a ⬝ᵥ a = 1 ∧\n                a' ⬝ᵥ a' = 1 ∧\n                  b ⬝ᵥ b = 1 ∧\n                    b' ⬝ᵥ b' = 1 ∧ 2 < |QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumChsh ρ a a' b b'|) ↔\n            ∃ a a' c c',\n              a ⬝ᵥ a ≤ 1 ∧\n                a' ⬝ᵥ a' ≤ 1 ∧\n                  c ⬝ᵥ c ≤ 1 ∧\n                    c' ⬝ᵥ c' ≤ 1 ∧\n                      2 <\n                        QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumBilocScore ρ ρ a a' (sL.u 0) (sL.u 1)\n                          (sR.u 0) (sR.u 1) c c')",
+    "statement_sha256": "3e5ee08c66fe3a57bb5907d6a757caea3ff354edbbf3862c246c2bd975184cbb"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_biloc_I_J_eq": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Eq. (9): for arbitrary two-qubit Hermitian operators `ρAB, ρBC`, the 4-qubit bilocality\ncorrelators `I` and `J` factorize exactly through their Pauli correlation matrices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem mixed_biloc_I_J_eq : ∀ {ρAB ρBC : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},\n  ρAB.IsHermitian →\n    ρBC.IsHermitian →\n      ∀ (a a' u₁ u₂ v₁ v₂ c c' : Fin 3 → ℝ),\n        QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumBilocI ρAB ρBC a a' u₁ v₁ c c' =\n            (a + a') ⬝ᵥ (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρAB).mulVec u₁ *\n              (c + c') ⬝ᵥ (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρBC).transpose.mulVec v₁ ∧\n          QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumBilocJ ρAB ρBC a a' u₂ v₂ c c' =\n            (a - a') ⬝ᵥ (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρAB).mulVec u₂ *\n              (c - c') ⬝ᵥ (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρBC).transpose.mulVec v₂",
+    "statement_sha256": "2599114ac31516f46b58430b81a498c30612a5f41b8ee8ad6c50c0037953c850"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_bsm_biloc_attained": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Eqs. (10)–(11) attainment: there exist unit Bloch vectors `a, a', c, c'` for Alice and\nCharlie (given by `cos α = cos γ = √(ξ₁ ζ₁ / (ξ₁ ζ₁ + ξ₂ ζ₂))`) that achieve the exact\nmaximum `S_biloc = 2 √(ξ₁ ζ₁ + ξ₂ ζ₂)` with Bob's aligned BSM.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem mixed_bsm_biloc_attained : ∀ {ρAB ρBC : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},\n  ρAB.IsHermitian →\n    ρBC.IsHermitian →\n      ∀\n        (sAB :\n          QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3\n            (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρAB))\n        (sBC :\n          QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3\n            (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρBC).transpose),\n        ∃ a a' c c',\n          a ⬝ᵥ a = 1 ∧\n            a' ⬝ᵥ a' = 1 ∧\n              c ⬝ᵥ c = 1 ∧\n                c' ⬝ᵥ c' = 1 ∧\n                  QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumBilocScore ρAB ρBC a a' (sAB.u 0) (sAB.u 1)\n                      (sBC.u 0) (sBC.u 1) c c' =\n                    2 * √(sAB.ξ 0 * sBC.ξ 0 + sAB.ξ 1 * sBC.ξ 1)",
+    "statement_sha256": "7eab927f6a1bf551957fdb084c7b2dba6118c46950aed3f1f14e675e1e5f56b9"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_bsm_biloc_le": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Eqs. (10)–(11) upper bound: for arbitrary Hermitian two-qubit states `ρAB, ρBC` with\nBob's BSM aligned to the top two singular vectors of `t^AB` and `(t^BC)ᵀ`, every choice of\nunit-ball Bloch vectors `a, a', c, c'` for Alice and Charlie obeys\n`S_biloc ≤ 2 √(ξ₁ ζ₁ + ξ₂ ζ₂)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem mixed_bsm_biloc_le : ∀ {ρAB ρBC : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},\n  ρAB.IsHermitian →\n    ρBC.IsHermitian →\n      ∀\n        (sAB :\n          QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3\n            (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρAB))\n        (sBC :\n          QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3\n            (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρBC).transpose)\n        (a a' c c' : Fin 3 → ℝ),\n        a ⬝ᵥ a ≤ 1 →\n          a' ⬝ᵥ a' ≤ 1 →\n            c ⬝ᵥ c ≤ 1 →\n              c' ⬝ᵥ c' ≤ 1 →\n                QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumBilocScore ρAB ρBC a a' (sAB.u 0) (sAB.u 1)\n                    (sBC.u 0) (sBC.u 1) c c' ≤\n                  2 * √(sAB.ξ 0 * sBC.ξ 0 + sAB.ξ 1 * sBC.ξ 1)",
+    "statement_sha256": "d47a11927d6a8639d9abd0f7905312020a0a39cc40ff547f6136918f85b0806e"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.mixed_bsm_violates_iff": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Mixed-state bilocality criterion (p. 3): under Bob's aligned BSM, a pair of Hermitian\ntwo-qubit states `(ρAB, ρBC)` violates `S_biloc ≤ 2` iff `ξ₁ ζ₁ + ξ₂ ζ₂ > 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem mixed_bsm_violates_iff : ∀ {ρAB ρBC : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ},\n  ρAB.IsHermitian →\n    ρBC.IsHermitian →\n      ∀\n        (sAB :\n          QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3\n            (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρAB))\n        (sBC :\n          QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3\n            (QatlibQuantumEntanglement.Papers.AllPureBiloc17.corrMatrix ρBC).transpose),\n        (∃ a a' c c',\n            a ⬝ᵥ a ≤ 1 ∧\n              a' ⬝ᵥ a' ≤ 1 ∧\n                c ⬝ᵥ c ≤ 1 ∧\n                  c' ⬝ᵥ c' ≤ 1 ∧\n                    2 <\n                      QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumBilocScore ρAB ρBC a a' (sAB.u 0) (sAB.u 1)\n                        (sBC.u 0) (sBC.u 1) c c') ↔\n          1 < sAB.ξ 0 * sBC.ξ 0 + sAB.ξ 1 * sBC.ξ 1",
+    "statement_sha256": "918779b31b7abb956137937c8cb163154bc7449d030bc6ecbe502684c41c6ea4"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.noisy_pure_critical_visibility_ge": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Page 3 isotropic-noise critical visibility comparison:\n`V_AB^loc V_BC^loc = 1 / (√(1 + c²) √(1 + q²)) ≤ 1 / (1 + c q) = V_AB^biloc V_BC^biloc`,\nwith equality iff `c = q`. (Note: the printed remark on p. 3 inverts the inequality sign as `≤`\nbetween `V_AB^biloc V_BC^biloc` and `V_AB^loc V_BC^loc`, contrary to `(1 + c²)(1 + q²) - (1 + c q)² = (c - q)² ≥ 0`.)",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem noisy_pure_critical_visibility_ge : ∀ (c q : ℝ),\n  0 ≤ c →\n    0 ≤ q →\n      1 / (√(1 + c ^ 2) * √(1 + q ^ 2)) ≤ 1 / (1 + c * q) ∧\n        (1 / (√(1 + c ^ 2) * √(1 + q ^ 2)) = 1 / (1 + c * q) ↔ c = q)",
+    "statement_sha256": "e7b1449d8cb76e8929b0f05febea4d725a7e70977a9991d51aa194962af668db"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.pure_bsm_correlators": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Eq. (6): exact 4-qubit quantum computation of `I`, `J`, and `S_biloc` for two pure\nentangled Schmidt states `|ψ_AB⟩ = c₀|00⟩ + c₁|11⟩` and `|φ_BC⟩ = q₀|00⟩ + q₁|11⟩`\nwith planar ZX settings `±α, ±γ` and Bob's standard BSM `(σ_z ⊗ σ_z, σ_x ⊗ σ_x)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem pure_bsm_correlators : ∀ (c₀ c₁ q₀ q₁ α γ : ℝ),\n  c₀ ^ 2 + c₁ ^ 2 = 1 →\n    q₀ ^ 2 + q₁ ^ 2 = 1 →\n      have a0 := ![Real.sin α, 0, Real.cos α];\n      have a1 := ![-Real.sin α, 0, Real.cos α];\n      have c0v := ![Real.sin γ, 0, Real.cos γ];\n      have c1v := ![-Real.sin γ, 0, Real.cos γ];\n      QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumBilocI\n            (QatlibQuantumEntanglement.Papers.AllPureBiloc17.schmidtState c₀ c₁)\n            (QatlibQuantumEntanglement.Papers.AllPureBiloc17.schmidtState q₀ q₁) a0 a1 ![0, 0, 1] ![0, 0, 1] c0v c1v =\n          4 * Real.cos α * Real.cos γ ∧\n        QatlibQuantumEntanglement.Papers.AllPureBiloc17.quantumBilocJ\n            (QatlibQuantumEntanglement.Papers.AllPureBiloc17.schmidtState c₀ c₁)\n            (QatlibQuantumEntanglement.Papers.AllPureBiloc17.schmidtState q₀ q₁) a0 a1 ![1, 0, 0] ![1, 0, 0] c0v c1v =\n          4 * (2 * c₀ * c₁) * (2 * q₀ * q₁) * Real.sin α * Real.sin γ",
+    "statement_sha256": "9347848c5bd0139aa694e725842686e4723d6ba614131685273486da3b1c3161"
+  },
+  "QatlibQuantumEntanglement.Papers.AllPureBiloc17.svd3_transpose_eq": {
+    "file": "QatlibQuantumEntanglement/Papers/AllPureBiloc17/BilocalNetwork.lean",
+    "module": "QatlibQuantumEntanglement.Papers.AllPureBiloc17.BilocalNetwork",
+    "note": "Transpose preserves the top two singular values of any `3 × 3` real matrix, supplying the\n`hspec` hypothesis of `identical_state_chsh_iff_biloc` automatically for every `ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "AllPureBiloc17"
+      }
+    ],
+    "statement": "theorem svd3_transpose_eq : ∀ (T : Matrix (Fin 3) (Fin 3) ℝ) (sL : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T)\n  (sR : QatlibQuantumEntanglement.Papers.AllPureBiloc17.SVD3 T.transpose), sR.ξ 0 = sL.ξ 0 ∧ sR.ξ 1 = sL.ξ 1",
+    "statement_sha256": "edd91e60a77515ea46936fbe2a2820a6457e99c8236333f8dcbb10db35bd795a"
   },
   "QatlibQuantumEntanglement.Papers.AllStatesNet22.conjugated_born_pair": {
     "file": "QatlibQuantumEntanglement/Papers/AllStatesNet22/ConjugationFlag.lean",

@@ -1901,7 +1901,7 @@
         {
           "library": "QatlibQuantumEntanglement",
           "paper_path": "metadata/papers/AllPureBiloc17.json",
-          "lean_commit": "da435c881ac7434af00566a731e27959f76a7abc"
+          "lean_commit": "381aae5458215f762acd15d7e8c11c82e27a2acb"
         }
       ]
     },
